@@ -1,0 +1,18 @@
+{
+  "cliente": "Itaicy Pantanal",
+  "periodo": "2025",
+  "titulo": "12 páginas em 4 larguras de tela",
+  "tag": "Website",
+  "capa": "../../assets/cases/itaicy/capa.webp",
+  "capaAlt": "Capa do case Itaicy Pantanal: home do site",
+  "publicada": false,
+  "pagina": {
+    "descricao": "",
+    "titulo": {
+      "forte": "",
+      "suave": ""
+    },
+    "ficha": [],
+    "secoes": []
+  }
+}

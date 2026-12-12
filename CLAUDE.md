@@ -13,10 +13,9 @@ npm run check    # astro check
 
 ## Onde mexer
 
-- `src/data/site.ts`: e-mail, LinkedIn, currículo, linha "fora do trabalho" e fotos pessoais. Campo vazio não aparece no site.
-- `src/data/cases.ts`: cases da home, na ordem. `pagina: true` liga o link para `/cases/<slug>`. Case sem capa não aparece.
-- `src/pages/cases/`: uma página por case (hoje só `sebrae.astro`).
-- `src/assets/cases/`: capas e pranchas (WebP 16:9, exportadas do Figma).
+- Conteúdo vem do painel Keystatic (`/keystatic`, ver `docs/painel.md`): JSON em `src/content/`, imagens em `src/assets/cases/<case>/` e `src/assets/sobre/`. Não escreva texto de conteúdo direto nos componentes.
+- `keystatic.config.ts` e `src/content.config.ts` descrevem o mesmo modelo: mudou um campo, mude os dois e rode `npm run check`.
+- `src/data/conteudo.ts`: leitura e ordem dos cases da home. `src/pages/cases/[slug].astro`: modelo único das páginas de case.
 - `src/styles/global.css`: tipografia, botões, hover e as regras de mobile e toque.
 
 ## Publicação

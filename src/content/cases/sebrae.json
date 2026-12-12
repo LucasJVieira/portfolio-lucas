@@ -1,0 +1,121 @@
+{
+  "cliente": "Sebrae",
+  "periodo": "2026",
+  "titulo": "Portal e app num só design system",
+  "tag": "Design system",
+  "capa": "../../assets/cases/sebrae/capa.webp",
+  "capaAlt": "Capa do case Sebrae: componentes do design system",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Sebrae: governança do design system do portal e do app, componentes, variantes e handoff.",
+    "titulo": {
+      "forte": "Portal e app",
+      "suave": "num só design system"
+    },
+    "ficha": [
+      {
+        "rotulo": "Papel",
+        "valor": "Product Designer Sênior, pela Publicis"
+      },
+      {
+        "rotulo": "Período",
+        "valor": "Desde abril de 2026"
+      },
+      {
+        "rotulo": "Entregas",
+        "valor": "Design system, portal, app, handoff"
+      },
+      {
+        "rotulo": "Time",
+        "valor": "15 designers"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Desafio",
+          "titulo": {
+            "forte": "Um portal que cresce todo mês.",
+            "suave": "Sem sistema, cada página vira uma variação."
+          },
+          "texto": "Muitas páginas, requisitos complexos e 15 designers trabalhando ao mesmo tempo.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Abordagem",
+          "titulo": {
+            "forte": "Governança do design system,",
+            "suave": "com lógica de Atomic Design."
+          },
+          "texto": "Componentes revistos um a um, variantes pensadas para reúso e estados documentados. O app entra no mesmo sistema do portal.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
+          "alt": "Componentes do design system do Sebrae e suas variantes"
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Entrega",
+          "titulo": {
+            "forte": "Componentes, variantes",
+            "suave": "e um handoff que o dev segue."
+          },
+          "texto": "Cada componente sai com estados, interações e especificação descritos.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/4/value/imagem.webp",
+          "alt": "Kit de handoff de fluxos do Sebrae"
+        }
+      },
+      {
+        "discriminant": "ia",
+        "value": {
+          "titulo": "A IA mediu e catalogou. As decisões foram minhas.",
+          "itens": [
+            {
+              "rotulo": "Diagnóstico",
+              "texto": "Medi com IA como o código usava o design system."
+            },
+            {
+              "rotulo": "Catálogo",
+              "texto": "Agrupei componentes parecidos para unificar."
+            },
+            {
+              "rotulo": "Handoff",
+              "texto": "Rascunho da documentação gerado do arquivo e revisado por mim."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Resultado",
+          "titulo": {
+            "forte": "Mais consistência,",
+            "suave": "menos tempo por página nova."
+          },
+          "texto": "Menos ruído entre design e desenvolvimento.",
+          "metrica": {
+            "numero": "15",
+            "legenda": "designers trabalhando em paralelo no mesmo sistema"
+          }
+        }
+      }
+    ]
+  }
+}

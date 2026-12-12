@@ -1,0 +1,13 @@
+{
+  "retrato": "../../assets/sobre/retrato.jpg",
+  "titulo": {
+    "forte": "Vim do código.",
+    "suave": "Desenho pensando em quem constrói."
+  },
+  "texto": "Autodidata. Passei por agência, insurtech e um dos maiores portais de serviços do país.",
+  "fotos": [],
+  "base": "Nova Santa Rita, RS",
+  "modelo": "Remoto",
+  "idiomas": "Português nativo · Inglês B1",
+  "email": "lucasjfvieira@gmail.com"
+}
