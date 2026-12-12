@@ -13,15 +13,17 @@ npm run check    # astro check
 
 ## Onde mexer
 
-- `src/data/site.ts`: e-mail, LinkedIn, currículo, linha "fora do trabalho" e fotos pessoais. Campo vazio não aparece no site.
-- `src/data/cases.ts`: cases da home, na ordem. `pagina: true` liga o link para `/cases/<slug>`. Case sem capa não aparece.
-- `src/pages/cases/`: uma página por case (hoje só `sebrae.astro`).
-- `src/assets/cases/`: capas e pranchas (WebP 16:9, exportadas do Figma).
+- **Conteúdo: pelo painel em `/keystatic`** (cases, ordem, textos da home, sobre, fotos, links). Como usar e como ligar o login no ar: [docs/painel.md](docs/painel.md).
+- `keystatic.config.ts`: campos do painel. `src/content.config.ts`: o mesmo modelo lido pelo Astro. Mudou um, mude o outro.
+- `src/content/`: o conteúdo em JSON (cases, home, sobre). `src/data/conteudo.ts` lê e ordena.
+- `src/pages/cases/[slug].astro`: modelo único das páginas de case, gerado para cada case com "Página do case publicada".
+- `src/assets/cases/<case>/` e `src/assets/sobre/`: imagens (o painel salva aqui).
+- `src/data/site.ts`: só as metatags.
 - `src/styles/global.css`: tipografia, botões, hover e as regras de mobile e toque.
 
 ## Publicação
 
-Vercel, importando este repositório (framework Astro, sem configuração extra). Quando houver domínio, defina `SITE_URL` em Settings > Environment Variables; sem ele o site sai com `noindex`.
+Vercel, importando este repositório (framework Astro, adaptador `@astrojs/vercel`). As páginas são estáticas; só `/keystatic` e `/api/keystatic` rodam como função. Quando houver domínio, defina `SITE_URL` em Settings > Environment Variables; sem ele o site sai com `noindex`.
 
 ## Regras
 

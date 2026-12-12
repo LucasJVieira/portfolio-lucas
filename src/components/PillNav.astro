@@ -1,5 +1,6 @@
 ---
-import foto from '../assets/lucas-vieira.jpg';
+import { getSobre } from '../data/conteudo';
+const foto = (await getSobre()).retrato;
 // Menu em pílula que aparece depois de 24 px de scroll. No mobile só o nome e o botão de contato.
 ---
 

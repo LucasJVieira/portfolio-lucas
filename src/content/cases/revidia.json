@@ -1,0 +1,18 @@
+{
+  "cliente": "Revidia",
+  "periodo": "",
+  "titulo": "Do discovery ao design system de um painel de dados",
+  "tag": "Discovery · Design system",
+  "capa": "../../assets/cases/revidia/capa.webp",
+  "capaAlt": "Capa do case Revidia: dashboard do painel",
+  "publicada": false,
+  "pagina": {
+    "descricao": "",
+    "titulo": {
+      "forte": "",
+      "suave": ""
+    },
+    "ficha": [],
+    "secoes": []
+  }
+}

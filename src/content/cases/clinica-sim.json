@@ -1,0 +1,18 @@
+{
+  "cliente": "Clínica Sim",
+  "periodo": "",
+  "titulo": "Site completo de uma rede de clínicas",
+  "tag": "Website",
+  "capa": "../../assets/cases/clinica-sim/capa.webp",
+  "capaAlt": "Capa do case Clínica Sim: páginas do site",
+  "publicada": false,
+  "pagina": {
+    "descricao": "",
+    "titulo": {
+      "forte": "",
+      "suave": ""
+    },
+    "ficha": [],
+    "secoes": []
+  }
+}

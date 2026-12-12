@@ -1,5 +1,7 @@
 ---
-import { links } from '../data/site';
+import { getHome, getSobre } from '../data/conteudo';
+const { contato } = await getHome();
+const { email } = await getSobre();
 ---
 
-<section id="contato" class="sec" style="margin: 0 12px; border-radius: 24px; background: #0e0e0e; color: #ffffff"><div class="wrap" style="display: flex; flex-direction: column; align-items: flex-start; gap: 40px"><h2 class="t-display" style="max-width: 900px">Tem uma vaga ou um projeto? <span style="color: #878787">Me conta em duas linhas.</span></h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px"><a class="btn bp" href={`mailto:${links.email}`} style="background: #ffffff; color: #0e0e0e">Escrever para o Lucas</a><span class="t-cap" style="color: #a8a8a8">{links.email}</span></div></div></section>
+<section id="contato" class="sec" style="margin: 0 12px; border-radius: 24px; background: #0e0e0e; color: #ffffff"><div class="wrap" style="display: flex; flex-direction: column; align-items: flex-start; gap: 40px"><h2 class="t-display" style="max-width: 900px">{contato.titulo.forte} {contato.titulo.suave && <span style="color: #878787">{contato.titulo.suave}</span>}</h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px"><a class="btn bp" href={`mailto:${email}`} style="background: #ffffff; color: #0e0e0e">{contato.botao}</a><span class="t-cap" style="color: #a8a8a8">{email}</span></div></div></section>

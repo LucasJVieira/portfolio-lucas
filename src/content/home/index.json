@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "rotulo": "Brasil · remoto",
+    "titulo": {
+      "forte": "Product Designer Sênior.",
+      "suave": "Do sistema ao handoff"
+    },
+    "subtitulo": "Design systems e produtos B2B. Hoje no portal e no app do Sebrae, pela Publicis."
+  },
+  "logos": {
+    "titulo": {
+      "forte": "Onze marcas.",
+      "suave": "De startup a portal nacional."
+    }
+  },
+  "projetos": {
+    "titulo": {
+      "forte": "Projetos",
+      "suave": "selecionados"
+    },
+    "periodo": "2022 a 2026",
+    "ordem": [
+      "sebrae",
+      "revidia",
+      "clinica-sim",
+      "bluecyber",
+      "itaicy"
+    ]
+  },
+  "como": {
+    "titulo": {
+      "forte": "Como trabalho,",
+      "suave": "em três hábitos"
+    },
+    "habitos": [
+      {
+        "icone": "grade",
+        "titulo": "Sistema antes da tela",
+        "texto": "Componentes e tokens definidos antes de multiplicar páginas.",
+        "ia": "Agentes auditam tokens, cores e espaçamento no Figma antes de eu multiplicar telas."
+      },
+      {
+        "icone": "codigo",
+        "titulo": "Perto do código",
+        "texto": "Vim do desenvolvimento. Sei o que custa construir.",
+        "ia": "Prototipo em código real com Claude Code e o Figma MCP, do componente à página."
+      },
+      {
+        "icone": "doc",
+        "titulo": "Handoff que responde",
+        "texto": "Estados e interações descritos em cada entrega.",
+        "ia": "A IA escreve o rascunho de estados e fluxos a partir do arquivo. Eu reviso e assino."
+      }
+    ]
+  },
+  "trajetoria": {
+    "titulo": {
+      "forte": "Trajetória",
+      "suave": "em quatro paradas"
+    },
+    "itens": [
+      {
+        "periodo": "2026 · hoje",
+        "empresa": "Publicis Groupe",
+        "resumo": "Portal e app do Sebrae",
+        "detalhe": "Time de 15 designers. Governança do design system, componentes e handoff do portal e do app.",
+        "atual": true
+      },
+      {
+        "periodo": "2025",
+        "empresa": "Acerta Promotora",
+        "resumo": "App e sistema web B2B2C",
+        "detalhe": "App com mais de 110 mil downloads. Sistema web usado por mais de 4.000 pessoas.",
+        "atual": false
+      },
+      {
+        "periodo": "2022 a 2025",
+        "empresa": "Bluecyber Seguros",
+        "resumo": "Design system de uma insurtech",
+        "detalhe": "Primeiro design system da empresa. No período, ela captou US$ 1,5 milhão e chegou a 7 países.",
+        "atual": false
+      },
+      {
+        "periodo": "2022 a 2023",
+        "empresa": "Ferreri · Angelus",
+        "resumo": "Design system e handoff",
+        "detalhe": "Design system, componentes responsivos e handoff entre design e desenvolvimento.",
+        "atual": false
+      }
+    ]
+  },
+  "contato": {
+    "titulo": {
+      "forte": "Tem uma vaga ou um projeto?",
+      "suave": "Me conta em duas linhas."
+    },
+    "botao": "Escrever para o Lucas"
+  }
+}
