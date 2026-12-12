@@ -13,11 +13,11 @@ const visiveis = await getCasesHome();
       <h2 class="t-display">{projetos.titulo.forte} {projetos.titulo.suave && <span style="color: #6b6b6b">{projetos.titulo.suave}</span>}</h2>
       <p class="t-cap" style="color: #5e5e5e">{visiveis.length} cases{projetos.periodo && ` · ${projetos.periodo}`}</p>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 16px">
-      {visiveis.map((c) => {
+    <div class="pilha" style="display: flex; flex-direction: column; gap: 16px">
+      {visiveis.map((c, i) => {
         const Tag = c.publicada ? 'a' : 'article';
         return (
-          <Tag class={c.publicada ? 'pj' : 'pj pj-sem'} href={c.publicada ? `/cases/${c.slug}` : undefined} style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff">
+          <Tag class={c.publicada ? 'pj' : 'pj pj-sem'} href={c.publicada ? `/cases/${c.slug}` : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
             <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 16px">
               <div style="display: flex; flex-direction: column; gap: 12px">
                 <span class="t-cap" style="color: #5e5e5e">{c.periodo ? `${c.cliente} · ${c.periodo}` : c.cliente}</span>
@@ -33,7 +33,7 @@ const visiveis = await getCasesHome();
                 )}
               </div>
             </div>
-            <div style="flex: 2 1 420px; min-width: 0">
+            <div class="pjimg-w" style="flex: 2 1 420px; min-width: 0">
               <Image class="pjimg" src={c.capa!} alt={c.capaAlt} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 60vw" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #e0e0e0" />
             </div>
           </Tag>

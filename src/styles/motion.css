@@ -1,0 +1,110 @@
+/* Sistema de motion do portfólio. Mesma regra do site da Panduca (ADR 0015 de lá): algo só se move quando entra
+   na tela, quando a pessoa rola ou quando muda de estado. Sem bounce, sem loop infinito, só transform, opacity,
+   filter e clip-path. Com movimento reduzido, nada desliza: só aparece.
+   Todo tempo e toda curva do site saem destes tokens. */
+:root {
+  --dur-fast: 150ms;      /* cor, opacidade de hover */
+  --dur-base: 300ms;      /* estados: abrir, girar, levantar */
+  --dur-reveal: 560ms;    /* entrada de bloco */
+  --dur-hero: 720ms;      /* entrada do hero e do menu */
+  --dur-draw: 1280ms;     /* linhas desenhando */
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --shift: 16px;          /* distância de entrada */
+  --stagger: 90ms;        /* atraso entre irmãos */
+  --azul: #0066ff;
+}
+
+/* ---------- Grade viva do hero (src/scripts/hero-grade.ts) ---------- */
+.hero-grade { position: absolute; inset: 0; display: block; pointer-events: none; color: rgba(255, 255, 255, .2); }
+.hero-grade .linhas { color: rgba(255, 255, 255, .1); }
+.hero-grade-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-hero) var(--ease-out); }
+.hero-grade[data-ativa] .hero-grade-canvas { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-grade[data-ativa] .linhas { visibility: hidden; }
+}
+
+/* ---------- Entradas de bloco (src/scripts/motion.ts marca .entrou) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .entradas [data-entra]:not(.entrou) { opacity: 0; transform: translateY(var(--shift)); }
+  .entradas [data-entra] {
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--ordem, 0) * var(--stagger));
+  }
+  .entradas [data-entra].sem-entrada { transition: none; }
+}
+
+/* ---------- Projetos empilhando (data-pilha no <html>; --p vem do motion.ts) ----------
+   --p: 0 enquanto o card está livre, 1 quando o próximo já o cobriu. --e: 0 a 1 enquanto o card entra. */
+.pilha > .pj { transform-origin: 50% 0; }
+
+/* A · Pilha: cada card gruda um pouco abaixo do anterior; o de trás recua e escurece. */
+[data-pilha="a"] .pilha > .pj {
+  position: sticky;
+  top: calc(88px + var(--i, 0) * 14px);
+  scale: calc(1 - var(--p, 0) * .05);
+  filter: brightness(calc(1 - var(--p, 0) * .12));
+}
+
+/* B · Baralho: todos grudam no mesmo ponto; o de trás afunda, perde foco e some atrás do novo. */
+[data-pilha="b"] .pilha { gap: 32px !important; }
+[data-pilha="b"] .pilha > .pj {
+  position: sticky;
+  top: 96px;
+  scale: calc(1 - var(--p, 0) * .1);
+  translate: 0 calc(var(--p, 0) * -24px);
+  filter: blur(calc(var(--p, 0) * 3px)) brightness(calc(1 - var(--p, 0) * .25));
+}
+
+/* C · Cortina: sem grudar. Cada card sobe e se abre do centro enquanto entra; a capa desce de zoom. */
+[data-pilha="c"] .pilha > .pj {
+  translate: 0 calc((1 - var(--e, 1)) * 64px);
+  clip-path: inset(calc((1 - var(--e, 1)) * 10%) calc((1 - var(--e, 1)) * 6%) round 12px);
+}
+[data-pilha="c"] .pilha .pjimg { scale: calc(1 + (1 - var(--e, 1)) * .12); }
+[data-pilha="c"] .pilha .pjimg-w { overflow: hidden; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pilha > .pj { scale: none !important; translate: none !important; filter: none !important; clip-path: none !important; }
+  .pilha .pjimg { scale: none !important; }
+}
+
+/* ---------- Menu em pílula (data-menu no <html>) ----------
+   A visibilidade só muda depois da saída terminar, para o menu não sumir de uma vez. */
+.pillw {
+  transition:
+    opacity var(--dur-hero) var(--ease-out),
+    transform var(--dur-hero) var(--ease-out),
+    visibility 0s linear var(--dur-hero) !important;
+}
+.pillw.on { transition-delay: 0s !important; }
+
+/* 1 · Desliza e funde: desce 24 px com um leve aumento de escala, na curva longa. */
+[data-menu="1"] .pillw:not(.on) { opacity: 0; transform: translateY(-24px) scale(.96); visibility: hidden; }
+
+/* 2 · Some ao descer, volta ao subir: fica fora do caminho enquanto a pessoa lê. */
+[data-menu="2"] .pillw:not(.on),
+[data-menu="2"] .pillw.on.desce { opacity: 0; transform: translateY(calc(-100% - 16px)); visibility: hidden; }
+[data-menu="2"] .pillw.on.desce { transition-delay: 0s, 0s, var(--dur-hero) !important; }
+
+/* 3 · Segue o dedo: aparece na mesma medida do scroll (--m de 0 a 1), sem tempo próprio. */
+[data-menu="3"] .pillw {
+  opacity: var(--m, 0) !important;
+  transform: translateY(calc((1 - var(--m, 0)) * -32px)) !important;
+  visibility: visible !important;
+  transition: none !important;
+}
+[data-menu="3"] .pillw nav { pointer-events: var(--m-eventos, none) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pillw, [data-menu] .pillw { transform: none !important; }
+}
+
+/* ---------- Laboratório (só com ?lab) ---------- */
+.lab { position: fixed; left: 12px; bottom: 12px; z-index: 50; display: none; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; background: #161616; color: #ffffff; border: 1px solid rgba(255, 255, 255, .12); font: 500 .75rem/1.4 var(--f-body); }
+[data-lab] .lab { display: flex; }
+.lab > div { display: flex; align-items: center; gap: 4px; }
+.lab span { width: 56px; color: #a8a8a8; font-family: 'JetBrains Mono Variable', monospace; text-transform: uppercase; letter-spacing: .06em; }
+.lab button { min-width: 36px; height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: inherit; font: inherit; cursor: pointer; }
+.lab button[aria-pressed="true"] { background: var(--azul); }
