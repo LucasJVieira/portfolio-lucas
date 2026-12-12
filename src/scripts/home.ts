@@ -1,6 +1,6 @@
 // Interações da home, sem dependências.
-// 1. Linhas do hero endireitam conforme o scroll (as entradas são CSS).
-// 2. Menu em pílula aparece depois de 24 px.
+// 1. Linhas do hero (fallback da grade viva) endireitam conforme o scroll.
+// (O menu em pílula agora fica em motion.ts.)
 // 3. Textura quadriculada da cortina de IA segue o mouse (só com ponteiro fino).
 
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +9,6 @@ const linhas = [...document.querySelectorAll<SVGPathElement>('.linhas path[data-
   n: el.dataset.n!.split(',').map(Number),
   x: el.dataset.eixo === 'x',
 }));
-const pill = document.querySelector<HTMLElement>('.pillw');
 
 function caminho(n: number[], x: boolean, t: number) {
   const m = x ? (n[0] + n[6]) / 2 : (n[1] + n[7]) / 2;
@@ -22,7 +21,6 @@ let quadro = 0;
 function aoRolar() {
   quadro = 0;
   const y = window.scrollY;
-  pill?.classList.toggle('on', y > 24);
   if (reduz) return;
   const b = Math.min(1, Math.max(0, y / 560));
   const t = 1 - Math.pow(1 - b, 3);
