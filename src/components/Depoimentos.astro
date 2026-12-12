@@ -1,0 +1,92 @@
+---
+// Depoimentos (v1): uma citação grande por vez, com setas e pontos. Sem JS, todas aparecem em lista.
+// Texto até 150 caracteres (limite no painel). Sem depoimentos no painel, a seção some.
+import { getCollection } from 'astro:content';
+import { getHome } from '../data/conteudo';
+const { depoimentos } = await getHome();
+const itens = depoimentos?.itens.filter((d) => d.texto && d.nome) ?? [];
+const publicadas = new Set((await getCollection('cases', (c) => c.data.publicada)).map((c) => c.id));
+const nomes = new Map((await getCollection('cases')).map((c) => [c.id, c.data.cliente]));
+const iniciais = (n: string) => n.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+const dois = (n: number) => String(n).padStart(2, '0');
+---
+
+{itens.length > 0 && (
+  <div style="background: #f2f2f2; padding: 0 12px clamp(56px, 9vw, 128px)">
+  <section id="depoimentos" class="sec" style="border-radius: 24px; background: #0e0e0e; color: #ffffff">
+    <div class="wrap dp" style="display: flex; flex-direction: column; gap: 48px">
+      {depoimentos?.rotulo && <h2 class="t-cap" style="color: #a8a8a8">{depoimentos.rotulo}</h2>}
+      <div class="dp-list" aria-live="polite">
+        {itens.map((d, i) => (
+          <figure class="dp-item" data-i={i} style="margin: 0; display: flex; flex-direction: column; gap: 48px">
+            <blockquote style="margin: 0"><p class="t-display" style="max-width: 1100px">“{d.texto}”</p></blockquote>
+            <figcaption style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.14)">
+              <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+                {d.foto ? (
+                  <img src={d.foto.src} width="56" height="56" alt="" loading="lazy" style="flex: none; width: 56px; height: 56px; border-radius: 999px; object-fit: cover" />
+                ) : (
+                  <span aria-hidden="true" class="t-cap" style="flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: #161616; color: #c4c4c4">{iniciais(d.nome)}</span>
+                )}
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <cite class="t-title" style="font-style: normal">{d.nome}</cite>
+                  {d.cargo && <span class="t-sm" style="color: #a8a8a8">{d.cargo}</span>}
+                  {(d.relacao || d.traduzido) && <span class="t-cap" style="color: #6699ff">{[d.relacao, d.traduzido && 'Traduzido do inglês'].filter(Boolean).join(' · ')}</span>}
+                </div>
+              </div>
+              {d.case && publicadas.has(d.case) && (
+                <a class="btn bs" href={`/cases/${d.case}`} style="background: rgba(255,255,255,.1); padding: 0 22px">Ver o case {nomes.get(d.case)}</a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {itens.length > 1 && (
+        <div class="dp-ctrl" style="flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px 24px">
+          <div style="display: flex; gap: 6px">
+            {itens.map((d, i) => <button class="dp-pt" type="button" data-ir={i} aria-label={`Depoimento ${i + 1}: ${d.nome}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+          </div>
+          <span class="t-cap dp-cont" style="color: #a8a8a8; font-variant-numeric: tabular-nums">01 / {dois(itens.length)}</span>
+          <button class="dp-nav" type="button" data-passo="-1" aria-label="Depoimento anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l-6 6 6 6" /></svg></button>
+          <button class="dp-nav" type="button" data-passo="1" aria-label="Próximo depoimento"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l6 6-6 6" /></svg></button>
+        </div>
+      )}
+    </div>
+  </section>
+  </div>
+)}
+
+<script>
+  // Mostra um depoimento por vez. Setas, pontos, teclado (← →) e arrasto no toque.
+  for (const raiz of document.querySelectorAll<HTMLElement>('.dp')) {
+    const itens = [...raiz.querySelectorAll<HTMLElement>('.dp-item')];
+    if (itens.length < 2) continue;
+    const pontos = [...raiz.querySelectorAll<HTMLButtonElement>('.dp-pt')];
+    const cont = raiz.querySelector<HTMLElement>('.dp-cont');
+    const n = itens.length;
+    let atual = 0;
+    const dois = (x: number) => String(x).padStart(2, '0');
+    const ir = (k: number) => {
+      atual = (k + n) % n;
+      itens.forEach((el, i) => { el.hidden = i !== atual; });
+      pontos.forEach((p, i) => p.setAttribute('aria-current', i === atual ? 'true' : 'false'));
+      if (cont) cont.textContent = `${dois(atual + 1)} / ${dois(n)}`;
+    };
+    raiz.classList.add('dp-js');
+    ir(0);
+    raiz.querySelectorAll<HTMLButtonElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.passo))));
+    pontos.forEach((p) => p.addEventListener('click', () => ir(Number(p.dataset.ir))));
+    raiz.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') ir(atual + 1);
+      if (e.key === 'ArrowLeft') ir(atual - 1);
+    });
+    let x0: number | null = null;
+    const lista = raiz.querySelector<HTMLElement>('.dp-list')!;
+    lista.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lista.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 48) ir(atual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+</script>

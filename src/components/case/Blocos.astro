@@ -1,0 +1,115 @@
+---
+// Seções da página de case, na ordem do painel. Os três formatos usam os mesmos blocos:
+// muda o tema (claro ou escuro) e o modo (largo: texto em duas colunas; coluna: tudo empilhado, ao lado do índice).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ancoras } from '../../data/case';
+
+type Secoes = CollectionEntry<'cases'>['data']['pagina']['secoes'];
+interface Props { secoes: Secoes; escuro?: boolean; coluna?: boolean }
+const { secoes, escuro = false, coluna = false } = Astro.props;
+const ids = ancoras(secoes as never);
+const cor = escuro
+  ? { rot: '#a8a8a8', suave: '#878787', texto: '#c4c4c4', card: '#161616' }
+  : { rot: '#5e5e5e', suave: '#6b6b6b', texto: '#525252', card: '#ffffff' };
+const larg = coluna ? '(max-width: 900px) 100vw, 900px' : '(max-width: 1400px) 100vw, 1360px';
+---
+
+{secoes.map((s, i) => {
+  const id = ids[i];
+  if (s.discriminant === 'texto') {
+    const v = s.value;
+    return coluna ? (
+      <section id={id} class="cs-alvo" data-entra style="display: flex; flex-direction: column; gap: 20px">
+        {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
+        <h2 class="t-statement">{v.titulo.forte} {v.titulo.suave && <span style={`color: ${cor.suave}`}>{v.titulo.suave}</span>}</h2>
+        {v.texto && <p class="t-body" style={`max-width: 680px; color: ${cor.texto}`}>{v.texto}</p>}
+        {v.metrica.numero && <div style={`display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 24px 32px; border-radius: 12px; background: ${cor.card}`}><span class="t-display" style="font-family: 'JetBrains Mono Variable', monospace; font-variant-numeric: tabular-nums">{v.metrica.numero}</span><span class="t-sm" style={`flex: 1 1 200px; color: ${cor.texto}`}>{v.metrica.legenda}</span></div>}
+      </section>
+    ) : (
+      <section id={id} class="cs-alvo" data-entra style="display: flex; flex-wrap: wrap; gap: 16px clamp(40px, 6vw, 96px)">
+        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
+          <h2 class="t-statement">{v.titulo.forte} {v.titulo.suave && <span style={`color: ${cor.suave}`}>{v.titulo.suave}</span>}</h2>
+        </div>
+        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-top: 34px">
+          {v.texto && <p class="t-body" style={`max-width: 520px; color: ${cor.texto}`}>{v.texto}</p>}
+          {v.metrica.numero && <div style={`display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 24px 32px; border-radius: 12px; background: ${cor.card}`}><span class="t-display" style="font-family: 'JetBrains Mono Variable', monospace; font-variant-numeric: tabular-nums">{v.metrica.numero}</span><span class="t-sm" style={`flex: 1 1 200px; color: ${cor.texto}`}>{v.metrica.legenda}</span></div>}
+        </div>
+      </section>
+    );
+  }
+  if (s.discriminant === 'imagem') {
+    const v = s.value;
+    return v.imagem ? (
+      <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+        <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[800, 1600, 2400]} sizes={larg} data-full={v.imagem.src} />
+        {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
+      </figure>
+    ) : null;
+  }
+  if (s.discriminant === 'galeria') {
+    const v = s.value;
+    const imgs = v.imagens.filter((x) => x.imagem);
+    return imgs.length ? (
+      <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style={`display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${imgs.length > 1 ? '400px' : '100%'}), 1fr)); gap: 16px`}>
+          {imgs.map((x) => <Image class="cs-fig zoom" src={x.imagem!} alt={x.alt} widths={[600, 1200, 2400]} sizes={imgs.length > 1 ? '(max-width: 900px) 100vw, 50vw' : larg} data-full={x.imagem!.src} />)}
+        </div>
+        {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
+      </figure>
+    ) : null;
+  }
+  if (s.discriminant === 'feature') {
+    const v = s.value;
+    return (
+      <section id={id} class={`cs-alvo cs-feat${v.lado === 'esquerda' ? ' esq' : ''}`} data-entra>
+        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
+          {v.titulo && <h2 class="t-statement">{v.titulo}</h2>}
+          {v.texto && <p class="t-body" style={`color: ${cor.texto}`}>{v.texto}</p>}
+          {v.etiquetas.length > 0 && <div style="display: flex; flex-wrap: wrap; gap: 8px">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
+        </div>
+        {v.imagem && <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[600, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" data-full={v.imagem.src} style="flex: 1.6 1 480px; min-width: 0; width: auto; aspect-ratio: 16 / 10" />}
+      </section>
+    );
+  }
+  if (s.discriminant === 'destaque') {
+    const v = s.value;
+    return v.numero ? (
+      <section id={id} data-entra style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: clamp(24px, 3.4vw, 48px); border-radius: 12px; background: #161616; color: #ffffff">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          {v.rotulo && <p class="t-cap" style="color: #a8a8a8">{v.rotulo}</p>}
+          <span class="t-xl" style="font-variant-numeric: tabular-nums">{v.numero}</span>
+        </div>
+        {v.legenda && <p class="t-body" style="flex: 0 1 440px; color: #c4c4c4">{v.legenda}</p>}
+      </section>
+    ) : null;
+  }
+  if (s.discriminant === 'decisoes') {
+    const v = s.value;
+    if (!v.itens.length) return null;
+    return (
+      <section id={id} class="cs-alvo" data-entra style="display: flex; flex-direction: column; gap: 24px">
+        {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
+        {v.titulo.forte && <h2 class="t-statement">{v.titulo.forte} {v.titulo.suave && <span style={`color: ${cor.suave}`}>{v.titulo.suave}</span>}</h2>}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+          {v.itens.map((x) => (
+            <div style={`display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.8vw, 32px); border-radius: 12px; background: ${cor.card}`}>
+              {x.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{x.rotulo}</p>}
+              <h3 class="t-title">{x.titulo}</h3>
+              <p class="t-sm" style={`color: ${cor.texto}`}>{x.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  const v = s.value;
+  return (
+    <section id={id} data-entra class="txs" style="display: flex; flex-direction: column; gap: 40px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #0066ff; color: #ffffff">
+      <div style="display: flex; flex-direction: column; gap: 16px"><p class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff; flex: none"></span>IA neste projeto</p><h2 class="t-statement" style="max-width: 720px">{v.titulo}</h2></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">{v.itens.map((x) => (<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.4)"><span class="t-cap">{x.rotulo}</span><span class="t-body">{x.texto}</span></div>))}</div>
+    </section>
+  );
+})}

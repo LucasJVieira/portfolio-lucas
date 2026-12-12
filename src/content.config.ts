@@ -14,12 +14,16 @@ const cases = defineCollection({
       periodo: texto,
       titulo: z.string(),
       tag: texto,
+      formato: z.enum(['sistema', 'narrativa', 'galeria']).default('sistema'),
       capa: image().optional(),
+      logo: image().optional(),
       capaAlt: texto,
       publicada: z.boolean().default(false),
       pagina: z.object({
         descricao: texto,
         titulo: duasPartes,
+        intro: texto,
+        escopo: z.array(z.string()).default([]),
         ficha: z.array(z.object({ rotulo: texto, valor: texto })).default([]),
         secoes: z
           .array(
@@ -35,7 +39,31 @@ const cases = defineCollection({
               }),
               z.object({
                 discriminant: z.literal('imagem'),
-                value: z.object({ imagem: image().optional(), alt: texto }),
+                value: z.object({ imagem: image().optional(), alt: texto, legenda: texto }),
+              }),
+              z.object({
+                discriminant: z.literal('galeria'),
+                value: z.object({ imagens: z.array(z.object({ imagem: image().optional(), alt: texto })).default([]), legenda: texto }),
+              }),
+              z.object({
+                discriminant: z.literal('feature'),
+                value: z.object({
+                  rotulo: texto,
+                  titulo: texto,
+                  texto: texto,
+                  imagem: image().optional(),
+                  alt: texto,
+                  etiquetas: z.array(z.string()).default([]),
+                  lado: z.enum(['direita', 'esquerda']).default('direita'),
+                }),
+              }),
+              z.object({
+                discriminant: z.literal('decisoes'),
+                value: z.object({ rotulo: texto, titulo: duasPartes, itens: z.array(z.object({ rotulo: texto, titulo: texto, texto: texto })).max(3).default([]) }),
+              }),
+              z.object({
+                discriminant: z.literal('destaque'),
+                value: z.object({ rotulo: texto, numero: texto, legenda: texto }),
               }),
               z.object({
                 discriminant: z.literal('ia'),
@@ -50,10 +78,26 @@ const cases = defineCollection({
 
 const home = defineCollection({
   loader: glob({ pattern: 'index.json', base: './src/content/home' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     hero: z.object({ rotulo: texto, titulo: duasPartes, subtitulo: texto }),
     logos: z.object({ titulo: duasPartes }),
     projetos: z.object({ titulo: duasPartes, periodo: texto, ordem: z.array(z.string().nullable()).default([]) }),
+    porQue: z
+      .object({
+        rotulo: texto,
+        titulo: duasPartes,
+        razoes: z.array(z.object({ icone: z.enum(['olho', 'grade', 'codigo', 'ia']), titulo: texto, texto: texto, ia: z.boolean().default(false) })).default([]),
+        publicos: z.array(z.object({ rotulo: texto, titulo: texto, itens: z.array(z.string()).default([]), botao: texto })).default([]),
+      })
+      .optional(),
+    depoimentos: z
+      .object({
+        rotulo: texto,
+        itens: z
+          .array(z.object({ texto: texto, nome: texto, cargo: texto, relacao: texto, foto: image().optional(), traduzido: z.boolean().default(false), case: z.string().nullish() }))
+          .default([]),
+      })
+      .optional(),
     como: z.object({
       titulo: duasPartes,
       habitos: z.array(z.object({ icone: z.enum(['grade', 'codigo', 'doc']), titulo: texto, texto: texto, ia: texto })),

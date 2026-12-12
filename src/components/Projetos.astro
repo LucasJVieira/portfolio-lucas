@@ -1,7 +1,8 @@
 ---
-// Projetos em faixas largas. Capas em cinza que ganham cor no hover; no toque já aparecem em cor.
+// Projetos em faixas largas, empilhando em baralho no scroll (motion.css). Capa no estilo Wirkus:
+// imagem em cor com o logo do cliente; no hover amplia e desfoca, o logo fica nítido.
 // No mobile a imagem vem antes do texto (global.css).
-import { Image } from 'astro:assets';
+import CapaCase from './CapaCase.astro';
 import { getCasesHome, getHome } from '../data/conteudo';
 const { projetos } = await getHome();
 const visiveis = await getCasesHome();
@@ -17,7 +18,7 @@ const visiveis = await getCasesHome();
       {visiveis.map((c, i) => {
         const Tag = c.publicada ? 'a' : 'article';
         return (
-          <Tag class={c.publicada ? 'pj' : 'pj pj-sem'} href={c.publicada ? `/cases/${c.slug}` : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
+          <Tag class={c.publicada ? 'pj capa-hover' : 'pj pj-sem'} href={c.publicada ? `/cases/${c.slug}` : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
             <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 16px">
               <div style="display: flex; flex-direction: column; gap: 12px">
                 <span class="t-cap" style="color: #5e5e5e">{c.periodo ? `${c.cliente} · ${c.periodo}` : c.cliente}</span>
@@ -34,7 +35,7 @@ const visiveis = await getCasesHome();
               </div>
             </div>
             <div class="pjimg-w" style="flex: 2 1 420px; min-width: 0">
-              <Image class="pjimg" src={c.capa!} alt={c.capaAlt} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 60vw" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #e0e0e0" />
+              <CapaCase capa={c.capa!} alt={c.capaAlt} cliente={c.cliente} logo={c.logo} />
             </div>
           </Tag>
         );

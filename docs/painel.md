@@ -9,10 +9,13 @@ O painel fica em `/keystatic`. Ele edita os arquivos de `src/content/` e as imag
 
 | No painel | O que muda no site |
 | --- | --- |
-| Cases | Cliente, ano, título do card, etiqueta, capa, e a página do case inteira (ficha, seções de texto, imagens, bloco de IA, métrica). |
+| Cases | Cliente, ano, título do card, etiqueta, capa, logo do cliente (SVG, aparece em branco sobre a capa) e a página do case inteira (introdução, ficha, escopo e seções). |
+| Cases > Formato da página | **Sistema** (claro, peças, regras e handoff; ex.: Sebrae), **Narrativa** (claro, capa panorâmica e índice lateral com as seções que têm rótulo; ex.: Revidia) ou **Galeria** (escuro, capa primeiro, feature por feature; ex.: Itaicy). |
+| Cases > Seções da página | Blocos em qualquer ordem e em qualquer formato: Texto, Imagem (com legenda), Galeria, Feature (texto ao lado da imagem), Decisões (1 a 3 cards), Número em destaque (card escuro) e IA neste projeto (bloco azul). |
 | Cases > Página do case publicada | Ligado: o card vira link e a página `/cases/<endereço>` é gerada. Desligado: o card aparece sem link. |
 | Home > Projetos > Cases na home | Ordem dos cases (arraste). Case fora da lista não aparece. Case sem capa também não. |
-| Home | Textos do topo, marcas, Como trabalho (3 hábitos e o bloco azul de IA), Trajetória e Contato. |
+| Home | Textos do topo, marcas, Por que me escolher (razões e os dois públicos), Como trabalho (3 hábitos e o bloco azul de IA), Depoimentos, Trajetória e Contato. |
+| Home > Depoimentos | Até 150 caracteres por depoimento (o painel bloqueia acima disso). Use as palavras da pessoa: corte, não reescreva. Marque "Traduzido do inglês" quando for o caso. Sem depoimentos, a seção some. |
 | Sobre mim e links | Retrato (também usado no menu), texto, linha "fora do trabalho", fotos pessoais, base, idiomas, e-mail, LinkedIn e PDF do currículo. |
 
 Campo vazio não aparece no site. Os logos das marcas continuam no código (`src/assets/logos`).

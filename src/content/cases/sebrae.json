@@ -3,7 +3,9 @@
   "periodo": "2026",
   "titulo": "Portal e app num só design system",
   "tag": "Design system",
+  "formato": "sistema",
   "capa": "../../assets/cases/sebrae/capa.webp",
+  "logo": "../../assets/cases/sebrae/logo.svg",
   "capaAlt": "Capa do case Sebrae: componentes do design system",
   "publicada": true,
   "pagina": {
