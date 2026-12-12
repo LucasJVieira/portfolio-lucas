@@ -1,6 +1,6 @@
 # Portfólio · Lucas Vieira
 
-Site pessoal em Astro (saída estática), no estilo da Panduca: grafite neutro, azul sinal #0066ff, Switzer e JetBrains Mono.
+Site pessoal em Astro (saída estática), no estilo da Panduca: grafite neutro, azul sinal #0066ff, Instrument Sans (títulos), Poppins (texto) e JetBrains Mono (rótulos), como o site da Panduca.
 
 ## Rodar
 

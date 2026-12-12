@@ -1,6 +1,11 @@
 ---
-// Layout base: fontes servidas pelo próprio site (Switzer em public/fonts, JetBrains Mono do @fontsource), estilos e metadados.
+// Layout base: fontes servidas pelo próprio site (Instrument Sans, Poppins e JetBrains Mono, todas do @fontsource, OFL), estilos e metadados.
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
+import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -25,7 +30,7 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0e0e0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/switzer-variable.woff2" crossorigin />
+    {[instrument, poppins400].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.nome} />
     <meta property="og:locale" content={site.locale} />
