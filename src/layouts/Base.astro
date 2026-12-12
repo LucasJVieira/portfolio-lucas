@@ -38,24 +38,7 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <script is:inline>
-      // Liga o motion (html.js) e, no modo laboratório (?lab), aplica as versões escolhidas antes de pintar.
-      (function () {
-        var h = document.documentElement, q = new URLSearchParams(location.search), m, c;
-        h.classList.add('js');
-        try {
-          if (q.has('lab')) localStorage.setItem('lv-lab', '1');
-          if (q.get('lab') === '0') localStorage.removeItem('lv-lab');
-          if (localStorage.getItem('lv-lab')) {
-            h.dataset.lab = '';
-            m = q.get('pilha') || localStorage.getItem('lv-pilha');
-            c = q.get('menu') || localStorage.getItem('lv-menu');
-          }
-        } catch (e) {}
-        h.dataset.pilha = /^[abc]$/.test(m) ? m : 'a';
-        h.dataset.menu = /^[123]$/.test(c) ? c : '1';
-      })();
-    </script>
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip t-sm" href="#conteudo">Pular para o conteúdo</a>

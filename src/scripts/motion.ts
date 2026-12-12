@@ -1,8 +1,8 @@
 // Motion do site inteiro (tokens em src/styles/motion.css).
 // 1. Scroll suave com Lenis, só com ponteiro fino (no toque a rolagem nativa já é suave), como no site da Panduca.
 // 2. Entradas: títulos e blocos de cada seção sobem e aparecem uma vez, ao entrar na tela.
-// 3. Projetos empilhando: calcula --p (o quanto o card já foi coberto) e --e (o quanto já entrou).
-// 4. Menu em pílula nas três versões do laboratório.
+// 3. Projetos empilhando em baralho: calcula --p (o quanto cada card já foi coberto).
+// 4. Menu em pílula: aparece depois de 24 px, some ao descer e volta ao subir.
 // 5. Grade viva do hero (a ilha só carrega se houver hero).
 // Com movimento reduzido: sem Lenis, sem entradas, sem empilhar com escala.
 import Lenis from 'lenis';
@@ -64,19 +64,10 @@ const limita = (v: number) => Math.min(1, Math.max(0, v));
 function medir() {
   quadro = 0;
   const y = scrollY;
-  const vh = innerHeight;
-  const versao = h.dataset.pilha;
 
   if (!reduz && cards.length) {
     const rects = cards.map((c) => c.getBoundingClientRect());
     cards.forEach((card, i) => {
-      if (versao === 'c') {
-        // Entra enquanto o topo vai de 100% a 55% da tela.
-        card.style.setProperty('--e', limita((vh - rects[i].top) / (vh * 0.45)).toFixed(3));
-        card.style.removeProperty('--p');
-        return;
-      }
-      card.style.removeProperty('--e');
       const prox = rects[i + 1];
       if (!prox) return card.style.setProperty('--p', '0');
       // Coberto na medida em que o próximo sobe do fundo do card atual até o topo dele.
@@ -91,38 +82,12 @@ function medir() {
     const sobe = y < yAnterior - 2;
     if (desce) pill.classList.add('desce');
     else if (sobe) pill.classList.remove('desce');
-    const m = limita((y - 24) / 96);
-    pill.style.setProperty('--m', m.toFixed(3));
-    pill.style.setProperty('--m-eventos', m > 0.5 ? 'auto' : 'none');
   }
   yAnterior = y;
 }
 addEventListener('scroll', () => { if (!quadro) quadro = requestAnimationFrame(medir); }, { passive: true });
 addEventListener('resize', () => { if (!quadro) quadro = requestAnimationFrame(medir); });
 medir();
-
-// Laboratório (?lab): troca de versão sem recarregar.
-if ('lab' in h.dataset) {
-  const painel = document.createElement('div');
-  painel.className = 'lab';
-  painel.setAttribute('role', 'group');
-  painel.setAttribute('aria-label', 'Versões de motion');
-  const grupos: [string, string, string[]][] = [['pilha', 'Projetos', ['a', 'b', 'c']], ['menu', 'Menu', ['1', '2', '3']]];
-  painel.innerHTML = grupos
-    .map(([chave, rotulo, opcoes]) => `<div><span>${rotulo}</span>${opcoes.map((o) => `<button type="button" data-k="${chave}" data-v="${o}">${o.toUpperCase()}</button>`).join('')}</div>`)
-    .join('');
-  const marcar = () => painel.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(h.dataset[b.dataset.k!] === b.dataset.v)));
-  painel.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    h.dataset[b.dataset.k!] = b.dataset.v!;
-    try { localStorage.setItem(`lv-${b.dataset.k}`, b.dataset.v!); } catch {}
-    marcar();
-    medir();
-  });
-  marcar();
-  document.body.append(painel);
-}
 
 // 5. Grade do hero
 if (document.querySelector('lv-hero-grade')) import('./hero-grade');
