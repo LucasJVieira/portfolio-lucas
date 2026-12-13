@@ -1,0 +1,33 @@
+{
+  "cliente": "Hulala",
+  "periodo": "",
+  "titulo": "Site de uma marca de alimentos",
+  "tag": "Website",
+  "formato": "flash",
+  "capa": "../../assets/cases/hulala/capa.webp",
+  "capaAlt": "Notebook numa bancada de cozinha com a home do site da Hulala na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Hulala: site de uma marca de alimentos.",
+    "titulo": {
+      "forte": "O site da Hulala,",
+      "suave": "uma marca de alimentos"
+    },
+    "intro": "Site da Hulala, marca de alimentos. O roxo da marca conduz a página, e a fotografia de produto ocupa metade da primeira dobra.",
+    "escopo": [
+      "Web design"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Cliente",
+        "valor": "Hulala"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Alimentos"
+      }
+    ],
+    "secoes": []
+  }
+}

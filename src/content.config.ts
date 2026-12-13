@@ -14,10 +14,11 @@ const cases = defineCollection({
       periodo: texto,
       titulo: z.string(),
       tag: texto,
-      formato: z.enum(['sistema', 'narrativa', 'galeria']).default('sistema'),
+      formato: z.enum(['sistema', 'narrativa', 'galeria', 'flash']).default('sistema'),
       capa: image().optional(),
       logo: image().optional(),
       capaAlt: texto,
+      site: texto,
       publicada: z.boolean().default(false),
       pagina: z.object({
         descricao: texto,
@@ -82,6 +83,7 @@ const home = defineCollection({
     hero: z.object({ rotulo: texto, titulo: duasPartes, subtitulo: texto }),
     logos: z.object({ titulo: duasPartes }),
     projetos: z.object({ titulo: duasPartes, periodo: texto, ordem: z.array(z.string().nullable()).default([]) }),
+    mais: z.object({ titulo: duasPartes, texto: texto, ordem: z.array(z.string().nullable()).default([]) }).optional(),
     porQue: z
       .object({
         rotulo: texto,

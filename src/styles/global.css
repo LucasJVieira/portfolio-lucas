@@ -109,3 +109,28 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 @media (max-width:900px){.cs-aside{display:none}}
 .cs-alvo{scroll-margin-top:96px}
 a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn.az:hover,a.btn.az:focus-visible{background:#0066ff!important;color:#ffffff!important}
+/* Mais trabalhos (cases curtos). Três versões trocadas por data-mais na seção; a escolha é feita no preview com ?lab. */
+.mt-a,.mt-b,.mt-c{display:none}.mt[data-mais="a"] .mt-a{display:grid}.mt[data-mais="b"] .mt-b{display:grid}.mt[data-mais="c"] .mt-c{display:flex}
+.mt-a{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.mt-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mt-linha{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;grid-template-areas:"nome meta seta" "desc meta seta";align-items:center;gap:2px 24px;padding:20px 24px;border-radius:12px;transition:background-color var(--dur-fast),color var(--dur-fast)}
+.mt-nome{grid-area:nome}.mt-desc{grid-area:desc;color:#525252}.mt-meta{grid-area:meta;color:#5e5e5e;text-align:right}.mt-seta{grid-area:seta;opacity:0;transform:translate(-4px,4px);transition:opacity var(--dur-fast),transform var(--dur-base) var(--ease-standard),color var(--dur-fast)}
+.mt-mini{display:none;grid-area:mini;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;border-radius:8px}
+a.mt-linha:hover,a.mt-linha:focus-visible{background:#ffffff}a.mt-linha:hover .mt-seta,a.mt-linha:focus-visible .mt-seta{opacity:1;transform:none;color:#0066ff}
+.mt-previa{position:sticky;top:96px;aspect-ratio:16 / 10;border-radius:12px;overflow:hidden;background:#161616}
+.mt-previa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity var(--dur-base) var(--ease-standard),transform var(--dur-capa) var(--ease-out)}.mt-previa img.on{opacity:1;transform:none}
+@media (max-width:900px),(hover:none){.mt-a{grid-template-columns:minmax(0,1fr)}.mt-previa{display:none}.mt-mini{display:block}.mt-linha{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"mini nome" "mini desc" "mini meta";gap:2px 16px;padding:12px;background:#ffffff}.mt-meta{text-align:left;padding-top:6px}.mt-seta{display:none}}
+.mt-b{grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 16px}.mt-b .mt-card{grid-column:span 2}.mt-b .mt-card:nth-child(-n+2){grid-column:span 3}
+.mt-card{display:flex;flex-direction:column;gap:14px;min-width:0}.mt-leg{display:flex;flex-direction:column;gap:4px}
+@media (max-width:900px){.mt-b .mt-card,.mt-b .mt-card:nth-child(-n+2){grid-column:span 3}}@media (max-width:560px){.mt-b .mt-card,.mt-b .mt-card:nth-child(-n+2){grid-column:span 6}}
+.mt-c{flex-direction:column;gap:24px}
+.mt-faixa{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * clamp(20px,5.5vw,80px));padding-right:clamp(20px,5.5vw,80px);border-radius:8px}.mt-faixa::-webkit-scrollbar{display:none}
+.mt-faixa .mt-card{flex:none;width:clamp(260px,36vw,500px);scroll-snap-align:start}
+.mt-setas{display:flex;gap:8px}.mt-setas button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:#ffffff;color:#0e0e0e;cursor:pointer;transition:background-color var(--dur-fast),color var(--dur-fast)}.mt-setas button:hover{background:#0066ff;color:#ffffff}
+@media (hover:none){.mt-setas{display:none}}
+.mt-lab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:6px 6px 6px 16px;border-radius:999px;background:#0e0e0e;color:#ffffff;font-family:var(--f-body);max-width:calc(100vw - 24px)}.mt-lab[hidden]{display:none}
+.mt-lab button{height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#ffffff;font:500 .8125rem/1 var(--f-body);cursor:pointer}.mt-lab button[aria-pressed="true"]{background:#0066ff}
+@media (prefers-reduced-motion:reduce){.mt-previa img,.mt-seta{transition:none}}
+/* Capa limpa (sem película nem logo), usada no topo do case curto. */
+.capa.limpa .capa-vl,.capa.limpa .capa-lg{display:none}
+.cs-site{display:inline-flex;align-items:center;gap:6px;transition:color var(--dur-fast)}.cs-site:hover,.cs-site:focus-visible{color:#0066ff}

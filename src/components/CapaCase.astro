@@ -16,14 +16,16 @@ interface Props {
   sizes?: string;
   eager?: boolean;
   zoom?: boolean;
+  /** Sem película nem logo: a imagem inteira, como no topo do case curto. */
+  limpa?: boolean;
 }
-const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 640px) 100vw, 60vw', eager = false } = Astro.props;
+const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 640px) 100vw, 60vw', eager = false, limpa = false } = Astro.props;
 const proporcao = logo ? `${logo.width} / ${logo.height}` : '';
 // Logos mais quadrados ganham menos largura, para todos terem peso visual parecido sobre a capa.
 const fator = logo ? Math.min(1, Math.sqrt(logo.width / logo.height / 3.2)).toFixed(2) : '1';
 ---
 
-<div class="capa" style={`aspect-ratio: ${ratio}`}>
+<div class={limpa ? 'capa limpa' : 'capa'} style={`aspect-ratio: ${ratio}`}>
   <Image class="capa-img" src={capa} alt={alt} widths={[600, 1000, 1600, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
   <span class="capa-vl" aria-hidden="true"></span>
   <div class="capa-lg">

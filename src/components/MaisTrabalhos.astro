@@ -1,0 +1,114 @@
+---
+// "Mais trabalhos": os cases curtos (formato Flash), com menos peso que os Projetos.
+// Três versões para escolher no preview com ?lab (data-mais na seção): a lista com prévia,
+// b mosaico, c faixa horizontal. Depois da escolha, ficam só a versão escolhida e o CSS dela.
+import { Image } from 'astro:assets';
+import CapaCase from './CapaCase.astro';
+import { getCasesMais, getHome } from '../data/conteudo';
+const { mais } = await getHome();
+const cases = await getCasesMais();
+const seta = 'M5 15L15 5M7 5h8v8';
+---
+
+{mais && cases.length > 0 && (
+  <section id="mais-trabalhos" class="sec mt" data-mais="a" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
+        <h2 class="t-display">{mais.titulo.forte} {mais.titulo.suave && <span style="color: #6b6b6b">{mais.titulo.suave}</span>}</h2>
+        {mais.texto && <p class="t-body" style="max-width: 420px; color: #525252">{mais.texto}</p>}
+      </div>
+
+      {/* A: lista com prévia. No ponteiro, a capa da linha em foco aparece ao lado. No toque, cada linha traz a miniatura. */}
+      <div class="mt-a">
+        <ul class="mt-lista">
+          {cases.map((c, i) => {
+            const Tag = c.publicada ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="mt-linha" href={c.publicada ? `/cases/${c.slug}` : undefined} data-i={i}>
+                  <Image class="mt-mini" src={c.capa!} alt="" widths={[240, 480]} sizes="120px" />
+                  <span class="mt-nome t-title-lg">{c.cliente}</span>
+                  <span class="mt-desc t-sm">{c.titulo}</span>
+                  <span class="mt-meta t-cap">{[c.tag, c.periodo].filter(Boolean).join(' · ')}</span>
+                  {c.publicada && <svg class="mt-seta" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d={seta} /></svg>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="mt-previa" aria-hidden="true">
+          {cases.map((c, i) => <Image class={i === 0 ? 'on' : undefined} data-i={i} src={c.capa!} alt="" widths={[600, 1000, 1600]} sizes="(max-width: 900px) 0px, 45vw" />)}
+        </div>
+      </div>
+
+      {/* B: mosaico. As duas primeiras capas são largas, as demais em três colunas. */}
+      <div class="mt-b">
+        {cases.map((c) => {
+          const Tag = c.publicada ? 'a' : 'div';
+          return (
+            <Tag class={c.publicada ? 'mt-card capa-hover' : 'mt-card'} href={c.publicada ? `/cases/${c.slug}` : undefined}>
+              <CapaCase capa={c.capa!} alt={c.capaAlt} cliente={c.cliente} logo={c.logo} ratio="16 / 10" largura="clamp(72px, 9vw, 128px)" sizes="(max-width: 900px) 100vw, 50vw" />
+              <span class="mt-leg"><span class="t-title">{c.titulo}</span><span class="t-cap" style="color: #5e5e5e">{[c.tag, c.periodo].filter(Boolean).join(' · ')}</span></span>
+            </Tag>
+          );
+        })}
+      </div>
+
+      {/* C: faixa horizontal com encaixe. Arrasta no toque, setas no ponteiro. */}
+      <div class="mt-c">
+        <div class="mt-faixa" tabindex="0" role="group" aria-label="Mais trabalhos">
+          {cases.map((c) => {
+            const Tag = c.publicada ? 'a' : 'div';
+            return (
+              <Tag class={c.publicada ? 'mt-card capa-hover' : 'mt-card'} href={c.publicada ? `/cases/${c.slug}` : undefined}>
+                <CapaCase capa={c.capa!} alt={c.capaAlt} cliente={c.cliente} logo={c.logo} ratio="16 / 10" largura="clamp(72px, 9vw, 128px)" sizes="(max-width: 900px) 80vw, 40vw" />
+                <span class="mt-leg"><span class="t-title">{c.titulo}</span><span class="t-cap" style="color: #5e5e5e">{[c.tag, c.periodo].filter(Boolean).join(' · ')}</span></span>
+              </Tag>
+            );
+          })}
+        </div>
+        <div class="mt-setas">
+          <button type="button" data-dir="-1" aria-label="Anteriores"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" /></svg></button>
+          <button type="button" data-dir="1" aria-label="Próximos"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5" /></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-lab" hidden>
+      <span class="t-cap">Mais trabalhos</span>
+      <button type="button" data-v="a" aria-pressed="true">A · Lista</button>
+      <button type="button" data-v="b" aria-pressed="false">B · Mosaico</button>
+      <button type="button" data-v="c" aria-pressed="false">C · Faixa</button>
+    </div>
+  </section>
+)}
+
+<script>
+  const sec = document.querySelector<HTMLElement>('.mt');
+  if (sec) {
+    // A: troca a capa da prévia conforme a linha em foco.
+    const previas = [...sec.querySelectorAll<HTMLElement>('.mt-previa img')];
+    const mostra = (i: string | undefined) => previas.forEach((p) => p.classList.toggle('on', p.dataset.i === i));
+    sec.querySelectorAll<HTMLElement>('.mt-linha').forEach((l) => {
+      l.addEventListener('mouseenter', () => mostra(l.dataset.i));
+      l.addEventListener('focus', () => mostra(l.dataset.i));
+    });
+    // C: setas da faixa.
+    const faixa = sec.querySelector<HTMLElement>('.mt-faixa');
+    sec.querySelectorAll<HTMLButtonElement>('.mt-setas button').forEach((b) =>
+      b.addEventListener('click', () => faixa?.scrollBy({ left: Number(b.dataset.dir) * faixa.clientWidth * 0.8, behavior: 'smooth' })),
+    );
+    // Seletor de versões, só com ?lab no endereço.
+    const lab = sec.querySelector<HTMLElement>('.mt-lab');
+    if (lab && new URLSearchParams(location.search).has('lab')) {
+      lab.hidden = false;
+      const botoes = [...lab.querySelectorAll<HTMLButtonElement>('button')];
+      botoes.forEach((b) =>
+        b.addEventListener('click', () => {
+          sec.dataset.mais = b.dataset.v;
+          botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        }),
+      );
+    }
+  }
+</script>

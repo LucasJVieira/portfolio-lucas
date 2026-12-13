@@ -5,6 +5,7 @@
 //   sistema   claro, texto em duas colunas e blocos largos (peças, regras, handoff)
 //   narrativa claro, capa panorâmica e índice lateral fixo com as seções que têm rótulo
 //   galeria   escuro, capa primeiro, as telas contam a história feature por feature
+//   flash     claro e curto: título, um parágrafo, ficha e a capa inteira (cases de Mais trabalhos)
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import CapaCase from '../../components/CapaCase.astro';
@@ -22,6 +23,7 @@ const { c, slug } = Astro.props;
 const p = c.pagina;
 const formato = c.formato;
 const escuro = formato === 'galeria';
+const flash = formato === 'flash';
 const rotuloTopo = ['Case', c.cliente, c.periodo].filter(Boolean).join(' · ');
 const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boolean).join(' ') || c.titulo} · Lucas Vieira`;
 const nav = formato === 'narrativa' ? indice(p.secoes as never) : [];
@@ -33,7 +35,22 @@ const h1Suave = escuro ? '#878787' : '#6b6b6b';
 
 <Base title={tituloSeo} description={p.descricao || undefined}>
   <div class={escuro ? 'escuro' : undefined} style={escuro ? 'background: #0e0e0e; color: #ffffff' : 'background: #f2f2f2; color: #0e0e0e'}>
-    {escuro ? (
+    {flash ? (
+      <section class="sec" style="padding-top: 24px">
+        <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+          <Topo voltar="/#mais-trabalhos" rotulo="Mais trabalhos" />
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px clamp(40px, 6vw, 96px)">
+            <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+              <p class="t-cap" style="color: #5e5e5e">{rotuloTopo}</p>
+              <h1 class="t-display">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}</span>}</h1>
+            </div>
+            {p.intro && <p class="t-body" style="flex: 1 1 360px; min-width: 0; color: #525252">{p.intro}</p>}
+          </div>
+          <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} />
+          {capa && <CapaCase {...capa} limpa />}
+        </div>
+      </section>
+    ) : escuro ? (
       <section class="sec" style="padding-top: 24px; padding-bottom: 56px">
         <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
           <Topo escuro />
@@ -45,7 +62,7 @@ const h1Suave = escuro ? '#878787' : '#6b6b6b';
             </div>
             {p.intro && <p class="t-body" style="flex: 1 1 360px; min-width: 0; color: #c4c4c4">{p.intro}</p>}
           </div>
-          <Ficha ficha={p.ficha} escopo={p.escopo} escuro />
+          <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} escuro />
         </div>
       </section>
     ) : (
@@ -57,14 +74,15 @@ const h1Suave = escuro ? '#878787' : '#6b6b6b';
             <h1 class="t-xl" style="max-width: 1100px">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}<span style="color: #0066ff">.</span></span>}</h1>
             {p.intro && <p class="t-title-lg" style="max-width: 760px; color: #525252">{p.intro}</p>}
           </div>
-          <Ficha ficha={p.ficha} escopo={p.escopo} />
+          <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} />
           {capa && <CapaCase {...capa} ratio={formato === 'narrativa' ? '21 / 9' : '16 / 9'} />}
         </div>
       </section>
     )}
 
     <main id="conteudo">
-      <section class="sec" style="padding-top: 48px">
+      {p.secoes.length > 0 && (
+      <section class="sec" style={flash ? 'padding-top: 0' : 'padding-top: 48px'}>
         {formato === 'narrativa' ? (
           <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px)">
             {nav.length > 0 && (
@@ -85,6 +103,7 @@ const h1Suave = escuro ? '#878787' : '#6b6b6b';
           </div>
         )}
       </section>
+      )}
     </main>
   </div>
 

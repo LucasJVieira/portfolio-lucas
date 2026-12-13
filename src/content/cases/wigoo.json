@@ -1,0 +1,34 @@
+{
+  "cliente": "Wigoo",
+  "periodo": "",
+  "titulo": "O site de uma agência em preto, branco e laranja",
+  "tag": "Website",
+  "formato": "flash",
+  "capa": "../../assets/cases/wigoo/capa.webp",
+  "capaAlt": "Notebook numa mesa escura com a home do site da Wigoo na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Wigoo: redesign do site da agência, em preto, branco e laranja.",
+    "titulo": {
+      "forte": "O site da Wigoo,",
+      "suave": "em preto, branco e laranja"
+    },
+    "intro": "Redesign do site da agência Wigoo. A página trabalha com fotografia em preto e branco, e o laranja da marca aparece nos pontos de ação.",
+    "escopo": [
+      "Web design",
+      "Redesign"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Cliente",
+        "valor": "Wigoo"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Agência"
+      }
+    ],
+    "secoes": []
+  }
+}
