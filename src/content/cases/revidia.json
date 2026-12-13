@@ -76,7 +76,8 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Wireframe de baixa fidelidade do dashboard, antes de qualquer cor · Figma Iterações Revidia-Panel ahN2SusBpoW7UPl7Gdk6Ks, prancha 05-wireframe-e-final]",
+          "imagem": "../../assets/cases/revidia/02-wireframe.webp",
+          "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }
       },
@@ -210,7 +211,8 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Design system: especificação do card de widget e anatomia do card de métrica · Figma Iterações Revidia-Panel ahN2SusBpoW7UPl7Gdk6Ks, prancha 04-design-system]"
+              "imagem": "../../assets/cases/revidia/10-design-system.webp",
+              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro"
             },
             {
               "alt": "[IMAGEM: Dashboard no celular, temas escuro e claro lado a lado · Figma Iterações 435:10563 e 435:10856]"

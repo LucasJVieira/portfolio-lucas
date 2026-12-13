@@ -56,7 +56,8 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Sitemap do site com as páginas e a navegação entre elas · Figma Iterações arquivo Clínica Sim LQ74bjVxZXaesPCMnh15h2, prancha 05-sitemap]",
+          "imagem": "../../assets/cases/clinica-sim/01-sitemap.webp",
+          "alt": "Sitemap do site da Clínica SiM: a Home liga busca, especialidades, unidades, exames, sintomas, médicos, blog e SiM+",
           "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile."
         }
       },
@@ -185,7 +186,8 @@
           "rotulo": "Sistema",
           "titulo": "Tokens de cor e componentes documentados",
           "texto": "Defini tokens de cor para a marca e para a linha de assinatura, e documentei os componentes com estados e propriedades para o time de desenvolvimento.",
-          "alt": "[IMAGEM: Escalas de cor da marca e da linha SiM+ e documentação do botão com estados e propriedades · Figma Iterações arquivo Clínica Sim LQ74bjVxZXaesPCMnh15h2, pranchas 03-cores e 04-handoff-componentes]",
+          "imagem": "../../assets/cases/clinica-sim/13-cores-e-botao.webp",
+          "alt": "Escalas de cor da marca e da linha SiM+ e o componente de botão com seus estados",
           "etiquetas": [
             "Tokens",
             "Estados",
