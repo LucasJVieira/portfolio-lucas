@@ -31,7 +31,7 @@ if (!reduz && 'IntersectionObserver' in window) {
       alvos.push(filho);
     });
   });
-  // Elementos marcados à mão com data-entra (cards de Por que me escolher, blocos da página de case).
+  // Elementos marcados à mão com data-entra (blocos de Por que me chamar, blocos da página de case).
   document.querySelectorAll<HTMLElement>('[data-entra]').forEach((el) => {
     if (alvos.includes(el)) return;
     const irmaos = el.parentElement ? [...el.parentElement.children].filter((x) => x.hasAttribute('data-entra')) : [el];

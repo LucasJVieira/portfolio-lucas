@@ -51,54 +51,7 @@
       "forte": "Design que o time consegue construir.",
       "suave": "E que continua de pé depois da entrega."
     },
-    "razoes": [
-      {
-        "icone": "olho",
-        "titulo": "Entendo antes de desenhar",
-        "texto": "Começo pelo problema do negócio e por quem usa. A tela vem depois.",
-        "ia": false
-      },
-      {
-        "icone": "grade",
-        "titulo": "Sistema, não tela solta",
-        "texto": "Tokens e componentes que deixam o produto crescer sem virar colcha de retalhos.",
-        "ia": false
-      },
-      {
-        "icone": "codigo",
-        "titulo": "Falo a língua do dev",
-        "texto": "Vim do desenvolvimento. Desenho o que dá para construir e explico como.",
-        "ia": false
-      },
-      {
-        "icone": "ia",
-        "titulo": "IA a favor do prazo",
-        "texto": "Agentes auditam o Figma e eu prototipo em código real. Mais rodadas no mesmo prazo.",
-        "ia": true
-      }
-    ],
-    "publicos": [
-      {
-        "rotulo": "Para empresas",
-        "titulo": "Reforço no seu time de produto.",
-        "itens": [
-          "Entro no time de produto e sigo os ritos dele: sprint, refinamento, review.",
-          "Cuido da governança do design system junto com o time.",
-          "Handoff com estados, regras e casos de borda descritos."
-        ],
-        "botao": "Falar sobre uma vaga"
-      },
-      {
-        "rotulo": "Para freelas e agências",
-        "titulo": "Um projeto com começo, meio e fim.",
-        "itens": [
-          "Escopo e prazo fechados antes de começar.",
-          "Site, redesign ou design system, da descoberta ao handoff.",
-          "Entrega no Figma e, quando fizer sentido, em código."
-        ],
-        "botao": "Falar sobre um projeto"
-      }
-    ]
+    "texto": "Começo pelo problema do negócio e por quem usa. A tela vem depois. Trabalho com tokens e componentes, para o produto crescer sem virar colcha de retalhos.\n\nVim do desenvolvimento, então desenho o que dá para construir e explico como. E uso agentes de IA para auditar o Figma e prototipar em código real, o que rende mais rodadas no mesmo prazo."
   },
   "depoimentos": {
     "rotulo": "O que dizem de quem trabalhou comigo",

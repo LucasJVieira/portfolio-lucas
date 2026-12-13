@@ -251,35 +251,13 @@ export default config({
           {
             rotulo: fields.text({ label: 'Etiqueta', description: 'Ex.: Por que me chamar' }),
             titulo: titulo('Título'),
-            razoes: fields.array(
-              fields.object({
-                icone: fields.select({
-                  label: 'Ícone',
-                  options: [
-                    { label: 'Olho (entender)', value: 'olho' },
-                    { label: 'Grade (sistema)', value: 'grade' },
-                    { label: 'Código', value: 'codigo' },
-                    { label: 'IA', value: 'ia' },
-                  ],
-                  defaultValue: 'olho',
-                }),
-                titulo: fields.text({ label: 'Título' }),
-                texto: fields.text({ label: 'Texto', multiline: true }),
-                ia: fields.checkbox({ label: 'Card azul de IA', defaultValue: false }),
-              }),
-              { label: 'Razões', description: 'Quatro funcionam melhor. Vazio esconde a seção.', itemLabel: (p) => p.fields.titulo.value },
-            ),
-            publicos: fields.array(
-              fields.object({
-                rotulo: fields.text({ label: 'Etiqueta', description: 'Ex.: Para empresas' }),
-                titulo: fields.text({ label: 'Frase' }),
-                itens: fields.array(fields.text({ label: 'Item' }), { label: 'Itens', itemLabel: (p) => p.value }),
-                botao: fields.text({ label: 'Texto do botão', description: 'Leva ao contato.' }),
-              }),
-              { label: 'Públicos', itemLabel: (p) => p.fields.rotulo.value },
-            ),
+            texto: fields.text({
+              label: 'Texto',
+              description: 'Aparece ao lado do título. Uma linha em branco separa os parágrafos. Vazio esconde a seção.',
+              multiline: true,
+            }),
           },
-          { label: 'Por que me escolher' },
+          { label: 'Por que me chamar' },
         ),
         depoimentos: fields.object(
           {

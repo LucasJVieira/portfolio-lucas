@@ -72,9 +72,10 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 @media (hover:hover){.capa-hover:hover .capa-img,.capa-hover:focus-visible .capa-img{transform:scale(1.06);filter:blur(6px)}.capa-hover:hover .capa-vl,.capa-hover:focus-visible .capa-vl{background:rgba(14,14,14,.55)}.capa-hover:hover .capa-lg,.capa-hover:focus-visible .capa-lg{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.capa-img,.capa-lg{transition:none}}
 
-/* Por que me escolher */
-.pq-ia{background-color:#0066ff;color:#ffffff;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
-.pq-li{display:flex;gap:12px}.pq-li svg{flex:none;margin-top:2px}
+/* Por que me chamar: título de um lado, parágrafo do outro, na grade de 12 colunas. Empilha abaixo de 900 px. */
+.pq{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.pq-cab{display:flex;flex-direction:column;gap:20px}
+.pq-txt{display:flex;flex-direction:column;gap:1em;color:#525252}
+@media (min-width:900px){.pq{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.8vw,40px);align-items:end}.pq-cab{grid-column:1/span 6}.pq-txt{grid-column:8/span 5;padding-bottom:.35em}}
 
 /* Depoimentos: uma citação por vez. Todas ocupam a mesma célula da grade, então a altura é a da maior
    e nada pula na troca. O texto é escrito letra a letra (Depoimentos.astro) e a troca é um fade cruzado. */
