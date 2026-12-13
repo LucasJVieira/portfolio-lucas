@@ -73,6 +73,32 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 @media (prefers-reduced-motion:reduce){.capa-img,.capa-lg{transition:none}}
 
 /* Por que me escolher */
+/* EM VALIDAÇÃO: quatro versões trocadas por data-pq na seção (0 no ar, a lista, b uma por vez, c duas portas). */
+.pq-v{display:none}.pq[data-pq="0"] .pq-0,.pq[data-pq="b"] .pq-b,.pq[data-pq="c"] .pq-c{display:flex}.pq[data-pq="a"] .pq-a{display:grid}
+.pq-b,.pq-c{flex-direction:column;gap:40px}
+.pq-cta{display:flex;flex-wrap:wrap;gap:12px}
+.pq-a{grid-template-columns:minmax(0,1fr);gap:40px}.pqa-cab{display:flex;flex-direction:column;gap:20px}
+.pqa-lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)}
+.pqa-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;align-items:start}
+.pq-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px}.pq-ic:not(.pq-ia){background:#ffffff}.pq-ic.pq-ia{background-size:12px 12px}
+@media (min-width:900px){.pq-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cab lista" "cta lista";grid-template-rows:auto 1fr;column-gap:clamp(40px,7vw,120px)}.pqa-cab{grid-area:cab}.pqa-lista{grid-area:lista;padding-top:44px}.pqa-cta{grid-area:cta;align-self:start}}
+.pqb{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.pqb-lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.pqb-bt{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:#878787;transition:color var(--dur-fast)}.pqb-item[data-on] .pqb-bt{color:#0e0e0e}
+.pqb-in{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease-standard)}.pqb-in>p{overflow:hidden}.pqb-item[data-on] .pqb-in{grid-template-rows:1fr}.pqb-item[data-on] .pqb-in>p{padding:8px 0 12px}
+.pqb-painel{display:none}
+.pqb-face{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:300px;box-sizing:border-box;padding:clamp(24px,2.8vw,40px);border-radius:12px;opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-standard),visibility var(--dur-base)}.pqb-face:not(.pq-ia){background:#ffffff}.pqb-face[data-on]{opacity:1;visibility:visible}
+@media (min-width:900px){.pqb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:stretch}.pqb-lista{justify-content:center}.pqb-painel{display:grid}
+.pqb-in{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-reduced-motion:reduce){.pqb-in,.pqb-face{transition:none}}
+.pqc-chips{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pqc-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:8px 16px;border-radius:999px;font-size:.875rem;line-height:1.45;font-weight:500}.pqc-chip:not(.pq-ia){background:#ffffff}.pqc-chip.pq-ia{background-size:12px 12px}
+.pqc-portas{display:flex;flex-wrap:wrap;gap:16px}
+.pqc-porta{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;padding:clamp(24px,2.8vw,40px);border-radius:12px;background:#ffffff}
+.pqc-mais summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer;list-style:none}.pqc-mais summary::-webkit-details-marker{display:none}
+.pqc-sinal{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#f2f2f2;font-size:1rem;line-height:1;transition:transform var(--dur-base) var(--ease-standard),background-color var(--dur-fast),color var(--dur-fast)}.pqc-mais[open] .pqc-sinal{transform:rotate(45deg);background:#0066ff;color:#ffffff}
+.pq-lab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:6px 6px 6px 16px;border-radius:999px;background:#0e0e0e;color:#ffffff;font-family:var(--f-body);max-width:calc(100vw - 24px)}.pq-lab[hidden]{display:none}
+.pq-lab button{height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#ffffff;font:500 .8125rem/1 var(--f-body);cursor:pointer}.pq-lab button[aria-pressed="true"]{background:#0066ff}
 .pq-ia{background-color:#0066ff;color:#ffffff;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
 .pq-li{display:flex;gap:12px}.pq-li svg{flex:none;margin-top:2px}
 
