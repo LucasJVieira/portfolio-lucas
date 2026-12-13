@@ -1,5 +1,6 @@
 ---
 // Barra do topo da página de case: avatar com link para a home e botão de voltar.
+import { Image } from 'astro:assets';
 import { getSobre } from '../../data/conteudo';
 interface Props { escuro?: boolean }
 const { escuro = false } = Astro.props;
@@ -7,7 +8,7 @@ const foto = (await getSobre()).retrato;
 ---
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: clamp(48px, 7vw, 104px)">
-  <a href="/" style="display: flex; align-items: center; gap: 12px; font-weight: 500" class="t-body"><img src={foto.src} width="40" height="40" alt="" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a>
+  <a href="/" style="display: flex; align-items: center; gap: 12px; font-weight: 500" class="t-body"><Image src={foto} width={80} height={80} fit="cover" alt="" loading="eager" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a>
   <a class={escuro ? 'btn bs' : 'btn'} href="/#projetos" style={escuro ? 'background: rgba(255,255,255,.1); padding: 0 24px' : 'background: #ffffff; color: #0e0e0e; padding: 0 24px'}>
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" /></svg>
     Projetos

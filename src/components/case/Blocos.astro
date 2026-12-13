@@ -12,7 +12,8 @@ const ids = ancoras(secoes as never);
 const cor = escuro
   ? { rot: '#a8a8a8', suave: '#878787', texto: '#c4c4c4', card: '#161616' }
   : { rot: '#5e5e5e', suave: '#6b6b6b', texto: '#525252', card: '#ffffff' };
-const larg = coluna ? '(max-width: 900px) 100vw, 900px' : '(max-width: 1400px) 100vw, 1360px';
+// sizes = largura real da imagem na página (a seção tem 5,5vw de margem de cada lado, então 89vw no celular).
+const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89vw, 1360px';
 ---
 
 {secoes.map((s, i) => {
@@ -43,7 +44,7 @@ const larg = coluna ? '(max-width: 900px) 100vw, 900px' : '(max-width: 1400px) 1
     const v = s.value;
     return v.imagem ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-        <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[800, 1600, 2400]} sizes={larg} data-full={v.imagem.src} />
+        <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} sizes={larg} data-full={v.imagem.src} />
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
     ) : null;
@@ -54,7 +55,7 @@ const larg = coluna ? '(max-width: 900px) 100vw, 900px' : '(max-width: 1400px) 1
     return imgs.length ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
         <div style={`display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${imgs.length > 1 ? '400px' : '100%'}), 1fr)); gap: 16px`}>
-          {imgs.map((x) => <Image class="cs-fig zoom" src={x.imagem!} alt={x.alt} widths={[600, 1200, 2400]} sizes={imgs.length > 1 ? '(max-width: 900px) 100vw, 50vw' : larg} data-full={x.imagem!.src} />)}
+          {imgs.map((x) => <Image class="cs-fig zoom" src={x.imagem!} alt={x.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} sizes={imgs.length > 1 ? '(max-width: 900px) 89vw, 45vw' : larg} data-full={x.imagem!.src} />)}
         </div>
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
@@ -70,7 +71,7 @@ const larg = coluna ? '(max-width: 900px) 100vw, 900px' : '(max-width: 1400px) 1
           {v.texto && <p class="t-body" style={`color: ${cor.texto}`}>{v.texto}</p>}
           {v.etiquetas.length > 0 && <div style="display: flex; flex-wrap: wrap; gap: 8px">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
         </div>
-        {v.imagem && <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[600, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" data-full={v.imagem.src} style="flex: 1.6 1 480px; min-width: 0; width: auto; aspect-ratio: 16 / 10" />}
+        {v.imagem && <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000]} sizes="(max-width: 980px) 99vw, (max-width: 1520px) 56vw, 850px" data-full={v.imagem.src} style="flex: 1.6 1 480px; min-width: 0; width: auto; aspect-ratio: 16 / 10" />}
       </section>
     );
   }

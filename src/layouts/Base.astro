@@ -1,9 +1,6 @@
 ---
 // Layout base: fontes servidas pelo próprio site (Instrument Sans, Poppins e JetBrains Mono, todas do @fontsource, OFL), estilos e metadados.
-import '@fontsource-variable/instrument-sans/wght.css';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/fonts.css';
 import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import '../styles/global.css';
@@ -13,9 +10,15 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Imagem de compartilhamento (caminho do site). Sem ela vale a imagem padrão em public/og.jpg. */
+  imagem?: string;
+  /** Dados estruturados (schema.org) da página. */
+  dados?: Record<string, unknown>;
 }
-const { title = site.titulo, description = site.descricao } = Astro.props;
+const { title = site.titulo, description = site.descricao, imagem = '/og.jpg', dados } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+// Imagem de compartilhamento precisa de endereço completo: só sai quando o site tem domínio.
+const og = Astro.site ? new URL(imagem, Astro.site) : undefined;
 // Sem SITE_URL definido (build de teste), nada é indexado.
 const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
 ---
@@ -38,6 +41,11 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+    {dados && <script type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

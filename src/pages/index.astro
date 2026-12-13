@@ -11,9 +11,23 @@ import Sobre from '../components/Sobre.astro';
 import Trajetoria from '../components/Trajetoria.astro';
 import Contato from '../components/Contato.astro';
 import Rodape from '../components/Rodape.astro';
+import { site } from '../data/site';
+import { getSobre } from '../data/conteudo';
+
+// Dados estruturados para buscadores: quem é a pessoa deste site. Só o que já está público na página.
+const sobre = await getSobre();
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nome,
+  jobTitle: site.cargo,
+  description: site.descricao,
+  ...(Astro.site ? { url: Astro.site.href } : {}),
+  ...(sobre.linkedin ? { sameAs: [sobre.linkedin] } : {}),
+};
 ---
 
-<Base>
+<Base dados={dados}>
   <Hero />
   <PillNav />
   <main id="conteudo">

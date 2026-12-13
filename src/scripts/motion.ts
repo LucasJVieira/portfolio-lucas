@@ -43,11 +43,13 @@ if (!reduz && 'IntersectionObserver' in window) {
     el.style.setProperty('--ordem', String(i % (todos.length > 4 ? 4 : todos.length)));
     alvos.push(el);
   });
+  // Primeiro todas as medidas, depois todas as marcações: assim o navegador calcula o layout uma vez só.
   const altura = innerHeight;
-  for (const el of alvos) {
+  const naTela = alvos.filter((el) => {
     const r = el.getBoundingClientRect();
-    if (r.top < altura && r.bottom > 0) el.classList.add('entrou', 'sem-entrada');
-  }
+    return r.top < altura && r.bottom > 0;
+  });
+  for (const el of naTela) el.classList.add('entrou', 'sem-entrada');
   h.classList.add('entradas');
   const io = new IntersectionObserver(
     (entradas) => {

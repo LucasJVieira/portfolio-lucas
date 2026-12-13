@@ -13,7 +13,7 @@
 // O loop só roda com o hero visível e a aba ativa. Com reduced motion a ilha não faz nada (a malha estática fica).
 
 type Linha = { vertical: boolean; base: number; semente: number; k: Float32Array };
-type Camada = { s: number; fase: number; linhas: Linha[]; passo: number };
+type Camada = { s: number; fase: number; linhas: Linha[]; verticais: Linha[]; horizontais: Linha[]; passo: number };
 type Fonte = { x: number; y: number; forca: number };
 type Fantasma = { x: number; y: number; forca: number; fase: 'espera' | 'entra' | 'fica' | 'sai'; resta: number; dur: number };
 
@@ -146,7 +146,8 @@ class LvHeroGrade extends HTMLElement {
       const nH = Math.ceil(w / PASSO_PONTO) + 1;
       for (let k = kx0; k <= kx1; k++) linhas.push({ vertical: true, base: fuga.x + fase + k * passo, semente: k * 1.37 + i * 7.1, k: new Float32Array(nV + 1) });
       for (let k = ky0; k <= ky1; k++) linhas.push({ vertical: false, base: fuga.y + fase + k * passo, semente: k * 2.11 + i * 3.3, k: new Float32Array(nH + 1) });
-      return { s, fase, linhas, passo };
+      // Separadas uma vez aqui, e não a cada quadro, para o cálculo das interseções.
+      return { s, fase, linhas, verticais: linhas.filter((l) => l.vertical), horizontais: linhas.filter((l) => !l.vertical), passo };
     });
     this.#agendar();
   }
@@ -311,8 +312,7 @@ class LvHeroGrade extends HTMLElement {
     aparece: number,
     saida: { x: number; y: number; k: number; a: number; camada: number }[],
   ) {
-    const verticais = camada.linhas.filter((l) => l.vertical);
-    const horizontais = camada.linhas.filter((l) => !l.vertical);
+    const { verticais, horizontais } = camada;
     const onda = (u: number, semente: number) => Math.sin(u * 5.1 + semente * 1.7 + t * 0.55) * 0.7 + Math.sin(u * 12.7 + semente * 0.6 - t * 0.38) * 0.3;
     for (const v of verticais) {
       const x0 = fuga.x + (v.base + dx - fuga.x) * recuo;
