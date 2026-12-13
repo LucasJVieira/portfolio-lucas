@@ -5,6 +5,7 @@
   "tag": "Website",
   "formato": "flash",
   "capa": "../../assets/cases/wigoo/capa.webp",
+  "logo": "../../assets/cases/wigoo/logo.svg",
   "capaAlt": "Notebook numa mesa escura com a home do site da Wigoo na tela",
   "site": "",
   "publicada": true,

@@ -5,6 +5,7 @@
   "tag": "Website",
   "formato": "galeria",
   "capa": "../../assets/cases/k2l/capa.webp",
+  "logo": "../../assets/cases/k2l/logo.svg",
   "capaAlt": "Notebook numa mesa de camarim com a home do site da K2L na tela",
   "site": "https://k2l.com.br",
   "publicada": true,
