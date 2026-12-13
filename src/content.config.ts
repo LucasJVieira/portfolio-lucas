@@ -94,7 +94,7 @@ const home = defineCollection({
       .object({
         rotulo: texto,
         itens: z
-          .array(z.object({ texto: texto, nome: texto, cargo: texto, relacao: texto, foto: image().optional(), traduzido: z.boolean().default(false), case: z.string().nullish() }))
+          .array(z.object({ texto: texto, nome: texto, cargo: texto, foto: image().optional(), case: z.string().nullish() }))
           .default([]),
       })
       .optional(),

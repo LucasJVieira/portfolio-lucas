@@ -76,14 +76,26 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 .pq-ia{background-color:#0066ff;color:#ffffff;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
 .pq-li{display:flex;gap:12px}.pq-li svg{flex:none;margin-top:2px}
 
-/* Depoimentos: citação em destaque com setas */
-.dp-nav{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#ffffff;cursor:pointer;transition:background-color var(--dur-fast),color var(--dur-fast)}
-@media (hover:hover){.dp-nav:hover{background:#ffffff;color:#0e0e0e}}
-.dp-pt{width:24px;height:4px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.24);cursor:pointer;transition:background-color var(--dur-base),width var(--dur-base) var(--ease-standard)}
-.dp-pt[aria-current="true"]{background:#0066ff;width:40px}
-.dp-js .dp-item[hidden]{display:none!important}.dp-js .dp-item{animation:sobe var(--dur-reveal) var(--ease-out) both}
-.dp-ctrl{display:none}.dp-js .dp-ctrl{display:flex}
+/* Depoimentos: uma citação por vez. Todas ocupam a mesma célula da grade, então a altura é a da maior
+   e nada pula na troca. O texto é escrito letra a letra (Depoimentos.astro) e a troca é um fade cruzado. */
 .dp-list{display:flex;flex-direction:column;gap:64px}
+.dp-item{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.dp-js .dp-list{display:grid;gap:0}
+.dp-js .dp-item{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-standard),visibility 0s var(--dur-base)}
+.dp-js .dp-item.ativo{opacity:1;visibility:visible;transition:opacity var(--dur-reveal) var(--ease-out) var(--dur-base),visibility 0s var(--dur-base)}
+.dp-off{visibility:hidden}
+.dp-on.digitando::after{content:"";display:inline-block;width:3px;height:.82em;margin:0 -3px 0 0;vertical-align:-.06em;background:#0066ff;translate:4px 0}
+.dp-ctrl{display:none}
+.dp-js .dp-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:16px 24px}
+@media (min-width:900px){.dp-js{position:relative}.dp-js .dp-ctrl{position:absolute;right:0;bottom:0;height:56px}.dp-js .dp-autor{padding-right:460px}}
+.dp-nav{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#ffffff;cursor:pointer;transition:background-color var(--dur-fast),color var(--dur-fast)}
+@media (hover:hover){.dp-nav:hover{background:#ffffff;color:#0e0e0e}}
+.dp-pt{position:relative;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;transition:width var(--dur-base) var(--ease-standard)}
+.dp-pt::before,.dp-pt::after{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px}
+.dp-pt::before{background:rgba(255,255,255,.24)}
+.dp-pt::after{background:#0066ff;transform-origin:0 50%;transform:scaleX(0)}
+.dp-pt[aria-current="true"]{width:56px}.dp-pt[aria-current="true"]::after{transform:scaleX(var(--prog,1))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Página de case: três formatos (Sistema, Narrativa, Galeria) */
 .cs-fig{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:12px;background:#e0e0e0}

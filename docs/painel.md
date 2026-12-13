@@ -15,7 +15,7 @@ O painel fica em `/keystatic`. Ele edita os arquivos de `src/content/` e as imag
 | Cases > Página do case publicada | Ligado: o card vira link e a página `/cases/<endereço>` é gerada. Desligado: o card aparece sem link. |
 | Home > Projetos > Cases na home | Ordem dos cases (arraste). Case fora da lista não aparece. Case sem capa também não. |
 | Home | Textos do topo, marcas, Por que me escolher (razões e os dois públicos), Como trabalho (3 hábitos e o bloco azul de IA), Depoimentos, Trajetória e Contato. |
-| Home > Depoimentos | Até 150 caracteres por depoimento (o painel bloqueia acima disso). Use as palavras da pessoa: corte, não reescreva. Marque "Traduzido do inglês" quando for o caso. Sem depoimentos, a seção some. |
+| Home > Depoimentos | Até 150 caracteres por depoimento (o painel bloqueia acima disso). Use as palavras da pessoa: corte, não reescreva. No nome, só nome e sobrenome. A seção troca sozinha, com barra de progresso, e pausa com o mouse em cima. Sem depoimentos, a seção some. |
 | Sobre mim e links | Retrato (também usado no menu), texto, linha "fora do trabalho", fotos pessoais, base, idiomas, e-mail, LinkedIn e PDF do currículo. |
 
 Campo vazio não aparece no site. Os logos das marcas continuam no código (`src/assets/logos`).

@@ -89,48 +89,36 @@
         "texto": "Seu processo de handoff é preciso e bem estruturado: facilita a colaboração entre design e engenharia e reduz retrabalho.",
         "nome": "Leo Martins",
         "cargo": "Product Design Specialist & Technical Lead",
-        "relacao": "",
-        "traduzido": false,
         "case": null
       },
       {
         "texto": "Sempre ancorado no impacto no negócio, não só no acabamento. Pensa em sistemas, constrói para escalar e garante consistência.",
         "nome": "Stephan Oliveira",
         "cargo": "Senior Product Designer",
-        "relacao": "Trabalhamos juntos na Publicis Groupe",
-        "traduzido": true,
         "case": "sebrae"
       },
       {
         "texto": "Combina visão de produto, técnica e estratégia, e eleva o nível de qualquer equipe. Não cria só interfaces bonitas: resolve problemas reais.",
         "nome": "Felipe Guarneri",
         "cargo": "Tech Manager",
-        "relacao": "",
-        "traduzido": false,
         "case": null
       },
       {
         "texto": "Demonstrou sólida experiência em design de sistemas e profundo conhecimento em acessibilidade. Foi fundamental para o sucesso dos projetos.",
-        "nome": "Victor Samuel dos Santos Lucas",
+        "nome": "Victor Lucas",
         "cargo": "Engenheiro de Software Sênior",
-        "relacao": "Trabalhamos juntos por um ano",
-        "traduzido": false,
         "case": null
       },
       {
         "texto": "Entende a fundo os desafios do negócio e os traduz em interfaces intuitivas, centradas no usuário. Une estratégia, criatividade e visão técnica.",
         "nome": "Giulia Zelesco",
         "cargo": "Marketing Manager",
-        "relacao": "Trabalhamos juntos na Bluecyber Seguros",
-        "traduzido": true,
         "case": null
       },
       {
         "texto": "Conhecimento técnico impressionante e resultados excepcionais. Um excelente colaborador, sempre disposto a ajudar e a compartilhar o que sabe.",
         "nome": "Arnon Cornette",
         "cargo": "Product Designer",
-        "relacao": "Supervisionou meu trabalho na Bluecyber Seguros",
-        "traduzido": false,
         "case": null
       }
     ]
