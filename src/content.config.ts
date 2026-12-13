@@ -84,14 +84,7 @@ const home = defineCollection({
     logos: z.object({ titulo: duasPartes }),
     projetos: z.object({ titulo: duasPartes, periodo: texto, ordem: z.array(z.string().nullable()).default([]) }),
     mais: z.object({ titulo: duasPartes, texto: texto, ordem: z.array(z.string().nullable()).default([]) }).optional(),
-    porQue: z
-      .object({
-        rotulo: texto,
-        titulo: duasPartes,
-        razoes: z.array(z.object({ icone: z.enum(['olho', 'grade', 'codigo', 'ia']), titulo: texto, texto: texto, ia: z.boolean().default(false) })).default([]),
-        publicos: z.array(z.object({ rotulo: texto, titulo: texto, itens: z.array(z.string()).default([]), botao: texto })).default([]),
-      })
-      .optional(),
+    porQue: z.object({ rotulo: texto, titulo: duasPartes, texto: texto }).optional(),
     depoimentos: z
       .object({
         rotulo: texto,

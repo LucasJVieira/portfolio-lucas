@@ -1,103 +1,21 @@
 ---
-// Por que me escolher. Sem razões no painel, a seção some.
-// EM VALIDAÇÃO: a versão no ar (0) e a versão só de texto pedida pelo Lucas: título de um lado e parágrafo do
-// outro, sem cards, ícones nem botões. O parágrafo tem três opções (1 curto, 2 completo, 3 dois públicos),
-// trocadas por data-pq na seção e escolhidas no preview com ?lab (ou ?lab&pq=1|2|3). Sem ?lab, fica a versão no ar.
-// Depois da escolha: o parágrafo vira o campo "Texto" do painel, saem as razões, os públicos e este seletor.
+// Por que me chamar: só texto. Título em dois tons de um lado e o parágrafo do outro, na grade de 12 colunas.
+// Sem cards, ícones nem botões (escolha do Lucas). Sem texto no painel, a seção some.
 import { getHome } from '../data/conteudo';
 const { porQue } = await getHome();
-const icone: Record<string, string> = {
-  olho: '<path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4"/>',
-  grade: '<rect x="4" y="4" width="10" height="10"/><rect x="18" y="4" width="10" height="10"/><rect x="4" y="18" width="10" height="10"/><rect x="18" y="18" width="10" height="10"/>',
-  codigo: '<path d="M12 9l-7 7 7 7M20 9l7 7-7 7"/>',
-  ia: '<path d="M16 4v6M16 22v6M4 16h6M22 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4"/>',
-};
-const seta = '<path d="M5 15L15 5M7 5h8v8"/>';
-// Opções de parágrafo, só para a validação. Tudo sai do que já está no painel (razões e públicos), sem fato novo.
-const opcoes = [
-  { v: '1', nome: '1 · Curto', paragrafos: ['Começo pelo problema do negócio e por quem usa. Penso em sistema, não em tela solta, e desenho o que dá para construir, porque vim do desenvolvimento. Com IA no processo, cabem mais rodadas no mesmo prazo.'] },
-  { v: '2', nome: '2 · Completo', paragrafos: ['Começo pelo problema do negócio e por quem usa. A tela vem depois. Trabalho com tokens e componentes, para o produto crescer sem virar colcha de retalhos.', 'Vim do desenvolvimento, então desenho o que dá para construir e explico como. E uso agentes de IA para auditar o Figma e prototipar em código real, o que rende mais rodadas no mesmo prazo.'] },
-  { v: '3', nome: '3 · Dois públicos', paragrafos: ['Em empresa, entro no time de produto, sigo os ritos dele e cuido do design system junto com o time.', 'Em projeto fechado, combino escopo e prazo antes de começar e entrego no Figma e, quando faz sentido, em código.'] },
-];
+const paragrafos = (porQue?.texto ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 ---
 
-{porQue && porQue.razoes.length > 0 && (
-  <section id="por-que" class="sec pq" data-pq="0" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
-    <div class="wrap pq-v pq-0" style="flex-direction: column; gap: 40px">
-      <div data-entra style="display: flex; flex-direction: column; gap: 20px; max-width: 1040px">
+{porQue && paragrafos.length > 0 && (
+  <section id="por-que" class="sec" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
+    <div class="wrap pq">
+      <div class="pq-cab" data-entra>
         {porQue.rotulo && <p class="t-cap" style="color: #5e5e5e">{porQue.rotulo}</p>}
         <h2 class="t-display">{porQue.titulo.forte} {porQue.titulo.suave && <span style="color: #6b6b6b">{porQue.titulo.suave}</span>}</h2>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
-        {porQue.razoes.map((r, i) => (
-          <div data-entra class={r.ia ? 'pq-ia' : undefined} style={`--i: ${i}; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 280px; box-sizing: border-box; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; ${r.ia ? '' : 'background: #ffffff'}`}>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-              <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" set:html={icone[r.icone]}></svg>
-              {r.ia && <span class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff"></span>Com IA</span>}
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px">
-              <h3 class="t-title-lg">{r.titulo}</h3>
-              <p class="t-sm" style={r.ia ? 'color: rgba(255,255,255,.88)' : 'color: #525252'}>{r.texto}</p>
-            </div>
-          </div>
-        ))}
+      <div class="pq-txt t-title" data-entra>
+        {paragrafos.map((t) => <p>{t}</p>)}
       </div>
-      {porQue.publicos.length > 0 && (
-        <div style="display: flex; flex-wrap: wrap; gap: 16px">
-          {porQue.publicos.map((p) => (
-            <div data-entra style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #ffffff">
-              {p.rotulo && <p class="t-cap" style="color: #5e5e5e">{p.rotulo}</p>}
-              <h3 class="t-statement">{p.titulo}</h3>
-              <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
-                {p.itens.map((x) => (
-                  <li class="t-body pq-li" style="color: #525252"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0066ff" stroke-width="1.5"><path d="M4 10.5l4 4 8-9" /></svg><span>{x}</span></li>
-                ))}
-              </ul>
-              {p.botao && <a class="btn az" href="#contato" style="align-self: flex-start; margin-top: auto; background: #0e0e0e; color: #ffffff">{p.botao}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" set:html={seta}></svg></a>}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-
-    {/* Só texto: título de um lado, parágrafo do outro, na mesma grade de 12 colunas. */}
-    <div class="wrap pq-v pq-t">
-      <div class="pqt-cab" data-entra>
-        {porQue.rotulo && <p class="t-cap" style="color: #5e5e5e">{porQue.rotulo}</p>}
-        <h2 class="t-display">{porQue.titulo.forte} {porQue.titulo.suave && <span style="color: #6b6b6b">{porQue.titulo.suave}</span>}</h2>
-      </div>
-      {opcoes.map((o) => (
-        <div class={`pqt-txt pqt-${o.v}`} data-entra>
-          {o.paragrafos.map((t) => <p>{t}</p>)}
-        </div>
-      ))}
-    </div>
-
-    <div class="pq-lab" hidden>
-      <span class="t-cap">Por que me chamar</span>
-      <button type="button" data-v="0" aria-pressed="true">No ar</button>
-      {opcoes.map((o) => <button type="button" data-v={o.v} aria-pressed="false">{o.nome}</button>)}
     </div>
   </section>
 )}
-
-<script>
-  const sec = document.querySelector<HTMLElement>('.pq');
-  if (sec) {
-    // Seletor de versões, só com ?lab no endereço.
-    const params = new URLSearchParams(location.search);
-    const lab = sec.querySelector<HTMLElement>('.pq-lab');
-    if (lab && params.has('lab')) {
-      lab.hidden = false;
-      const bts = [...lab.querySelectorAll<HTMLButtonElement>('button')];
-      const troca = (v: string) => {
-        sec.dataset.pq = v;
-        bts.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
-        sec.querySelectorAll('[data-entra]').forEach((el) => el.classList.add('entrou'));
-      };
-      bts.forEach((b) => b.addEventListener('click', () => troca(b.dataset.v ?? '0')));
-      const inicial = params.get('pq');
-      if (inicial && bts.some((b) => b.dataset.v === inicial)) troca(inicial);
-    }
-  }
-</script>

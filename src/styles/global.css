@@ -72,17 +72,10 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 @media (hover:hover){.capa-hover:hover .capa-img,.capa-hover:focus-visible .capa-img{transform:scale(1.06);filter:blur(6px)}.capa-hover:hover .capa-vl,.capa-hover:focus-visible .capa-vl{background:rgba(14,14,14,.55)}.capa-hover:hover .capa-lg,.capa-hover:focus-visible .capa-lg{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.capa-img,.capa-lg{transition:none}}
 
-/* Por que me escolher */
-/* EM VALIDAÇÃO: a versão no ar (0) e a versão só de texto com três opções de parágrafo (1, 2, 3), trocadas por data-pq na seção. */
-.pq-v{display:none}.pq[data-pq="0"] .pq-0{display:flex}.pq[data-pq="1"] .pq-t,.pq[data-pq="2"] .pq-t,.pq[data-pq="3"] .pq-t{display:grid}
-.pq-t{grid-template-columns:minmax(0,1fr);gap:24px}.pqt-cab{display:flex;flex-direction:column;gap:20px}
-.pqt-txt{display:none;flex-direction:column;gap:1em;color:#525252;font-family:var(--f-title);letter-spacing:-.02em}.pq[data-pq="1"] .pqt-1,.pq[data-pq="2"] .pqt-2,.pq[data-pq="3"] .pqt-3{display:flex}
-.pqt-1,.pqt-3{font-size:clamp(1.375rem,1.25rem + .45vw,1.6875rem);line-height:1.35}.pqt-2{font-size:1.125rem;line-height:1.5}
-@media (min-width:900px){.pq-t{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.8vw,40px);align-items:end}.pqt-cab{grid-column:1/span 6}.pqt-txt{grid-column:8/span 5;padding-bottom:.35em}}
-.pq-lab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:6px 6px 6px 16px;border-radius:999px;background:#0e0e0e;color:#ffffff;font-family:var(--f-body);max-width:calc(100vw - 24px)}.pq-lab[hidden]{display:none}
-.pq-lab button{height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#ffffff;font:500 .8125rem/1 var(--f-body);cursor:pointer}.pq-lab button[aria-pressed="true"]{background:#0066ff}
-.pq-ia{background-color:#0066ff;color:#ffffff;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
-.pq-li{display:flex;gap:12px}.pq-li svg{flex:none;margin-top:2px}
+/* Por que me chamar: título de um lado, parágrafo do outro, na grade de 12 colunas. Empilha abaixo de 900 px. */
+.pq{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.pq-cab{display:flex;flex-direction:column;gap:20px}
+.pq-txt{display:flex;flex-direction:column;gap:1em;color:#525252}
+@media (min-width:900px){.pq{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.8vw,40px);align-items:end}.pq-cab{grid-column:1/span 6}.pq-txt{grid-column:8/span 5;padding-bottom:.35em}}
 
 /* Depoimentos: uma citação por vez. Todas ocupam a mesma célula da grade, então a altura é a da maior
    e nada pula na troca. O texto é escrito letra a letra (Depoimentos.astro) e a troca é um fade cruzado. */
