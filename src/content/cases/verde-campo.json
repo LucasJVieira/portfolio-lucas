@@ -54,18 +54,10 @@
         }
       },
       {
-        "discriminant": "feature",
+        "discriminant": "imagem",
         "value": {
-          "rotulo": "Home",
-          "titulo": "Do produto à receita em poucos passos",
-          "texto": "A Home apresenta as linhas de produto, leva para receitas e conteúdo e mantém o \"Onde comprar\" sempre à mão no topo da página.",
-          "alt": "[IMAGEM: Home do site da Verde Campo no desktop, com o destaque do iogurte natural e as linhas de produto]",
-          "etiquetas": [
-            "Linhas",
-            "Receitas",
-            "Onde comprar"
-          ],
-          "lado": "direita"
+          "alt": "[IMAGEM: Home completa no desktop: cabeçalho, banner, Nossas Linhas, produtos, vídeo, receitas, chamada e rodapé · Figma Iterações 435:217832]",
+          "legenda": "A Home apresenta as linhas, leva para receitas e mantém o Onde comprar sempre no topo."
         }
       },
       {
@@ -73,10 +65,10 @@
         "value": {
           "rotulo": "Produtos",
           "titulo": "Cada linha com sua cor, cada produto com sua página",
-          "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne ingredientes, informação nutricional e receitas que usam aquele produto.",
-          "alt": "[IMAGEM: Página Nossas Linhas e detalhe de produto da Verde Campo]",
+          "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne o que a pessoa procura antes de comprar e sugere receitas com ele.",
+          "alt": "[IMAGEM: Página Nossas Linhas e detalhe do produto no desktop · Figma Iterações 435:213127 e 435:213710]",
           "etiquetas": [
-            "Catálogo",
+            "Linhas",
             "Detalhe do produto"
           ],
           "lado": "esquerda"
@@ -88,7 +80,7 @@
           "rotulo": "Contraste",
           "titulo": "Contraste defendido com o cliente",
           "texto": "Defendi com o cliente as escolhas de contraste: a paleta continua a da marca, mas texto e botões ficam legíveis.",
-          "alt": "[IMAGEM: Comparação de pares de cor de texto e fundo da paleta da Verde Campo]",
+          "alt": "[IMAGEM: Pares de cor de texto e fundo da paleta, com a escolha defendida · Figma Iterações sem tela pronta, montar a partir da paleta]",
           "etiquetas": [
             "Acessibilidade",
             "Paleta"
@@ -99,10 +91,38 @@
       {
         "discriminant": "feature",
         "value": {
+          "rotulo": "Receitas",
+          "titulo": "Receita como porta de entrada para o produto",
+          "texto": "A página de receitas lista os preparos com os produtos da marca. Cada receita leva de volta ao produto usado.",
+          "alt": "[IMAGEM: Página de receitas no desktop e uma receita aberta no celular · Figma Iterações 435:216974 e 435:217381]",
+          "etiquetas": [
+            "Receitas",
+            "Produto"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Onde comprar",
+          "titulo": "A pergunta mais comum tem botão próprio",
+          "texto": "Onde comprar fica no topo de todas as páginas e abre uma página só para isso, também no celular.",
+          "alt": "[IMAGEM: Página Onde comprar no desktop e no celular · Figma Iterações 435:216359 e 435:216560]",
+          "etiquetas": [
+            "Topo fixo",
+            "Mobile"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
           "rotulo": "Atendimento",
           "titulo": "Dúvida e reclamação em caminhos separados",
           "texto": "A página de dúvidas separa os dois assuntos em formulários próprios, que no celular abrem como modais.",
-          "alt": "[IMAGEM: Página de dúvidas da Verde Campo com os formulários de dúvida e de reclamação]",
+          "alt": "[IMAGEM: Página de dúvidas com os formulários de dúvida e de reclamação, e os modais no celular · Figma Iterações 435:212451, 435:212481, 435:212655 e 435:212682]",
           "etiquetas": [
             "Formulários",
             "Modais"
@@ -115,10 +135,27 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home da Verde Campo no celular]"
+              "alt": "[IMAGEM: Página Nossa história no desktop · Figma Iterações 435:212967]"
             },
             {
-              "alt": "[IMAGEM: Receitas e Onde comprar da Verde Campo no celular]"
+              "alt": "[IMAGEM: Blog e artigo no desktop · Figma Iterações 435:216013 e 435:216050]"
+            }
+          ],
+          "legenda": "Nossa história e blog completam o site institucional."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home no celular · Figma Iterações 435:218045]"
+            },
+            {
+              "alt": "[IMAGEM: Menu lateral no celular · Figma Iterações 435:218206]"
+            },
+            {
+              "alt": "[IMAGEM: Nossas Linhas no celular · Figma Iterações 435:213899]"
             }
           ],
           "legenda": "O site inteiro também foi desenhado para o celular."

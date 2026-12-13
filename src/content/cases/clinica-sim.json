@@ -56,7 +56,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Sitemap do site da Clínica SiM com as páginas e a navegação entre elas]",
+          "alt": "[IMAGEM: Sitemap do site com as páginas e a navegação entre elas · Figma Iterações arquivo Clínica Sim LQ74bjVxZXaesPCMnh15h2, prancha 05-sitemap]",
           "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile."
         }
       },
@@ -66,7 +66,7 @@
           "rotulo": "Home",
           "titulo": "A busca vem antes de tudo",
           "texto": "O topo da Home é a tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e ver o preço normal ao lado do preço SiM+ antes de agendar.",
-          "alt": "[IMAGEM: Home da Clínica SiM no desktop, com a busca por especialidade, exame ou sintoma no topo e o comparativo de preço com o SiM+]",
+          "alt": "[IMAGEM: Home no desktop, só o topo com a busca e o comparativo de preço SiM+ · Figma Iterações 435:197521]",
           "etiquetas": [
             "Especialidade",
             "Exame",
@@ -77,15 +77,52 @@
         }
       },
       {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Home completa no desktop com o menu de especialidades aberto · Figma Iterações 435:198109]",
+          "legenda": "Do topo ao rodapé, a Home repete o mesmo convite: encontrar o atendimento e agendar."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Três portas",
+          "titulo": "Especialidade, exame ou sintoma",
+          "texto": "Nem todo mundo sabe o nome da especialidade de que precisa. Por isso a busca tem três entradas, e cada uma leva a uma página com o mesmo molde de lista e filtros.",
+          "alt": "[IMAGEM: Páginas de especialidades, exames e sintomas lado a lado · Figma Iterações 435:194830, 435:199218 e 435:199429]",
+          "etiquetas": [
+            "Especialidades",
+            "Exames",
+            "Sintomas"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Detalhe",
+          "titulo": "A página que fecha o agendamento",
+          "texto": "O detalhe da especialidade junta o que a pessoa precisa para decidir: o que é, quem atende, onde e quanto custa, com e sem SiM+.",
+          "alt": "[IMAGEM: Página de detalhe de uma especialidade, com médicos, unidades e preços · Figma Iterações 435:195865]",
+          "etiquetas": [
+            "Médicos",
+            "Unidades",
+            "Preço SiM+"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
         "discriminant": "feature",
         "value": {
           "rotulo": "Catálogo",
-          "titulo": "Especialidades, exames, pacotes e médicos no mesmo molde",
-          "texto": "Cada catálogo tem busca e filtros por categoria, e cada item abre uma página de detalhe com a mesma estrutura. Quem aprende a usar uma página já sabe usar as outras.",
-          "alt": "[IMAGEM: Página de especialidades da Clínica SiM com busca e filtros por categoria]",
+          "titulo": "Pacotes e médicos no mesmo molde",
+          "texto": "Pacotes de exames e a lista de médicos usam a mesma estrutura de lista e detalhe. Quem aprende a usar uma página já sabe usar as outras.",
+          "alt": "[IMAGEM: Páginas de pacotes e de médicos, com as páginas de detalhe · Figma Iterações 435:193071, 435:193442, 435:193595 e 435:194029]",
           "etiquetas": [
-            "Busca",
-            "Filtros",
+            "Pacotes",
+            "Médicos",
             "Detalhe"
           ],
           "lado": "esquerda"
@@ -97,7 +134,7 @@
           "rotulo": "SiM+",
           "titulo": "A assinatura explica a vantagem antes de pedir o cadastro",
           "texto": "A página do SiM+ mostra os benefícios do plano e leva a duas chamadas para assinar. A linha de assinatura ganhou cor própria para ser reconhecida em todo o site.",
-          "alt": "[IMAGEM: Página do SiM+ com os benefícios da assinatura e as chamadas para assinar]",
+          "alt": "[IMAGEM: Página do SiM+ no desktop e no celular · Figma Iterações 435:196144 e 435:196535]",
           "etiquetas": [
             "Benefícios",
             "Assinatura"
@@ -106,17 +143,61 @@
         }
       },
       {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Empresas",
+          "titulo": "Uma página para quem contrata para o time",
+          "texto": "Além de pacientes, a rede atende empresas. A página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
+          "alt": "[IMAGEM: Página Para empresas no desktop · Figma Iterações 435:196921]",
+          "etiquetas": [
+            "B2B"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
         "discriminant": "galeria",
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home da Clínica SiM no celular]"
+              "alt": "[IMAGEM: Blog no desktop · Figma Iterações 435:194252]"
             },
             {
-              "alt": "[IMAGEM: Páginas de pacotes e de médicos da Clínica SiM no celular]"
+              "alt": "[IMAGEM: Página de post do blog · Figma Iterações 435:194570]"
             }
           ],
-          "legenda": "No mobile, a busca continua no topo e os catálogos viram lista."
+          "legenda": "Blog e post seguem o mesmo grid do resto do site."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Perguntas frequentes no desktop · Figma Iterações 435:190438]"
+            },
+            {
+              "alt": "[IMAGEM: Fluxo de cancelamento da assinatura no desktop · Figma Iterações 435:190540]"
+            }
+          ],
+          "legenda": "Dúvidas e cancelamento também foram desenhados: sair da assinatura é tão claro quanto entrar."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home no celular · Figma Iterações 435:198736]"
+            },
+            {
+              "alt": "[IMAGEM: Header e menu no celular · Figma Iterações 435:199190]"
+            },
+            {
+              "alt": "[IMAGEM: Pacotes no celular · Figma Iterações 435:193309]"
+            }
+          ],
+          "legenda": "No celular, a busca continua no topo e os catálogos viram lista."
         }
       },
       {
@@ -125,13 +206,13 @@
           "rotulo": "Sistema",
           "titulo": "Tokens de cor e componentes documentados",
           "texto": "Defini tokens de cor para a marca e para a linha de assinatura, e documentei os componentes com estados e propriedades para o time de desenvolvimento.",
-          "alt": "[IMAGEM: Escalas de cor da marca e da linha SiM+ e documentação do botão com estados e propriedades]",
+          "alt": "[IMAGEM: Escalas de cor da marca e da linha SiM+ e documentação do botão com estados e propriedades · Figma Iterações arquivo Clínica Sim LQ74bjVxZXaesPCMnh15h2, pranchas 03-cores e 04-handoff-componentes]",
           "etiquetas": [
             "Tokens",
             "Estados",
             "Handoff"
           ],
-          "lado": "esquerda"
+          "lado": "direita"
         }
       },
       {

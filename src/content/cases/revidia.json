@@ -14,12 +14,14 @@
       "forte": "Da planilha ao painel.",
       "suave": "O começo de um produto de dados"
     },
-    "intro": "Quem gerenciava campanhas decidia orçamento em planilhas, calculando ROI à mão. Entrei no início do produto para entender essa rotina e criar o sistema que sustentaria as telas.",
+    "intro": "Quem gerenciava campanhas decidia orçamento em planilhas, calculando ROI à mão. Entrei no início do produto para entender essa rotina, desenhar o painel e criar o sistema que sustenta as telas, nos temas claro e escuro. [confirmar quais telas abaixo foram suas]",
     "escopo": [
       "Discovery",
       "Wireframes",
+      "Dashboard",
       "Design system",
-      "Dashboard"
+      "Temas claro e escuro",
+      "Mobile"
     ],
     "ficha": [
       {
@@ -55,7 +57,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Dashboard da Revidia no tema escuro: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho abaixo]",
+          "alt": "[IMAGEM: Dashboard no tema escuro, inteiro: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho · Figma Iterações 435:10999]",
           "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno."
         }
       },
@@ -74,7 +76,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Wireframe de baixa fidelidade do dashboard, com a hierarquia dos blocos antes de qualquer cor]",
+          "alt": "[IMAGEM: Wireframe de baixa fidelidade do dashboard, antes de qualquer cor · Figma Iterações Revidia-Panel ahN2SusBpoW7UPl7Gdk6Ks, prancha 05-wireframe-e-final]",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }
       },
@@ -108,16 +110,88 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Relatório",
-          "titulo": "Seleção múltipla e edição em lote",
-          "texto": "A tabela de campanhas aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no mobile.",
-          "alt": "[IMAGEM: Relatório de campanhas com seleção múltipla, barra flutuante de ações e painel de edição de orçamento em lote]",
+          "rotulo": "Filtros",
+          "titulo": "Cliente e período sempre à mão",
+          "texto": "Todo o painel responde a dois filtros: de qual cliente são os dados e de qual período. No celular, cada filtro abre em tela própria.",
+          "alt": "[IMAGEM: Dashboard com o filtro de clientes aberto e o seletor de período, no desktop e no celular · Figma Iterações 435:38719 e 435:43242]",
           "etiquetas": [
-            "Seleção múltipla",
-            "Ações em lote",
+            "Clientes",
+            "Período",
             "Mobile"
           ],
           "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Relatório",
+          "titulo": "A tabela que mostra onde está o prejuízo",
+          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação num olhar.",
+          "alt": "[IMAGEM: Relatório de anúncios com a tabela expandida e o relatório geral · Figma Iterações 435:106442 e 435:105519]",
+          "etiquetas": [
+            "Tabela expandida",
+            "Relatório geral"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Lote",
+          "titulo": "Seleção múltipla e edição em lote",
+          "texto": "A tabela aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
+          "alt": "[IMAGEM: Relatório com seleção múltipla, barra flutuante de ações e painel de edição de orçamento em lote · Figma Iterações 435:106808 e 435:107199]",
+          "etiquetas": [
+            "Seleção múltipla",
+            "Ações em lote"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Alertas",
+          "titulo": "Notificações que a pessoa mesma configura",
+          "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
+          "alt": "[IMAGEM: Tela de criar notificação preenchida e a lista de notificações · Figma Iterações 435:128378 e 435:47785]",
+          "etiquetas": [
+            "Criar alerta",
+            "Lista",
+            "Vazio"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Visões",
+          "titulo": "Uma visão para o cliente, outra para quem administra",
+          "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
+          "alt": "[IMAGEM: Dashboard na visão do cliente, estado vazio e gerenciamento de contas com a gaveta de edição · Figma Iterações 435:161337, 435:161107 e 435:149020]",
+          "etiquetas": [
+            "Cliente",
+            "Administrador",
+            "Estado vazio"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Telas de login e cadastro no desktop · Figma Iterações 435:38003 e 435:37980]"
+            },
+            {
+              "alt": "[IMAGEM: Configurações com a tela de adicionar integração · Figma Iterações 435:143592]"
+            }
+          ],
+          "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."
         }
       },
       {
@@ -137,10 +211,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Design system da Revidia no Figma: especificação de espaçamento e slots do card de widget e anatomia do card de métrica]"
+              "alt": "[IMAGEM: Design system: especificação do card de widget e anatomia do card de métrica · Figma Iterações Revidia-Panel ahN2SusBpoW7UPl7Gdk6Ks, prancha 04-design-system]"
             },
             {
-              "alt": "[IMAGEM: Dashboard da Revidia no celular, nos temas escuro e claro]"
+              "alt": "[IMAGEM: Dashboard no celular, temas escuro e claro lado a lado · Figma Iterações 435:10563 e 435:10856]"
             }
           ],
           "legenda": "Os mesmos componentes nos dois temas, no desktop e no mobile."
