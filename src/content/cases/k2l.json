@@ -111,6 +111,48 @@
         }
       },
       {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Página Sobre nós completa no desktop · Figma Iterações 435:184181]"
+            },
+            {
+              "imagem": "../../assets/cases/k2l/07-blog.webp",
+              "alt": "Página do blog e um artigo do site da K2L no desktop"
+            }
+          ],
+          "legenda": "Sobre nós conta a trajetória da empresa. O blog ficou pronto para receber conteúdo."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "imagem": "../../assets/cases/k2l/08-404.webp",
+              "alt": "Página 404 do site da K2L em um notebook"
+            },
+            {
+              "imagem": "../../assets/cases/k2l/09-programa-mobile.webp",
+              "alt": "Página do Programa K2L em três celulares"
+            }
+          ],
+          "legenda": "Até o erro tem a cara da marca, e o Programa K2L também foi pensado para o celular."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home inteira no celular · Figma Iterações 435:186517]"
+            }
+          ],
+          "legenda": "A Home inteira no celular, na mesma ordem do desktop."
+        }
+      },
+      {
         "discriminant": "feature",
         "value": {
           "rotulo": "Sistema",

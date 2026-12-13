@@ -1,7 +1,7 @@
 {
   "cliente": "Revidia",
   "periodo": "",
-  "titulo": "Do discovery ao design system de um painel de dados",
+  "titulo": "Da planilha ao painel: discovery e design system",
   "tag": "Discovery · Design system",
   "formato": "narrativa",
   "capa": "../../assets/cases/revidia/capa.webp",
@@ -9,12 +9,238 @@
   "capaAlt": "Notebook e celular numa mesa escura com o dashboard da Revidia nas duas telas",
   "publicada": false,
   "pagina": {
-    "descricao": "",
+    "descricao": "Case Revidia: discovery e design system de um painel B2B de campanhas de anúncios, do wireframe aos temas claro e escuro.",
     "titulo": {
-      "forte": "",
-      "suave": ""
+      "forte": "Da planilha ao painel.",
+      "suave": "O começo de um produto de dados"
     },
-    "ficha": [],
-    "secoes": []
+    "intro": "Quem gerenciava campanhas decidia orçamento em planilhas, calculando ROI à mão. Entrei no início do produto para entender essa rotina, desenhar o painel e criar o sistema que sustenta as telas, nos temas claro e escuro. [confirmar quais telas abaixo foram suas]",
+    "escopo": [
+      "Discovery",
+      "Wireframes",
+      "Dashboard",
+      "Design system",
+      "Temas claro e escuro",
+      "Mobile"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "[confirmar]"
+      },
+      {
+        "rotulo": "Cliente",
+        "valor": "Revidia"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Adtech, B2B SaaS"
+      },
+      {
+        "rotulo": "Papel",
+        "valor": "Product Designer"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Contexto",
+          "titulo": {
+            "forte": "A Revidia monetiza anúncios para publishers.",
+            "suave": "O orçamento era decidido em planilha."
+          },
+          "texto": "Antes de qualquer análise, quem gerenciava as campanhas puxava dados à mão e calculava investimento, lucro e ROI. O painel nasceu para tirar esse trabalho do caminho da decisão.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/revidia/01-dashboard.webp",
+          "alt": "Dashboard da Revidia no tema escuro em um notebook: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho",
+          "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Discovery",
+          "titulo": {
+            "forte": "Primeiro, ver a planilha sendo usada.",
+            "suave": "Depois, desenhar."
+          },
+          "texto": "Conversei com quem tomava decisão de orçamento todo dia [confirmar quantas pessoas e formato]. A pergunta de cada um era sempre a mesma: onde colocar mais dinheiro e onde cortar. [completar com o achado principal]",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/revidia/02-wireframe.webp",
+          "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
+          "legenda": "O wireframe fixou a hierarquia antes do visual."
+        }
+      },
+      {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisões",
+          "titulo": {
+            "forte": "Três escolhas",
+            "suave": "que vieram do discovery."
+          },
+          "itens": [
+            {
+              "rotulo": "Hierarquia",
+              "titulo": "Investimento, receita e ROI no topo.",
+              "texto": "É a primeira pergunta de quem abre o painel. Distribuição do orçamento e ranking por nicho vêm depois."
+            },
+            {
+              "rotulo": "Escala",
+              "titulo": "Editar o orçamento de várias campanhas de uma vez.",
+              "texto": "Com o volume de campanhas, editar uma por uma não fechava a conta do tempo."
+            },
+            {
+              "rotulo": "Temas",
+              "titulo": "Claro e escuro desde o primeiro componente.",
+              "texto": "[confirmar o motivo]"
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Filtros",
+          "titulo": "Cliente e período sempre à mão",
+          "texto": "Todo o painel responde a dois filtros: de qual cliente são os dados e de qual período. No celular, cada filtro abre em tela própria.",
+          "alt": "[IMAGEM: Dashboard com o filtro de clientes aberto e o seletor de período, no desktop e no celular · Figma Iterações 435:38719 e 435:43242]",
+          "etiquetas": [
+            "Clientes",
+            "Período",
+            "Mobile"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Relatório",
+          "titulo": "A tabela que mostra onde está o prejuízo",
+          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação num olhar.",
+          "imagem": "../../assets/cases/revidia/04-relatorios.webp",
+          "alt": "Relatório de anúncios da Revidia com a tabela expandida, e o relatório geral ao fundo",
+          "etiquetas": [
+            "Tabela expandida",
+            "Relatório geral"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Lote",
+          "titulo": "Seleção múltipla e edição em lote",
+          "texto": "A tabela aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
+          "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
+          "alt": "Relatório da Revidia com campanhas selecionadas, barra de ações em lote e painel de edição de orçamento",
+          "etiquetas": [
+            "Seleção múltipla",
+            "Ações em lote"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Alertas",
+          "titulo": "Notificações que a pessoa mesma configura",
+          "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
+          "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
+          "alt": "Janela de criar notificação preenchida sobre o dashboard da Revidia",
+          "etiquetas": [
+            "Criar alerta",
+            "Métricas"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Visões",
+          "titulo": "Uma visão para o cliente, outra para quem administra",
+          "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
+          "imagem": "../../assets/cases/revidia/07-visoes.webp",
+          "alt": "Três telas da Revidia no tema claro: dashboard do cliente, estado vazio e gerenciamento de contas",
+          "etiquetas": [
+            "Cliente",
+            "Administrador",
+            "Estado vazio"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "imagem": "../../assets/cases/revidia/08-login-cadastro.webp",
+              "alt": "Telas de login e cadastro da Revidia"
+            },
+            {
+              "imagem": "../../assets/cases/revidia/09-integracao.webp",
+              "alt": "Tela de perfil da Revidia com a janela de adicionar integração"
+            }
+          ],
+          "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Sistema",
+          "titulo": {
+            "forte": "Um sistema antes da marca,",
+            "suave": "para o produto crescer sem refazer."
+          },
+          "texto": "Componentes documentados com anatomia e espaçamento, e escalas de cor para os temas claro e escuro, no desktop e no mobile. O card de métrica virou a base de todo o painel.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "imagem": "../../assets/cases/revidia/10-design-system.webp",
+              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro"
+            },
+            {
+              "imagem": "../../assets/cases/revidia/11-mobile-temas.webp",
+              "alt": "Dashboard da Revidia no celular, nos temas escuro e claro"
+            }
+          ],
+          "legenda": "Os mesmos componentes nos dois temas, no desktop e no mobile."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "O que aprendi",
+          "titulo": {
+            "forte": "Painel de dados é painel de decisão.",
+            "suave": "O número certo vale mais que muitos números."
+          },
+          "texto": "O discovery mostrou que a tela precisava responder uma pergunta, não mostrar tudo. Cortar dado foi tão importante quanto escolher o que fica.",
+          "metrica": {}
+        }
+      }
+    ]
   }
 }
