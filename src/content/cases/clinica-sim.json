@@ -1,6 +1,6 @@
 {
   "cliente": "Clínica SiM",
-  "periodo": "",
+  "periodo": "2023",
   "titulo": "Site completo de uma rede de clínicas",
   "tag": "Website",
   "formato": "galeria",
@@ -25,7 +25,7 @@
     "ficha": [
       {
         "rotulo": "Ano",
-        "valor": "[confirmar]"
+        "valor": "2023"
       },
       {
         "rotulo": "Cliente",
