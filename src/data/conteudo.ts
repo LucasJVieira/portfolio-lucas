@@ -23,14 +23,3 @@ export async function getCasesHome() {
     .filter((c): c is NonNullable<typeof c> => !!c && !!c.data.capa)
     .map((c) => ({ slug: c.id, ...c.data }));
 }
-
-/** Cases curtos de "Mais trabalhos", na ordem do painel. Case sem capa não aparece. */
-export async function getCasesMais() {
-  const home = await getHome();
-  const todos = await getCollection('cases');
-  const porSlug = new Map(todos.map((c) => [c.id, c]));
-  return (home.mais?.ordem ?? [])
-    .map((slug) => (slug ? porSlug.get(slug) : undefined))
-    .filter((c): c is NonNullable<typeof c> => !!c && !!c.data.capa)
-    .map((c) => ({ slug: c.id, ...c.data }));
-}

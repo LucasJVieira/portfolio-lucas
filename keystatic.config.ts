@@ -53,12 +53,11 @@ export default config({
         tag: fields.text({ label: 'Etiqueta', description: 'Ex.: Design system, Website.' }),
         formato: fields.select({
           label: 'Formato da página',
-          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, em fundo escuro, feature por feature (ex.: Itaicy). Flash: case curto, com um parágrafo, a ficha e a capa; aparece em Mais trabalhos.',
+          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, em fundo escuro, feature por feature (ex.: K2L).',
           options: [
             { label: 'Sistema', value: 'sistema' },
             { label: 'Narrativa', value: 'narrativa' },
             { label: 'Galeria', value: 'galeria' },
-            { label: 'Flash (case curto)', value: 'flash' },
           ],
           defaultValue: 'sistema',
         }),
@@ -231,21 +230,6 @@ export default config({
             ),
           },
           { label: 'Projetos' },
-        ),
-        mais: fields.object(
-          {
-            titulo: titulo('Título'),
-            texto: fields.text({ label: 'Linha de apoio', multiline: true }),
-            ordem: fields.array(
-              fields.relationship({ label: 'Case', collection: 'cases', validation: { isRequired: true } }),
-              {
-                label: 'Cases curtos, na ordem',
-                description: 'Arraste para reordenar. Use para os cases de formato Flash. Lista vazia: a seção some.',
-                itemLabel: (p) => p.value ?? 'Escolha um case',
-              },
-            ),
-          },
-          { label: 'Mais trabalhos' },
         ),
         porQue: fields.object(
           {
