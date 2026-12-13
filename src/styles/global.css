@@ -110,13 +110,4 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 @media (max-width:900px){.cs-aside{display:none}}
 .cs-alvo{scroll-margin-top:96px}
 a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn.az:hover,a.btn.az:focus-visible{background:#0066ff!important;color:#ffffff!important}
-/* Mais trabalhos (cases curtos): faixa horizontal com encaixe. */
-.mt-card{display:flex;flex-direction:column;gap:14px;min-width:0}.mt-leg{display:flex;flex-direction:column;gap:4px}
-.mt-c{display:flex;flex-direction:column;gap:24px}
-.mt-faixa{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * clamp(20px,5.5vw,80px));padding-right:clamp(20px,5.5vw,80px);border-radius:8px}.mt-faixa::-webkit-scrollbar{display:none}
-.mt-faixa .mt-card{flex:none;width:clamp(260px,36vw,500px);scroll-snap-align:start}
-.mt-setas{display:flex;gap:8px}.mt-setas button{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:#ffffff;color:#0e0e0e;cursor:pointer;transition:background-color var(--dur-fast),color var(--dur-fast)}.mt-setas button:hover{background:#0066ff;color:#ffffff}
-@media (hover:none){.mt-setas{display:none}}
-/* Capa limpa (sem película nem logo), usada no topo do case curto. */
-.capa.limpa .capa-vl,.capa.limpa .capa-lg{display:none}
 .cs-site{display:inline-flex;align-items:center;gap:6px;transition:color var(--dur-fast)}.cs-site:hover,.cs-site:focus-visible{color:#0066ff}
