@@ -23,8 +23,26 @@
       "sebrae",
       "revidia",
       "clinica-sim",
+      "k2l",
       "bluecyber",
       "itaicy"
+    ]
+  },
+  "mais": {
+    "titulo": {
+      "forte": "Mais trabalhos",
+      "suave": "em poucas linhas"
+    },
+    "texto": "Sites e landing pages para marcas de saúde, educação e alimentos.",
+    "ordem": [
+      "verde-campo",
+      "wigoo",
+      "galen-academy",
+      "monte-sinai",
+      "wigoo-university",
+      "telessaude",
+      "hulala",
+      "regina-festas"
     ]
   },
   "porQue": {

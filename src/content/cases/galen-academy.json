@@ -1,0 +1,34 @@
+{
+  "cliente": "Galen Academy",
+  "periodo": "",
+  "titulo": "Site de divulgação de cursos na área da saúde",
+  "tag": "Website",
+  "formato": "flash",
+  "capa": "../../assets/cases/galen-academy/capa.webp",
+  "logo": "../../assets/cases/galen-academy/logo.svg",
+  "capaAlt": "Notebook numa mesa de estudo com a home do site da Galen Academy na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Galen Academy: site de divulgação de cursos de pós-graduação e extensão na área da saúde.",
+    "titulo": {
+      "forte": "Os cursos da Galen Academy,",
+      "suave": "apresentados num site só"
+    },
+    "intro": "Site de divulgação dos cursos da Galen Academy, de pós-graduação e extensão na área da saúde. A home apresenta a instituição e leva direto aos cursos, com um card para cada um.",
+    "escopo": [
+      "Web design"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Cliente",
+        "valor": "Galen Academy"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Educação em saúde"
+      }
+    ],
+    "secoes": []
+  }
+}

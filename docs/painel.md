@@ -10,10 +10,12 @@ O painel fica em `/keystatic`. Ele edita os arquivos de `src/content/` e as imag
 | No painel | O que muda no site |
 | --- | --- |
 | Cases | Cliente, ano, título do card, etiqueta, capa, logo do cliente (SVG, aparece em branco sobre a capa) e a página do case inteira (introdução, ficha, escopo e seções). |
-| Cases > Formato da página | **Sistema** (claro, peças, regras e handoff; ex.: Sebrae), **Narrativa** (claro, capa panorâmica e índice lateral com as seções que têm rótulo; ex.: Revidia) ou **Galeria** (escuro, capa primeiro, feature por feature; ex.: Itaicy). |
+| Cases > Formato da página | **Sistema** (claro, peças, regras e handoff; ex.: Sebrae), **Narrativa** (claro, capa panorâmica e índice lateral com as seções que têm rótulo; ex.: Revidia), **Galeria** (escuro, capa primeiro, feature por feature; ex.: K2L) ou **Flash** (case curto: título, um parágrafo, ficha e a capa inteira, sem seções; é o formato dos cases de Mais trabalhos). |
+| Cases > Site no ar | Opcional. Endereço do site publicado; aparece na ficha do case como link. |
 | Cases > Seções da página | Blocos em qualquer ordem e em qualquer formato: Texto, Imagem (com legenda), Galeria, Feature (texto ao lado da imagem), Decisões (1 a 3 cards), Número em destaque (card escuro) e IA neste projeto (bloco azul). |
 | Cases > Página do case publicada | Ligado: o card vira link e a página `/cases/<endereço>` é gerada. Desligado: o card aparece sem link. |
 | Home > Projetos > Cases na home | Ordem dos cases (arraste). Case fora da lista não aparece. Case sem capa também não. |
+| Home > Mais trabalhos | Título, texto e a lista dos cases curtos (formato Flash), numa faixa horizontal logo abaixo de Projetos. Lista vazia esconde a seção. |
 | Home | Textos do topo, marcas, Por que me escolher (razões e os dois públicos), Como trabalho (3 hábitos e o bloco azul de IA), Depoimentos, Trajetória e Contato. |
 | Home > Depoimentos | Até 150 caracteres por depoimento (o painel bloqueia acima disso). Use as palavras da pessoa: corte, não reescreva. No nome, só nome e sobrenome. A seção troca sozinha, com barra de progresso, e pausa com o mouse em cima. Sem depoimentos, a seção some. |
 | Sobre mim e links | Retrato (também usado no menu), texto, linha "fora do trabalho", fotos pessoais, base, idiomas, e-mail, LinkedIn e PDF do currículo. |

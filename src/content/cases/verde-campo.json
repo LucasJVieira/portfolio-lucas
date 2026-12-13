@@ -1,0 +1,44 @@
+{
+  "cliente": "Verde Campo",
+  "periodo": "2023",
+  "titulo": "Redesign do site de uma marca de lácteos",
+  "tag": "Website",
+  "formato": "flash",
+  "capa": "../../assets/cases/verde-campo/capa.webp",
+  "logo": "../../assets/cases/verde-campo/logo.svg",
+  "capaAlt": "Notebook numa bancada de cozinha com a home do site da Verde Campo na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Verde Campo: redesign do site institucional, com contraste acessível, feito pela Wigoo em 2023.",
+    "titulo": {
+      "forte": "O site institucional da Verde Campo,",
+      "suave": "redesenhado com contraste acessível"
+    },
+    "intro": "A Verde Campo é a marca de lácteos da Coca-Cola. O redesign do site institucional foi feito pela Wigoo entre julho e setembro de 2023. Conduzi o design no Figma e defendi com o cliente as escolhas de contraste, para a paleta da marca continuar legível para todo mundo.",
+    "escopo": [
+      "Web design",
+      "Redesign",
+      "Acessibilidade"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "2023"
+      },
+      {
+        "rotulo": "Cliente",
+        "valor": "Verde Campo"
+      },
+      {
+        "rotulo": "Agência",
+        "valor": "Wigoo"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Alimentos e bebidas"
+      }
+    ],
+    "secoes": []
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "cliente": "K2L",
+  "periodo": "2024",
+  "titulo": "O site de uma empresa que gerencia carreiras artísticas",
+  "tag": "Website",
+  "formato": "galeria",
+  "capa": "../../assets/cases/k2l/capa.webp",
+  "logo": "../../assets/cases/k2l/logo.svg",
+  "capaAlt": "Notebook numa mesa de camarim com a home do site da K2L na tela",
+  "site": "https://k2l.com.br",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case K2L: site institucional de uma empresa de carreira artística, desenhado via Catency em 2024, com 9 páginas, componentes e tokens de cor.",
+    "titulo": {
+      "forte": "Um site para a K2L,",
+      "suave": "que há mais de 20 anos gerencia carreiras artísticas"
+    },
+    "intro": "A K2L trabalha com carreira artística há mais de 20 anos e não tinha um site institucional próprio: a marca vivia no Instagram e em páginas de curso soltas. Desenhei o site via agência Catency, do kickoff em setembro de 2024 às últimas revisões no início de 2025.",
+    "escopo": [
+      "Arquitetura de informação",
+      "Web design",
+      "Componentes",
+      "Tokens de cor"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "2024"
+      },
+      {
+        "rotulo": "Cliente",
+        "valor": "K2L"
+      },
+      {
+        "rotulo": "Agência",
+        "valor": "Catency"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Música e entretenimento"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Desafio",
+          "titulo": {
+            "forte": "Mais de 20 anos de mercado",
+            "suave": "e nenhum site com a cara da empresa."
+          },
+          "texto": "Em 2024 a K2L lançava um programa de gestão de carreira e precisava de uma casa para contar quem é e captar artistas. Até ali, a presença digital era o Instagram e páginas de curso avulsas.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/k2l/01-vitrine.webp",
+          "alt": "Seção Cases de Sucesso da home da K2L, com cards de artistas em duas cores",
+          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem quebrar o layout."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Home",
+          "titulo": "A Home conta a história em ordem",
+          "texto": "Prova em números, vitrine de cases, método em três passos, serviços e um único convite para conversar. A ordem existe para quem chega entender logo com quem está falando.",
+          "imagem": "../../assets/cases/k2l/02-metodo.webp",
+          "alt": "Seção do método na home da K2L, com os cards Descubra o Potencial e Desenhar o plano e estratégia",
+          "etiquetas": [
+            "Números",
+            "Cases",
+            "Método",
+            "Serviços",
+            "Contato"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Programa K2L",
+          "titulo": "A gestão de carreira ganhou página própria",
+          "texto": "A página do Programa K2L abre com a promessa, mostra em cinco frentes o que a empresa faz pelo artista e termina no passo a passo do programa.",
+          "imagem": "../../assets/cases/k2l/03-programa-k2l.webp",
+          "alt": "Página do Programa K2L, com o título O que fazemos pelo seu crescimento e dois cards de serviço",
+          "etiquetas": [
+            "5 frentes",
+            "3 etapas"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "imagem": "../../assets/cases/k2l/04-mobile.webp",
+              "alt": "Três telas da home da K2L no celular: topo, menu aberto e header ao rolar"
+            },
+            {
+              "imagem": "../../assets/cases/k2l/05-sobre-nos.webp",
+              "alt": "Cards de missão, visão e valores da página Sobre nós da K2L"
+            }
+          ],
+          "legenda": "Home no celular, com menu aberto e header ao rolar, e os cards de missão, visão e valores da página Sobre nós."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Sistema",
+          "titulo": "Cores em tokens e peças que se repetem em componentes",
+          "texto": "A paleta da marca foi organizada em tokens semânticos de conteúdo, fundo e borda. O que se repete nas páginas virou componente com variantes, para o time de desenvolvimento aplicar sem adivinhar.",
+          "imagem": "../../assets/cases/k2l/06-sistema.webp",
+          "alt": "Tokens de cor da K2L e o card de artista nos estados padrão e hover",
+          "etiquetas": [
+            "13 componentes",
+            "6 grupos de tokens"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Escopo",
+          "numero": "9 páginas",
+          "legenda": "no desktop, as principais também no mobile, do kickoff em setembro de 2024 às últimas revisões no início de 2025."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Resultado",
+          "titulo": {
+            "forte": "No ar em k2l.com.br,",
+            "suave": "com a estrutura publicada como foi desenhada."
+          },
+          "texto": "O time de desenvolvimento implementou o site a partir do Figma. A vitrine de artistas, prevista para 8 nomes, tem hoje cerca de 47 no ar e o layout segura.",
+          "metrica": {}
+        }
+      }
+    ]
+  }
+}

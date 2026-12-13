@@ -1,0 +1,35 @@
+{
+  "cliente": "Mount Sinai Latam",
+  "periodo": "",
+  "titulo": "Landing page de um simpósio cardiovascular",
+  "tag": "Landing page",
+  "formato": "flash",
+  "capa": "../../assets/cases/monte-sinai/capa.webp",
+  "logo": "../../assets/cases/monte-sinai/logo.svg",
+  "capaAlt": "Notebook num auditório com a landing page do Simpósio Cardiovascular Mount Sinai Latam na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Mount Sinai Latam: landing page do Simpósio Cardiovascular.",
+    "titulo": {
+      "forte": "A landing page do Simpósio Cardiovascular",
+      "suave": "Mount Sinai Latam"
+    },
+    "intro": "Landing page do Simpósio Cardiovascular Mount Sinai Latam. Data, horário, local e inscrição aparecem logo na primeira dobra.",
+    "escopo": [
+      "Landing page",
+      "Web design"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Cliente",
+        "valor": "Mount Sinai Latam"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Saúde"
+      }
+    ],
+    "secoes": []
+  }
+}

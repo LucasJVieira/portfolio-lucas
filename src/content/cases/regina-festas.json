@@ -1,0 +1,34 @@
+{
+  "cliente": "Regina Festas",
+  "periodo": "",
+  "titulo": "Site de uma empresa de decoração de festas",
+  "tag": "Website",
+  "formato": "flash",
+  "capa": "../../assets/cases/regina-festas/capa.webp",
+  "logo": "../../assets/cases/regina-festas/logo.svg",
+  "capaAlt": "Notebook numa mesa com enfeites de festa e o site da Regina Festas na tela",
+  "site": "",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Regina Festas: site de uma empresa de decoração de festas.",
+    "titulo": {
+      "forte": "O site da Regina Festas,",
+      "suave": "decoração de festas"
+    },
+    "intro": "Site da Regina Festas, empresa de decoração de festas. A página Sobre nós abre com fotos de eventos e com os números da própria empresa.",
+    "escopo": [
+      "Web design"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Cliente",
+        "valor": "Regina Festas"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Eventos"
+      }
+    ],
+    "secoes": []
+  }
+}
