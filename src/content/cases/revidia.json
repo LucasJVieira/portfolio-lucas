@@ -57,7 +57,8 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Dashboard no tema escuro, inteiro: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho · Figma Iterações 435:10999]",
+          "imagem": "../../assets/cases/revidia/01-dashboard.webp",
+          "alt": "Dashboard da Revidia no tema escuro em um notebook: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho",
           "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno."
         }
       },
@@ -129,7 +130,8 @@
           "rotulo": "Relatório",
           "titulo": "A tabela que mostra onde está o prejuízo",
           "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação num olhar.",
-          "alt": "[IMAGEM: Relatório de anúncios com a tabela expandida e o relatório geral · Figma Iterações 435:106442 e 435:105519]",
+          "imagem": "../../assets/cases/revidia/04-relatorios.webp",
+          "alt": "Relatório de anúncios da Revidia com a tabela expandida, e o relatório geral ao fundo",
           "etiquetas": [
             "Tabela expandida",
             "Relatório geral"
@@ -143,7 +145,8 @@
           "rotulo": "Lote",
           "titulo": "Seleção múltipla e edição em lote",
           "texto": "A tabela aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
-          "alt": "[IMAGEM: Relatório com seleção múltipla, barra flutuante de ações e painel de edição de orçamento em lote · Figma Iterações 435:106808 e 435:107199]",
+          "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
+          "alt": "Relatório da Revidia com campanhas selecionadas, barra de ações em lote e painel de edição de orçamento",
           "etiquetas": [
             "Seleção múltipla",
             "Ações em lote"
@@ -157,7 +160,8 @@
           "rotulo": "Alertas",
           "titulo": "Notificações que a pessoa mesma configura",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
-          "alt": "[IMAGEM: Tela de criar notificação preenchida · Figma Iterações 435:48925]",
+          "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
+          "alt": "Janela de criar notificação preenchida sobre o dashboard da Revidia",
           "etiquetas": [
             "Criar alerta",
             "Métricas"
@@ -171,7 +175,8 @@
           "rotulo": "Visões",
           "titulo": "Uma visão para o cliente, outra para quem administra",
           "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
-          "alt": "[IMAGEM: Dashboard na visão do cliente, estado vazio e gerenciamento de contas com a gaveta de edição · Figma Iterações 435:161337, 435:161107 e 435:149020]",
+          "imagem": "../../assets/cases/revidia/07-visoes.webp",
+          "alt": "Três telas da Revidia no tema claro: dashboard do cliente, estado vazio e gerenciamento de contas",
           "etiquetas": [
             "Cliente",
             "Administrador",
@@ -185,10 +190,12 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Telas de login e cadastro no desktop · Figma Iterações 435:38003 e 435:37980]"
+              "imagem": "../../assets/cases/revidia/08-login-cadastro.webp",
+              "alt": "Telas de login e cadastro da Revidia"
             },
             {
-              "alt": "[IMAGEM: Configurações com a tela de adicionar integração · Figma Iterações 435:143592]"
+              "imagem": "../../assets/cases/revidia/09-integracao.webp",
+              "alt": "Tela de perfil da Revidia com a janela de adicionar integração"
             }
           ],
           "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."
@@ -215,7 +222,8 @@
               "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro"
             },
             {
-              "alt": "[IMAGEM: Dashboard no celular, temas escuro e claro lado a lado · Figma Iterações 435:10563 e 435:10856]"
+              "imagem": "../../assets/cases/revidia/11-mobile-temas.webp",
+              "alt": "Dashboard da Revidia no celular, nos temas escuro e claro"
             }
           ],
           "legenda": "Os mesmos componentes nos dois temas, no desktop e no mobile."

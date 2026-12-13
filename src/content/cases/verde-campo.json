@@ -56,7 +56,8 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Home completa no desktop: cabeçalho, banner, Nossas Linhas, produtos, vídeo, receitas, chamada e rodapé · Figma Iterações 435:217832]",
+          "imagem": "../../assets/cases/verde-campo/01-home.webp",
+          "alt": "Home da Verde Campo no desktop em três colunas: banner, Nossas Linhas, produtos, vídeo, benefícios e chamada para a loja",
           "legenda": "A Home apresenta as linhas, leva para receitas e mantém o Onde comprar sempre no topo."
         }
       },
@@ -66,7 +67,8 @@
           "rotulo": "Produtos",
           "titulo": "Cada linha com sua cor, cada produto com sua página",
           "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne o que a pessoa procura antes de comprar e sugere receitas com ele.",
-          "alt": "[IMAGEM: Página Nossas Linhas e detalhe do produto no desktop · Figma Iterações 435:213127 e 435:213710]",
+          "imagem": "../../assets/cases/verde-campo/02-linhas-e-produto.webp",
+          "alt": "Página de produtos e detalhe de um iogurte da Verde Campo no desktop",
           "etiquetas": [
             "Linhas",
             "Detalhe do produto"
@@ -94,7 +96,8 @@
           "rotulo": "Receitas",
           "titulo": "Receita como porta de entrada para o produto",
           "texto": "A página de receitas lista os preparos com os produtos da marca. Cada receita leva de volta ao produto usado.",
-          "alt": "[IMAGEM: Página de receitas no desktop e uma receita aberta no celular · Figma Iterações 435:216974 e 435:217381]",
+          "imagem": "../../assets/cases/verde-campo/04-receitas.webp",
+          "alt": "Página de receitas da Verde Campo em um notebook e uma receita aberta no celular",
           "etiquetas": [
             "Receitas",
             "Produto"
@@ -108,7 +111,8 @@
           "rotulo": "Onde comprar",
           "titulo": "A pergunta mais comum tem botão próprio",
           "texto": "Onde comprar fica no topo de todas as páginas e abre uma página só para isso, também no celular.",
-          "alt": "[IMAGEM: Página Onde comprar no desktop e no celular · Figma Iterações 435:216359 e 435:216560]",
+          "imagem": "../../assets/cases/verde-campo/05-onde-comprar.webp",
+          "alt": "Página Onde comprar da Verde Campo em um notebook e em um celular, com a busca por CEP ou cidade",
           "etiquetas": [
             "Topo fixo",
             "Mobile"
@@ -122,7 +126,8 @@
           "rotulo": "Atendimento",
           "titulo": "Dúvida e reclamação em caminhos separados",
           "texto": "A página de dúvidas separa os dois assuntos em formulários próprios, que no celular abrem como modais.",
-          "alt": "[IMAGEM: Página de dúvidas com os formulários de dúvida e de reclamação, e os modais no celular · Figma Iterações 435:212451, 435:212481, 435:212655 e 435:212682]",
+          "imagem": "../../assets/cases/verde-campo/06-duvidas.webp",
+          "alt": "Formulário de dúvida da Verde Campo em um notebook e formulário de reclamação no celular",
           "etiquetas": [
             "Formulários",
             "Modais"
@@ -135,10 +140,12 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Página Nossa história no desktop · Figma Iterações 435:212967]"
+              "imagem": "../../assets/cases/verde-campo/07-nossa-historia.webp",
+              "alt": "Página Nossa história da Verde Campo em um notebook"
             },
             {
-              "alt": "[IMAGEM: Blog e artigo no desktop · Figma Iterações 435:216013 e 435:216050]"
+              "imagem": "../../assets/cases/verde-campo/08-blog.webp",
+              "alt": "Artigo e página do blog da Verde Campo no desktop"
             }
           ],
           "legenda": "Nossa história e blog completam o site institucional."
@@ -149,13 +156,16 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home no celular · Figma Iterações 435:218045]"
+              "imagem": "../../assets/cases/verde-campo/09-home-mobile.webp",
+              "alt": "Topo da Home da Verde Campo no celular"
             },
             {
-              "alt": "[IMAGEM: Menu lateral no celular · Figma Iterações 435:218206]"
+              "imagem": "../../assets/cases/verde-campo/10-menu-mobile.webp",
+              "alt": "Menu aberto e topo da Home da Verde Campo em dois celulares"
             },
             {
-              "alt": "[IMAGEM: Nossas Linhas no celular · Figma Iterações 435:213899]"
+              "imagem": "../../assets/cases/verde-campo/11-linhas-mobile.webp",
+              "alt": "Produtos e linhas da Verde Campo em três celulares"
             }
           ],
           "legenda": "O site inteiro também foi desenhado para o celular."

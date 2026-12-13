@@ -118,7 +118,8 @@
               "alt": "[IMAGEM: Página Sobre nós completa no desktop · Figma Iterações 435:184181]"
             },
             {
-              "alt": "[IMAGEM: Blog e página de post no desktop · Figma Iterações 435:185005 e 435:185156]"
+              "imagem": "../../assets/cases/k2l/07-blog.webp",
+              "alt": "Página do blog e um artigo do site da K2L no desktop"
             }
           ],
           "legenda": "Sobre nós conta a trajetória da empresa. O blog ficou pronto para receber conteúdo."
@@ -129,10 +130,12 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Página 404 no desktop · Figma Iterações 435:185248]"
+              "imagem": "../../assets/cases/k2l/08-404.webp",
+              "alt": "Página 404 do site da K2L em um notebook"
             },
             {
-              "alt": "[IMAGEM: Programa K2L no celular · Figma Iterações 435:187008]"
+              "imagem": "../../assets/cases/k2l/09-programa-mobile.webp",
+              "alt": "Página do Programa K2L em três celulares"
             }
           ],
           "legenda": "Até o erro tem a cara da marca, e o Programa K2L também foi pensado para o celular."
