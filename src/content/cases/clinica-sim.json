@@ -101,24 +101,9 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Detalhe",
-          "titulo": "A página que fecha o agendamento",
-          "texto": "O detalhe da especialidade junta o que a pessoa precisa para decidir: o que é, quem atende, onde e quanto custa, com e sem SiM+.",
-          "alt": "[IMAGEM: Página de detalhe de uma especialidade, com médicos, unidades e preços · Figma Iterações 435:195865]",
-          "etiquetas": [
-            "Médicos",
-            "Unidades",
-            "Preço SiM+"
-          ],
-          "lado": "direita"
-        }
-      },
-      {
-        "discriminant": "feature",
-        "value": {
           "rotulo": "Catálogo",
           "titulo": "Pacotes e médicos no mesmo molde",
-          "texto": "Pacotes de exames e a lista de médicos usam a mesma estrutura de lista e detalhe. Quem aprende a usar uma página já sabe usar as outras.",
+          "texto": "Pacotes de exames e a lista de médicos usam a mesma estrutura de lista e detalhe. O detalhe junta o que a pessoa precisa para decidir antes de agendar, e quem aprende a usar uma página já sabe usar as outras.",
           "alt": "[IMAGEM: Páginas de pacotes e de médicos, com as páginas de detalhe · Figma Iterações 435:193071, 435:193442, 435:193595 e 435:194029]",
           "etiquetas": [
             "Pacotes",
@@ -160,13 +145,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Blog no desktop · Figma Iterações 435:194252]"
-            },
-            {
-              "alt": "[IMAGEM: Página de post do blog · Figma Iterações 435:194570]"
+              "alt": "[IMAGEM: Página de post do blog no desktop · Figma Iterações 435:194570]"
             }
           ],
-          "legenda": "Blog e post seguem o mesmo grid do resto do site."
+          "legenda": "O post do blog segue o mesmo grid do resto do site."
         }
       },
       {
@@ -174,13 +156,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Perguntas frequentes no desktop · Figma Iterações 435:190438]"
-            },
-            {
               "alt": "[IMAGEM: Fluxo de cancelamento da assinatura no desktop · Figma Iterações 435:190540]"
             }
           ],
-          "legenda": "Dúvidas e cancelamento também foram desenhados: sair da assinatura é tão claro quanto entrar."
+          "legenda": "O cancelamento da assinatura também foi desenhado: sair é tão claro quanto entrar."
         }
       },
       {

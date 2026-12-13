@@ -111,34 +111,6 @@
         }
       },
       {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "Educação",
-          "titulo": "Os cursos ganharam uma casa dentro do site",
-          "texto": "As páginas de curso que antes ficavam soltas viraram a seção K2L Educação, com a mesma linguagem visual do resto do site e um passo a passo em etapas.",
-          "alt": "[IMAGEM: Página K2L Educação no desktop com as etapas do passo a passo · Figma Iterações 435:184468, 435:184613 e 435:184637]",
-          "etiquetas": [
-            "Cursos",
-            "Passo a passo"
-          ],
-          "lado": "esquerda"
-        }
-      },
-      {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "Navegação",
-          "titulo": "Um menu que cresce com a empresa",
-          "texto": "O menu em tela cheia reúne páginas, redes sociais e contato. No celular, o header encolhe ao rolar para liberar a tela.",
-          "alt": "[IMAGEM: Menu hambúrguer aberto no desktop · Figma Iterações 435:183636]",
-          "etiquetas": [
-            "Menu",
-            "Header ao rolar"
-          ],
-          "lado": "direita"
-        }
-      },
-      {
         "discriminant": "galeria",
         "value": {
           "imagens": [
@@ -164,6 +136,17 @@
             }
           ],
           "legenda": "Até o erro tem a cara da marca, e o Programa K2L também foi pensado para o celular."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home inteira no celular · Figma Iterações 435:186517]"
+            }
+          ],
+          "legenda": "A Home inteira no celular, na mesma ordem do desktop."
         }
       },
       {

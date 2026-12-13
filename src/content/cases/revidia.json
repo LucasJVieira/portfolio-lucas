@@ -156,11 +156,10 @@
           "rotulo": "Alertas",
           "titulo": "Notificações que a pessoa mesma configura",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
-          "alt": "[IMAGEM: Tela de criar notificação preenchida e a lista de notificações · Figma Iterações 435:128378 e 435:47785]",
+          "alt": "[IMAGEM: Tela de criar notificação preenchida · Figma Iterações 435:48925]",
           "etiquetas": [
             "Criar alerta",
-            "Lista",
-            "Vazio"
+            "Métricas"
           ],
           "lado": "esquerda"
         }
