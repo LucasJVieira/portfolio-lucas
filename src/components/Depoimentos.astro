@@ -2,6 +2,7 @@
 // Depoimentos (v1): uma citação grande por vez. Troca sozinha com barra de progresso, pausa com o mouse em cima,
 // e o texto é escrito letra a letra. Sem JS (ou com movimento reduzido) nada se move: lista ou troca seca.
 // Texto até 150 caracteres (limite no painel). Sem depoimentos no painel, a seção some.
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { getHome } from '../data/conteudo';
 const { depoimentos } = await getHome();
@@ -24,7 +25,7 @@ const dois = (n: number) => String(n).padStart(2, '0');
             <figcaption class="dp-autor" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; min-height: 56px">
               <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
                 {d.foto ? (
-                  <img src={d.foto.src} width="56" height="56" alt="" loading="lazy" style="flex: none; width: 56px; height: 56px; border-radius: 999px; object-fit: cover" />
+                  <Image src={d.foto} width={112} height={112} fit="cover" alt="" style="flex: none; width: 56px; height: 56px; border-radius: 999px; object-fit: cover" />
                 ) : (
                   <span aria-hidden="true" class="t-cap" style="flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: #1f1f1f; color: #c4c4c4">{iniciais(d.nome)}</span>
                 )}

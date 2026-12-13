@@ -29,7 +29,8 @@ function aoRolar() {
   for (const l of linhas) l.el.setAttribute('d', caminho(l.n, l.x, t));
 }
 window.addEventListener('scroll', () => { if (!quadro) quadro = requestAnimationFrame(aoRolar); }, { passive: true });
-aoRolar();
+// Primeira leitura no próximo quadro, junto com o layout que o navegador já ia fazer (sem recalcular no meio do carregamento).
+quadro = requestAnimationFrame(aoRolar);
 
 const grade = document.querySelector<HTMLElement>('.hgrid');
 if (grade && matchMedia('(hover: hover) and (pointer: fine)').matches) {

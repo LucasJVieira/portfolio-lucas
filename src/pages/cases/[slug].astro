@@ -13,6 +13,8 @@ import Ficha from '../../components/case/Ficha.astro';
 import Blocos from '../../components/case/Blocos.astro';
 import Proximos from '../../components/case/Proximos.astro';
 import { indice } from '../../data/case';
+import { site } from '../../data/site';
+import { getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases', (c) => c.data.publicada);
@@ -26,12 +28,14 @@ const rotuloTopo = ['Case', c.cliente, c.periodo].filter(Boolean).join(' · ');
 const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boolean).join(' ') || c.titulo} · Lucas Vieira`;
 const nav = formato === 'narrativa' ? indice(p.secoes as never) : [];
 const capa = c.capa
-  ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, sizes: '(max-width: 1400px) 100vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
+  ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, sizes: '(max-width: 1520px) 89vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
   : undefined;
 const h1Suave = escuro ? '#878787' : '#6b6b6b';
+// Imagem de compartilhamento do case: a própria capa, em 1200 x 630.
+const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 })).src : undefined;
 ---
 
-<Base title={tituloSeo} description={p.descricao || undefined}>
+<Base title={tituloSeo} description={p.descricao || undefined} imagem={og}>
   <div class={escuro ? 'escuro' : undefined} style={escuro ? 'background: #0e0e0e; color: #ffffff' : 'background: #f2f2f2; color: #0e0e0e'}>
     {escuro ? (
       <section class="sec" style="padding-top: 24px; padding-bottom: 56px">
@@ -92,7 +96,7 @@ const h1Suave = escuro ? '#878787' : '#6b6b6b';
 
   <Proximos atual={slug} escuro={escuro} />
 
-  <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>Nova Santa Rita, RS · Brasil</span></div><div class="wrap" aria-hidden="true" style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8">Lucas Vieira</div></footer>
+  <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>Nova Santa Rita, RS · Brasil</span></div><div class="wrap wm" aria-hidden="true" data-t={site.nome} style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8"></div></footer>
   <script>
     import '../../scripts/zoom';
     // Índice lateral da Narrativa: marca a seção que está na tela.
