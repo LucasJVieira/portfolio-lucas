@@ -1,12 +1,9 @@
 ---
 // Por que me escolher. Sem razões no painel, a seção some.
-// EM VALIDAÇÃO: a versão no ar (0) e três versões mais enxutas, trocadas por data-pq na seção e escolhidas
-// no preview com ?lab (ou ?lab&pq=a|b|c). Sem ?lab, o site mostra a versão no ar.
-//   0 no ar: quatro cards de razão e dois cards de público com lista.
-//   a lista: título de um lado, as razões em linhas do outro, sem cards nem públicos; ficam os dois botões.
-//   b uma por vez: só os títulos das razões; o texto da razão em foco aparece num painel (no celular, abre embaixo).
-//   c duas portas: as razões viram etiquetas e ficam os dois públicos, com a lista recolhida em "Ver detalhes".
-// Depois da escolha ficam só a versão escolhida e o CSS dela, e o texto fixo "Ver detalhes" vira campo do painel.
+// EM VALIDAÇÃO: a versão no ar (0) e a versão só de texto pedida pelo Lucas: título de um lado e parágrafo do
+// outro, sem cards, ícones nem botões. O parágrafo tem três opções (1 curto, 2 completo, 3 dois públicos),
+// trocadas por data-pq na seção e escolhidas no preview com ?lab (ou ?lab&pq=1|2|3). Sem ?lab, fica a versão no ar.
+// Depois da escolha: o parágrafo vira o campo "Texto" do painel, saem as razões, os públicos e este seletor.
 import { getHome } from '../data/conteudo';
 const { porQue } = await getHome();
 const icone: Record<string, string> = {
@@ -16,7 +13,12 @@ const icone: Record<string, string> = {
   ia: '<path d="M16 4v6M16 22v6M4 16h6M22 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4"/>',
 };
 const seta = '<path d="M5 15L15 5M7 5h8v8"/>';
-const botoes = (porQue?.publicos ?? []).filter((p) => p.botao);
+// Opções de parágrafo, só para a validação. Tudo sai do que já está no painel (razões e públicos), sem fato novo.
+const opcoes = [
+  { v: '1', nome: '1 · Curto', paragrafos: ['Começo pelo problema do negócio e por quem usa. Penso em sistema, não em tela solta, e desenho o que dá para construir, porque vim do desenvolvimento. Com IA no processo, cabem mais rodadas no mesmo prazo.'] },
+  { v: '2', nome: '2 · Completo', paragrafos: ['Começo pelo problema do negócio e por quem usa. A tela vem depois. Trabalho com tokens e componentes, para o produto crescer sem virar colcha de retalhos.', 'Vim do desenvolvimento, então desenho o que dá para construir e explico como. E uso agentes de IA para auditar o Figma e prototipar em código real, o que rende mais rodadas no mesmo prazo.'] },
+  { v: '3', nome: '3 · Dois públicos', paragrafos: ['Em empresa, entro no time de produto, sigo os ritos dele e cuido do design system junto com o time.', 'Em projeto fechado, combino escopo e prazo antes de começar e entrego no Figma e, quando faz sentido, em código.'] },
+];
 ---
 
 {porQue && porQue.razoes.length > 0 && (
@@ -58,102 +60,23 @@ const botoes = (porQue?.publicos ?? []).filter((p) => p.botao);
       )}
     </div>
 
-    {/* A: lista. Título e botões de um lado, razões em linhas do outro. */}
-    <div class="wrap pq-v pq-a">
-      <div class="pqa-cab" data-entra>
+    {/* Só texto: título de um lado, parágrafo do outro, na mesma grade de 12 colunas. */}
+    <div class="wrap pq-v pq-t">
+      <div class="pqt-cab" data-entra>
         {porQue.rotulo && <p class="t-cap" style="color: #5e5e5e">{porQue.rotulo}</p>}
         <h2 class="t-display">{porQue.titulo.forte} {porQue.titulo.suave && <span style="color: #6b6b6b">{porQue.titulo.suave}</span>}</h2>
       </div>
-      <ul class="pqa-lista">
-        {porQue.razoes.map((r) => (
-          <li class="pqa-item" data-entra>
-            <span class={r.ia ? 'pq-ic pq-ia' : 'pq-ic'}><svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" set:html={icone[r.icone]}></svg></span>
-            <div style="display: flex; flex-direction: column; gap: 6px">
-              <h3 class="t-title-lg">{r.titulo}</h3>
-              <p class="t-body" style="color: #525252; max-width: 46ch">{r.texto}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {botoes.length > 0 && (
-        <div class="pq-cta pqa-cta" data-entra>
-          {botoes.map((p, i) => <a class="btn az" href="#contato" style={i === 0 ? 'background: #0e0e0e; color: #ffffff' : 'background: #ffffff; color: #0e0e0e'}>{p.botao}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" set:html={seta}></svg></a>)}
+      {opcoes.map((o) => (
+        <div class={`pqt-txt pqt-${o.v}`} data-entra>
+          {o.paragrafos.map((t) => <p>{t}</p>)}
         </div>
-      )}
-    </div>
-
-    {/* B: uma por vez. No ponteiro, o painel ao lado mostra a razão em foco. No toque e em tela estreita, o texto abre embaixo do título. */}
-    <div class="wrap pq-v pq-b">
-      <div data-entra style="display: flex; flex-direction: column; gap: 20px; max-width: 1040px">
-        {porQue.rotulo && <p class="t-cap" style="color: #5e5e5e">{porQue.rotulo}</p>}
-        <h2 class="t-display">{porQue.titulo.forte} {porQue.titulo.suave && <span style="color: #6b6b6b">{porQue.titulo.suave}</span>}</h2>
-      </div>
-      <div class="pqb" data-entra>
-        <ul class="pqb-lista">
-          {porQue.razoes.map((r, i) => (
-            <li class="pqb-item" data-i={i} data-on={i === 0 ? '' : undefined}>
-              <button type="button" class="pqb-bt t-statement" aria-expanded={i === 0 ? 'true' : 'false'}>{r.titulo}</button>
-              <div class="pqb-in"><p class="t-body" style="color: #525252; max-width: 46ch">{r.texto}</p></div>
-            </li>
-          ))}
-        </ul>
-        <div class="pqb-painel" aria-hidden="true">
-          {porQue.razoes.map((r, i) => (
-            <div class={r.ia ? 'pqb-face pq-ia' : 'pqb-face'} data-i={i} data-on={i === 0 ? '' : undefined}>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" set:html={icone[r.icone]}></svg>
-                {r.ia && <span class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #ffffff"></span>Com IA</span>}
-              </div>
-              <p class="t-title-lg" style="max-width: 26ch">{r.texto}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      {botoes.length > 0 && (
-        <div class="pq-cta" data-entra>
-          {botoes.map((p, i) => <a class="btn az" href="#contato" style={i === 0 ? 'background: #0e0e0e; color: #ffffff' : 'background: #ffffff; color: #0e0e0e'}>{p.botao}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" set:html={seta}></svg></a>)}
-        </div>
-      )}
-    </div>
-
-    {/* C: duas portas. As razões viram etiquetas; cada público tem frase, botão e a lista recolhida. */}
-    <div class="wrap pq-v pq-c">
-      <div data-entra style="display: flex; flex-direction: column; gap: 20px; max-width: 1040px">
-        {porQue.rotulo && <p class="t-cap" style="color: #5e5e5e">{porQue.rotulo}</p>}
-        <h2 class="t-display">{porQue.titulo.forte} {porQue.titulo.suave && <span style="color: #6b6b6b">{porQue.titulo.suave}</span>}</h2>
-        <ul class="pqc-chips">
-          {porQue.razoes.map((r) => (
-            <li class={r.ia ? 'pqc-chip pq-ia' : 'pqc-chip'}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" set:html={icone[r.icone]}></svg>{r.titulo}</li>
-          ))}
-        </ul>
-      </div>
-      <div class="pqc-portas">
-        {porQue.publicos.map((p) => (
-          <div class="pqc-porta" data-entra>
-            {p.rotulo && <p class="t-cap" style="color: #5e5e5e">{p.rotulo}</p>}
-            <h3 class="t-statement">{p.titulo}</h3>
-            {p.itens.length > 0 && (
-              <details class="pqc-mais">
-                <summary class="t-sm"><span class="pqc-sinal" aria-hidden="true">+</span>Ver detalhes</summary>
-                <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
-                  {p.itens.map((x) => (
-                    <li class="t-body pq-li" style="color: #525252"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0066ff" stroke-width="1.5"><path d="M4 10.5l4 4 8-9" /></svg><span>{x}</span></li>
-                  ))}
-                </ul>
-              </details>
-            )}
-            {p.botao && <a class="btn az" href="#contato" style="align-self: flex-start; margin-top: auto; background: #0e0e0e; color: #ffffff">{p.botao}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" set:html={seta}></svg></a>}
-          </div>
-        ))}
-      </div>
+      ))}
     </div>
 
     <div class="pq-lab" hidden>
       <span class="t-cap">Por que me chamar</span>
       <button type="button" data-v="0" aria-pressed="true">No ar</button>
-      <button type="button" data-v="a" aria-pressed="false">A · Lista</button>
-      <button type="button" data-v="b" aria-pressed="false">B · Uma por vez</button>
-      <button type="button" data-v="c" aria-pressed="false">C · Duas portas</button>
+      {opcoes.map((o) => <button type="button" data-v={o.v} aria-pressed="false">{o.nome}</button>)}
     </div>
   </section>
 )}
@@ -161,20 +84,6 @@ const botoes = (porQue?.publicos ?? []).filter((p) => p.botao);
 <script>
   const sec = document.querySelector<HTMLElement>('.pq');
   if (sec) {
-    // B: a razão em foco. Passar o mouse, focar ou tocar no título troca o painel (e abre o texto em tela estreita).
-    const itens = [...sec.querySelectorAll<HTMLElement>('.pqb-item')];
-    const faces = [...sec.querySelectorAll<HTMLElement>('.pqb-face')];
-    const ativa = (i: string | undefined) => {
-      for (const el of [...itens, ...faces]) el.toggleAttribute('data-on', el.dataset.i === i);
-      itens.forEach((el) => el.querySelector('button')?.setAttribute('aria-expanded', String(el.dataset.i === i)));
-    };
-    const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    itens.forEach((el) => {
-      const bt = el.querySelector('button');
-      if (fino) el.addEventListener('mouseenter', () => ativa(el.dataset.i));
-      bt?.addEventListener('focus', () => ativa(el.dataset.i));
-      bt?.addEventListener('click', () => ativa(el.dataset.i));
-    });
     // Seletor de versões, só com ?lab no endereço.
     const params = new URLSearchParams(location.search);
     const lab = sec.querySelector<HTMLElement>('.pq-lab');
