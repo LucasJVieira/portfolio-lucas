@@ -65,11 +65,11 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
    No hover do pai .capa-hover a imagem amplia e desfoca e o logo continua nítido. No toque fica o estado parado. */
 .capa{position:relative;overflow:hidden;border-radius:8px;background:#161616;isolation:isolate}
 .capa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--dur-capa) var(--ease-out),filter var(--dur-capa) var(--ease-out)}
-.capa-vl{position:absolute;inset:0;background:rgba(14,14,14,.3);transition:background-color var(--dur-capa) var(--ease-out)}
+.capa-vl{position:absolute;inset:0;background:rgba(14,14,14,.42);transition:background-color var(--dur-capa) var(--ease-out)}
 .capa-lg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;transition:transform var(--dur-capa) var(--ease-out)}
 .capa-logo{display:block;max-width:60%;max-height:40%;background:#ffffff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .capa-nome{font-family:var(--f-title);font-weight:600;font-size:clamp(1.75rem,1rem + 2.6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:#ffffff;text-align:center}
-@media (hover:hover){.capa-hover:hover .capa-img,.capa-hover:focus-visible .capa-img{transform:scale(1.06);filter:blur(6px)}.capa-hover:hover .capa-vl,.capa-hover:focus-visible .capa-vl{background:rgba(14,14,14,.45)}.capa-hover:hover .capa-lg,.capa-hover:focus-visible .capa-lg{transform:scale(1.05)}}
+@media (hover:hover){.capa-hover:hover .capa-img,.capa-hover:focus-visible .capa-img{transform:scale(1.06);filter:blur(6px)}.capa-hover:hover .capa-vl,.capa-hover:focus-visible .capa-vl{background:rgba(14,14,14,.55)}.capa-hover:hover .capa-lg,.capa-hover:focus-visible .capa-lg{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.capa-img,.capa-lg{transition:none}}
 
 /* Por que me escolher */
