@@ -3,23 +3,24 @@
   "periodo": "2023",
   "titulo": "Redesign do site de uma marca de lácteos",
   "tag": "Website",
-  "formato": "flash",
+  "formato": "galeria",
   "capa": "../../assets/cases/verde-campo/capa.webp",
   "logo": "../../assets/cases/verde-campo/logo.svg",
   "capaAlt": "Notebook numa bancada de cozinha com a home do site da Verde Campo na tela",
   "site": "",
   "publicada": true,
   "pagina": {
-    "descricao": "Case Verde Campo: redesign do site institucional, com contraste acessível, feito pela Wigoo em 2023.",
+    "descricao": "Case Verde Campo: redesign do site institucional da marca de lácteos da Coca-Cola, feito pela Wigoo em 2023.",
     "titulo": {
-      "forte": "O site institucional da Verde Campo,",
-      "suave": "redesenhado com contraste acessível"
+      "forte": "Verde Campo.",
+      "suave": "Uma marca de cores vivas, legível para todo mundo"
     },
     "intro": "A Verde Campo é a marca de lácteos da Coca-Cola. O redesign do site institucional foi feito pela Wigoo entre julho e setembro de 2023. Conduzi o design no Figma e defendi com o cliente as escolhas de contraste, para a paleta da marca continuar legível para todo mundo.",
     "escopo": [
       "Web design",
-      "Redesign",
-      "Acessibilidade"
+      "Responsivo",
+      "Contraste",
+      "Componentes"
     ],
     "ficha": [
       {
@@ -39,6 +40,98 @@
         "valor": "Alimentos e bebidas"
       }
     ],
-    "secoes": []
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Desafio",
+          "titulo": {
+            "forte": "Uma paleta cheia de energia",
+            "suave": "que não podia custar a leitura."
+          },
+          "texto": "Cada linha de produto da Verde Campo tem cor própria, sobre os verdes e azuis da marca. O redesign precisava manter essa energia sem deixar texto e botões difíceis de ler.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Home",
+          "titulo": "Do produto à receita em poucos passos",
+          "texto": "A Home apresenta as linhas de produto, leva para receitas e conteúdo e mantém o \"Onde comprar\" sempre à mão no topo da página.",
+          "alt": "[IMAGEM: Home do site da Verde Campo no desktop, com o destaque do iogurte natural e as linhas de produto]",
+          "etiquetas": [
+            "Linhas",
+            "Receitas",
+            "Onde comprar"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Produtos",
+          "titulo": "Cada linha com sua cor, cada produto com sua página",
+          "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne ingredientes, informação nutricional e receitas que usam aquele produto.",
+          "alt": "[IMAGEM: Página Nossas Linhas e detalhe de produto da Verde Campo]",
+          "etiquetas": [
+            "Catálogo",
+            "Detalhe do produto"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Contraste",
+          "titulo": "Contraste defendido com o cliente",
+          "texto": "Defendi com o cliente as escolhas de contraste: a paleta continua a da marca, mas texto e botões ficam legíveis.",
+          "alt": "[IMAGEM: Comparação de pares de cor de texto e fundo da paleta da Verde Campo]",
+          "etiquetas": [
+            "Acessibilidade",
+            "Paleta"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Atendimento",
+          "titulo": "Dúvida e reclamação em caminhos separados",
+          "texto": "A página de dúvidas separa os dois assuntos em formulários próprios, que no celular abrem como modais.",
+          "alt": "[IMAGEM: Página de dúvidas da Verde Campo com os formulários de dúvida e de reclamação]",
+          "etiquetas": [
+            "Formulários",
+            "Modais"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home da Verde Campo no celular]"
+            },
+            {
+              "alt": "[IMAGEM: Receitas e Onde comprar da Verde Campo no celular]"
+            }
+          ],
+          "legenda": "O site inteiro também foi desenhado para o celular."
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Prazo",
+          "numero": "3 meses",
+          "legenda": "de redesign, de julho a setembro de 2023, pela Wigoo."
+        }
+      }
+    ]
   }
 }

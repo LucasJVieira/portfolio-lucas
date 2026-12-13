@@ -1,5 +1,5 @@
 {
-  "cliente": "Clínica Sim",
+  "cliente": "Clínica SiM",
   "periodo": "",
   "titulo": "Site completo de uma rede de clínicas",
   "tag": "Website",
@@ -9,12 +9,139 @@
   "capaAlt": "Mão segurando um celular com a home do site da Clínica SiM",
   "publicada": false,
   "pagina": {
-    "descricao": "",
+    "descricao": "Case Clínica SiM: site de uma rede de clínicas, do sitemap ao handoff, com busca por especialidade, exame ou sintoma e assinatura SiM+.",
     "titulo": {
-      "forte": "",
-      "suave": ""
+      "forte": "Clínica SiM.",
+      "suave": "Um site de saúde que começa pela busca"
     },
-    "ficha": [],
-    "secoes": []
+    "intro": "A Clínica SiM é uma rede de clínicas com consultas e exames a preço acessível. Desenhei o site inteiro no Figma, do sitemap ao handoff para o desenvolvimento, em desktop e mobile.",
+    "escopo": [
+      "Sitemap",
+      "Web design",
+      "Responsivo",
+      "Tokens de cor",
+      "Handoff"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "[confirmar]"
+      },
+      {
+        "rotulo": "Cliente",
+        "valor": "Clínica SiM"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Saúde"
+      },
+      {
+        "rotulo": "Papel",
+        "valor": "UX/UI Designer, ponta a ponta"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Desafio",
+          "titulo": {
+            "forte": "Consulta acessível só funciona",
+            "suave": "se a pessoa acha o que precisa."
+          },
+          "texto": "A rede oferece consultas e exames com preço baixo e uma assinatura, o SiM+, que reduz ainda mais o valor. O site precisava levar cada pessoa da dúvida ao agendamento e mostrar a vantagem da assinatura sem empurrar.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Sitemap do site da Clínica SiM com as páginas e a navegação entre elas]",
+          "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Home",
+          "titulo": "A busca vem antes de tudo",
+          "texto": "O topo da Home é a tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e ver o preço normal ao lado do preço SiM+ antes de agendar.",
+          "alt": "[IMAGEM: Home da Clínica SiM no desktop, com a busca por especialidade, exame ou sintoma no topo e o comparativo de preço com o SiM+]",
+          "etiquetas": [
+            "Especialidade",
+            "Exame",
+            "Sintoma",
+            "Unidade"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Catálogo",
+          "titulo": "Especialidades, exames, pacotes e médicos no mesmo molde",
+          "texto": "Cada catálogo tem busca e filtros por categoria, e cada item abre uma página de detalhe com a mesma estrutura. Quem aprende a usar uma página já sabe usar as outras.",
+          "alt": "[IMAGEM: Página de especialidades da Clínica SiM com busca e filtros por categoria]",
+          "etiquetas": [
+            "Busca",
+            "Filtros",
+            "Detalhe"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "SiM+",
+          "titulo": "A assinatura explica a vantagem antes de pedir o cadastro",
+          "texto": "A página do SiM+ mostra os benefícios do plano e leva a duas chamadas para assinar. A linha de assinatura ganhou cor própria para ser reconhecida em todo o site.",
+          "alt": "[IMAGEM: Página do SiM+ com os benefícios da assinatura e as chamadas para assinar]",
+          "etiquetas": [
+            "Benefícios",
+            "Assinatura"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "[IMAGEM: Home da Clínica SiM no celular]"
+            },
+            {
+              "alt": "[IMAGEM: Páginas de pacotes e de médicos da Clínica SiM no celular]"
+            }
+          ],
+          "legenda": "No mobile, a busca continua no topo e os catálogos viram lista."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Sistema",
+          "titulo": "Tokens de cor e componentes documentados",
+          "texto": "Defini tokens de cor para a marca e para a linha de assinatura, e documentei os componentes com estados e propriedades para o time de desenvolvimento.",
+          "alt": "[IMAGEM: Escalas de cor da marca e da linha SiM+ e documentação do botão com estados e propriedades]",
+          "etiquetas": [
+            "Tokens",
+            "Estados",
+            "Handoff"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Escopo",
+          "numero": "17 páginas",
+          "legenda": "desenhadas em desktop e mobile, do sitemap ao handoff."
+        }
+      }
+    ]
   }
 }
