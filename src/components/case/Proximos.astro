@@ -1,0 +1,33 @@
+---
+// "Próximos projetos" no fim do case: os dois cases publicados seguintes na ordem da home, com a capa no estilo Wirkus.
+// Sem outro case publicado, aparece o link para os projetos da home.
+import CapaCase from '../CapaCase.astro';
+import { getCasesHome } from '../../data/conteudo';
+interface Props { atual: string; escuro?: boolean }
+const { atual, escuro = false } = Astro.props;
+const todos = await getCasesHome();
+const i = todos.findIndex((c) => c.slug === atual);
+const outros = [...todos.slice(i + 1), ...todos.slice(0, Math.max(i, 0))].filter((c) => c.slug !== atual && c.publicada).slice(0, 2);
+const rot = escuro ? '#a8a8a8' : '#5e5e5e';
+---
+
+{outros.length > 0 ? (
+  <section class="sec" style={escuro ? 'background: #161616; color: #ffffff' : 'background: #ffffff; color: #0e0e0e'}>
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+      <h2 class="t-statement">Próximos projetos</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+        {outros.map((c) => (
+          <a class="capa-hover" href={`/cases/${c.slug}`} style="display: flex; flex-direction: column; gap: 16px">
+            <CapaCase capa={c.capa!} alt={c.capaAlt} cliente={c.cliente} logo={c.logo} ratio="16 / 10" largura="clamp(72px, 9vw, 128px)" sizes="(max-width: 900px) 100vw, 50vw" />
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px">
+              <span class="t-title">{c.cliente}</span>
+              <span class="t-cap" style={`color: ${rot}`}>{c.tag}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <div style="background: #ffffff; padding-top: 12px"><a class="pj sec" href="/#projetos" style="display: block; margin: 0 12px; border-radius: 24px; background: #0e0e0e; color: #ffffff"><div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px"><div style="display: flex; flex-direction: column; gap: 16px"><span class="t-cap" style="color: #a8a8a8">Mais trabalhos</span><span class="t-display">Outros projetos <span style="color: #878787">na home</span></span></div><span class="az" style="flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 999px; background: #ffffff; color: #0e0e0e"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8"/></svg></span></div></a></div>
+)}

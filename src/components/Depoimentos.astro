@@ -1,0 +1,173 @@
+---
+// Depoimentos (v1): uma citação grande por vez. Troca sozinha com barra de progresso, pausa com o mouse em cima,
+// e o texto é escrito letra a letra. Sem JS (ou com movimento reduzido) nada se move: lista ou troca seca.
+// Texto até 150 caracteres (limite no painel). Sem depoimentos no painel, a seção some.
+import { getCollection } from 'astro:content';
+import { getHome } from '../data/conteudo';
+const { depoimentos } = await getHome();
+const itens = depoimentos?.itens.filter((d) => d.texto && d.nome) ?? [];
+const publicadas = new Set((await getCollection('cases', (c) => c.data.publicada)).map((c) => c.id));
+const nomes = new Map((await getCollection('cases')).map((c) => [c.id, c.data.cliente]));
+const iniciais = (n: string) => { const p = n.split(/\s+/).filter(Boolean); return ((p[0]?.[0] ?? '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+const dois = (n: number) => String(n).padStart(2, '0');
+---
+
+{itens.length > 0 && (
+  <div style="background: #f2f2f2; padding: 0 12px clamp(56px, 9vw, 128px)">
+  <section id="depoimentos" class="sec" style="border-radius: 24px; background: #0e0e0e; color: #ffffff">
+    <div class="wrap dp" style="display: flex; flex-direction: column; gap: 48px">
+      {depoimentos?.rotulo && <h2 class="t-cap" style="color: #a8a8a8">{depoimentos.rotulo}</h2>}
+      <div class="dp-list">
+        {itens.map((d, i) => (
+          <figure class="dp-item" data-i={i}>
+            <blockquote style="margin: 0"><p class="t-display dp-q" data-texto={`“${d.texto}”`} style="max-width: 1100px">“{d.texto}”</p></blockquote>
+            <figcaption class="dp-autor" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; min-height: 56px">
+              <div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+                {d.foto ? (
+                  <img src={d.foto.src} width="56" height="56" alt="" loading="lazy" style="flex: none; width: 56px; height: 56px; border-radius: 999px; object-fit: cover" />
+                ) : (
+                  <span aria-hidden="true" class="t-cap" style="flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: #1f1f1f; color: #c4c4c4">{iniciais(d.nome)}</span>
+                )}
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <cite class="t-title" style="font-style: normal">{d.nome}</cite>
+                  {d.cargo && <span class="t-sm" style="color: #a8a8a8">{d.cargo}</span>}
+                </div>
+              </div>
+              {d.case && publicadas.has(d.case) && (
+                <a class="btn bs" href={`/cases/${d.case}`} style="background: rgba(255,255,255,.1); padding: 0 22px">Ver o case {nomes.get(d.case)}</a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {itens.length > 1 && (
+        <div class="dp-ctrl">
+          <div style="display: flex; gap: 6px">
+            {itens.map((d, i) => <button class="dp-pt" type="button" data-ir={i} aria-label={`Depoimento ${i + 1}: ${d.nome}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+          </div>
+          <span class="t-cap dp-cont" style="min-width: 7ch; color: #a8a8a8; font-variant-numeric: tabular-nums">01 / {dois(itens.length)}</span>
+          <div style="display: flex; gap: 8px">
+            <button class="dp-nav" type="button" data-passo="-1" aria-label="Depoimento anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l-6 6 6 6" /></svg></button>
+            <button class="dp-nav" type="button" data-passo="1" aria-label="Próximo depoimento"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l6 6-6 6" /></svg></button>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+  </div>
+)}
+
+<script>
+  // Um depoimento por vez, sem pulo de layout (todos na mesma célula da grade, ver global.css).
+  // Um único relógio cuida de tudo: a escrita letra a letra, a barra de progresso e a troca automática.
+  const LETRA = 18;      // ms por letra: 150 caracteres em menos de 3 s
+  const ESPERA = 300;    // ms do fade de saída antes de começar a escrever (= --dur-base)
+  const LEITURA = 6000;  // ms com o texto completo na tela antes de trocar
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('.dp')) {
+    const itens = [...raiz.querySelectorAll<HTMLElement>('.dp-item')];
+    if (itens.length < 2) continue;
+    const pontos = [...raiz.querySelectorAll<HTMLButtonElement>('.dp-pt')];
+    const cont = raiz.querySelector<HTMLElement>('.dp-cont');
+    const n = itens.length;
+    const dois = (x: number) => String(x).padStart(2, '0');
+
+    // Cada citação vira: texto completo só para leitor de tela + parte escrita + parte ainda invisível
+    // (a invisível segura as quebras de linha, então o texto não dança enquanto é escrito).
+    const textos = itens.map((el) => {
+      const q = el.querySelector<HTMLElement>('.dp-q')!;
+      const texto = q.dataset.texto ?? q.textContent ?? '';
+      q.innerHTML = '<span class="sr"></span><span class="dp-on" aria-hidden="true"></span><span class="dp-off" aria-hidden="true"></span>';
+      q.children[0].textContent = texto;
+      const on = q.children[1] as HTMLElement;
+      const off = q.children[2] as HTMLElement;
+      on.textContent = texto;
+      return { texto, on, off, letras: -1 };
+    });
+    const escrever = (i: number, k: number) => {
+      const t = textos[i];
+      const letras = Math.max(0, Math.min(t.texto.length, k));
+      if (letras === t.letras) return;
+      t.letras = letras;
+      t.on.textContent = t.texto.slice(0, letras);
+      t.off.textContent = t.texto.slice(letras);
+      t.on.classList.toggle('digitando', letras > 0 && letras < t.texto.length);
+    };
+
+    let atual = 0;
+    let tEscrita = 0;   // ms desde a troca (não pausa)
+    let tAuto = 0;      // ms contados para a troca automática (pausa com mouse ou foco em cima)
+    let pausado = false;
+    let visivel = false;
+    let antes = 0;
+    let quadro = 0;
+    const duracao = (i: number) => ESPERA + textos[i].texto.length * LETRA + LEITURA;
+
+    const ir = (k: number, comAnimacao = true) => {
+      atual = (k + n) % n;
+      tEscrita = 0;
+      tAuto = 0;
+      itens.forEach((el, i) => {
+        el.classList.toggle('ativo', i === atual);
+        el.inert = i !== atual;
+      });
+      pontos.forEach((p, i) => {
+        p.setAttribute('aria-current', i === atual ? 'true' : 'false');
+        p.style.setProperty('--prog', reduz ? '1' : '0');
+      });
+      if (cont) cont.textContent = `${dois(atual + 1)} / ${dois(n)}`;
+      escrever(atual, comAnimacao && !reduz ? 0 : textos[atual].texto.length);
+    };
+
+    const passo = (agora: number) => {
+      quadro = 0;
+      const dt = Math.min(64, agora - antes);
+      antes = agora;
+      tEscrita += dt;
+      if (!pausado) tAuto += dt;
+      escrever(atual, Math.floor((tEscrita - ESPERA) / LETRA));
+      const total = duracao(atual);
+      pontos[atual]?.style.setProperty('--prog', Math.min(1, tAuto / total).toFixed(4));
+      if (tAuto >= total && tEscrita >= total - LEITURA) ir(atual + 1);
+      if (visivel) quadro = requestAnimationFrame(passo);
+    };
+    const ligar = () => { if (!reduz && visivel && !quadro) { antes = performance.now(); quadro = requestAnimationFrame(passo); } };
+
+    raiz.classList.add('dp-js');
+    ir(0, false);
+
+    raiz.querySelectorAll<HTMLButtonElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => ir(atual + Number(b.dataset.passo))));
+    pontos.forEach((p) => p.addEventListener('click', () => ir(Number(p.dataset.ir))));
+    raiz.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') ir(atual + 1);
+      if (e.key === 'ArrowLeft') ir(atual - 1);
+    });
+    raiz.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausado = true; });
+    raiz.addEventListener('pointerleave', () => { pausado = false; });
+    raiz.addEventListener('focusin', () => { pausado = true; });
+    raiz.addEventListener('focusout', () => { pausado = false; });
+
+    let x0: number | null = null;
+    const lista = raiz.querySelector<HTMLElement>('.dp-list')!;
+    lista.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lista.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 48) ir(atual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    // O relógio só anda com a seção na tela e a aba aberta. Na primeira vez que aparece, a citação é escrita.
+    let estreou = false;
+    new IntersectionObserver((es) => {
+      visivel = es[0].isIntersecting && !document.hidden;
+      if (visivel && !estreou) { estreou = true; ir(0); }
+      ligar();
+    }, { threshold: 0.35 }).observe(raiz);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) visivel = false;
+      else { const r = raiz.getBoundingClientRect(); visivel = r.top < innerHeight && r.bottom > 0; ligar(); }
+    });
+  }
+</script>

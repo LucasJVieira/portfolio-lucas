@@ -24,11 +24,19 @@ if (!reduz && 'IntersectionObserver' in window) {
     [...wrap.children].forEach((el, i) => {
       const filho = el as HTMLElement;
       if (filho.classList.contains('pilha')) return;
-      if (filho.closest('[data-entra]')) return;
+      // Bloco que já marca as próprias entradas (data-entra no próprio elemento ou nos filhos): vale a marcação dele.
+      if (filho.closest('[data-entra]') || filho.querySelector('[data-entra]')) return;
       filho.dataset.entra = '';
       filho.style.setProperty('--ordem', String(Math.min(i, 3)));
       alvos.push(filho);
     });
+  });
+  // Elementos marcados à mão com data-entra (cards de Por que me escolher, blocos da página de case).
+  document.querySelectorAll<HTMLElement>('[data-entra]').forEach((el) => {
+    if (alvos.includes(el)) return;
+    const irmaos = el.parentElement ? [...el.parentElement.children].filter((x) => x.hasAttribute('data-entra')) : [el];
+    el.style.setProperty('--ordem', String(Math.min(irmaos.indexOf(el), 3)));
+    alvos.push(el);
   });
   document.querySelectorAll<HTMLElement>('.hgrid > *, .lgrid > *').forEach((el, i, todos) => {
     el.dataset.entra = '';

@@ -1,0 +1,36 @@
+---
+// Capa no estilo Wirkus: a imagem do case com o logo do cliente em branco por cima.
+// O hover (ampliar + desfocar, logo nítido) vem do elemento pai com a classe .capa-hover (global.css).
+// Sem logo no painel, aparece o nome do cliente.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  capa: ImageMetadata;
+  alt: string;
+  cliente: string;
+  logo?: ImageMetadata;
+  /** Largura do logo, em CSS. */
+  largura?: string;
+  ratio?: string;
+  sizes?: string;
+  eager?: boolean;
+  zoom?: boolean;
+}
+const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 640px) 100vw, 60vw', eager = false } = Astro.props;
+const proporcao = logo ? `${logo.width} / ${logo.height}` : '';
+// Logos mais quadrados ganham menos largura, para todos terem peso visual parecido sobre a capa.
+const fator = logo ? Math.min(1, Math.sqrt(logo.width / logo.height / 3.2)).toFixed(2) : '1';
+---
+
+<div class="capa" style={`aspect-ratio: ${ratio}`}>
+  <Image class="capa-img" src={capa} alt={alt} widths={[600, 1000, 1600, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  <span class="capa-vl" aria-hidden="true"></span>
+  <div class="capa-lg">
+    {logo ? (
+      <span class="capa-logo" role="img" aria-label={cliente} style={`--m: url(${logo.src}); width: calc(${largura} * ${fator}); aspect-ratio: ${proporcao}`}></span>
+    ) : (
+      <span class="capa-nome" aria-hidden="true">{cliente}</span>
+    )}
+  </div>
+</div>

@@ -1,30 +1,106 @@
 ---
 // Página de case gerada a partir do conteúdo editado no painel (src/content/cases).
 // Só existe página para case com "Página do case publicada" ligado.
+// Três formatos, escolhidos no painel em "Formato da página":
+//   sistema   claro, texto em duas colunas e blocos largos (peças, regras, handoff)
+//   narrativa claro, capa panorâmica e índice lateral fixo com as seções que têm rótulo
+//   galeria   escuro, capa primeiro, as telas contam a história feature por feature
 import Base from '../../layouts/Base.astro';
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { getSobre } from '../../data/conteudo';
+import CapaCase from '../../components/CapaCase.astro';
+import Topo from '../../components/case/Topo.astro';
+import Ficha from '../../components/case/Ficha.astro';
+import Blocos from '../../components/case/Blocos.astro';
+import Proximos from '../../components/case/Proximos.astro';
+import { indice } from '../../data/case';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases', (c) => c.data.publicada);
-  return cases.map((c) => ({ params: { slug: c.id }, props: { c: c.data } }));
+  return cases.map((c) => ({ params: { slug: c.id }, props: { c: c.data, slug: c.id } }));
 }
-const { c } = Astro.props;
-const foto = (await getSobre()).retrato;
+const { c, slug } = Astro.props;
 const p = c.pagina;
+const formato = c.formato;
+const escuro = formato === 'galeria';
 const rotuloTopo = ['Case', c.cliente, c.periodo].filter(Boolean).join(' · ');
 const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boolean).join(' ') || c.titulo} · Lucas Vieira`;
+const nav = formato === 'narrativa' ? indice(p.secoes as never) : [];
+const capa = c.capa
+  ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, sizes: '(max-width: 1400px) 100vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
+  : undefined;
+const h1Suave = escuro ? '#878787' : '#6b6b6b';
 ---
 
 <Base title={tituloSeo} description={p.descricao || undefined}>
-<section class="sec" style="background: #0e0e0e; color: #ffffff; padding-top: 24px"><div class="wrap"><header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: clamp(56px, 8vw, 120px)"><a href="/" style="display: flex; align-items: center; gap: 12px; font-weight: 500" class="t-body"><img src={foto.src} width="40" height="40" alt="" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover">Lucas Vieira</a><a class="btn bs" href="/" style="background: rgba(255,255,255,.1); padding: 0 24px">Voltar para a home</a></header><div style="display: flex; flex-direction: column; gap: 40px"><div style="display: flex; flex-direction: column; gap: 24px"><p class="t-cap" style="color: #a8a8a8">{rotuloTopo}</p><h1 class="t-xl" style="max-width: 1100px">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style="color: #878787">{p.titulo.suave}<span style="color: #0066ff">.</span></span>}</h1></div>{p.ficha.length > 0 && <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1)">{p.ficha.map((f) => (<div style="display: flex; flex-direction: column; gap: 4px"><dt class="t-cap" style="color: #949494">{f.rotulo}</dt><dd class="t-sm">{f.valor}</dd></div>))}</dl>}</div></div></section><main id="conteudo"><section class="sec" style="background: #f2f2f2; color: #0e0e0e"><div class="wrap" style="display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px)">
-{p.secoes.map((s) => s.discriminant === 'texto' ? (() => { const v = s.value; return (<div style="display: flex; flex-wrap: wrap; gap: 16px clamp(40px, 6vw, 96px)"><div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">{v.rotulo && <p class="t-cap" style="color: #5e5e5e">{v.rotulo}</p>}<h2 class="t-statement">{v.titulo.forte} {v.titulo.suave && <span style="color: #6b6b6b">{v.titulo.suave}</span>}</h2></div><div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-top: 34px">{v.texto && <p class="t-body" style="max-width: 520px; color: #525252">{v.texto}</p>}{v.metrica.numero && <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 24px 32px; border-radius: 12px; background: #ffffff"><span class="t-display" style="font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums">{v.metrica.numero}</span><span class="t-sm" style="flex: 1 1 200px; color: #525252">{v.metrica.legenda}</span></div>}</div></div>); })()
-  : s.discriminant === 'imagem' ? (() => { const v = s.value; return v.imagem ? (<Image class="zoom" src={v.imagem} alt={v.alt} widths={[800, 1600]} sizes="(max-width: 1400px) 100vw, 1360px" data-full={v.imagem.src} style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #e0e0e0" />) : null; })()
-  : (() => { const v = s.value; return (<div style="display: flex; flex-direction: column; gap: 16px"><div class="txs" style="display: flex; flex-direction: column; gap: 40px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #0066ff; color: #ffffff"><div style="display: flex; flex-direction: column; gap: 16px"><p class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff; flex: none"></span>IA neste projeto</p><h2 class="t-statement" style="max-width: 720px">{v.titulo}</h2></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">{v.itens.map((x) => (<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.4)"><span class="t-cap">{x.rotulo}</span><span class="t-body">{x.texto}</span></div>))}</div></div></div>); })())}
-</div></section></main>
-<div style="background: #ffffff; padding-top: 12px"><a class="pj sec" href="/#projetos" style="display: block; margin: 0 12px; border-radius: 24px; background: #0e0e0e; color: #ffffff"><div class="wrap" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px"><div style="display: flex; flex-direction: column; gap: 16px"><span class="t-cap" style="color: #a8a8a8">Mais trabalhos</span><span class="t-display">Outros projetos <span style="color: #878787">na home</span></span></div><span class="az" style="flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 999px; background: #ffffff; color: #0e0e0e"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8"/></svg></span></div></a><footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>Nova Santa Rita, RS · Brasil</span></div><div class="wrap" aria-hidden="true" style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8">Lucas Vieira</div></footer></div>
+  <div class={escuro ? 'escuro' : undefined} style={escuro ? 'background: #0e0e0e; color: #ffffff' : 'background: #f2f2f2; color: #0e0e0e'}>
+    {escuro ? (
+      <section class="sec" style="padding-top: 24px; padding-bottom: 56px">
+        <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+          <Topo escuro />
+          {capa && <CapaCase {...capa} ratio="21 / 9" />}
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px clamp(40px, 6vw, 96px); padding-top: 16px">
+            <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+              <p class="t-cap" style="color: #a8a8a8">{rotuloTopo}</p>
+              <h1 class="t-display">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}</span>}</h1>
+            </div>
+            {p.intro && <p class="t-body" style="flex: 1 1 360px; min-width: 0; color: #c4c4c4">{p.intro}</p>}
+          </div>
+          <Ficha ficha={p.ficha} escopo={p.escopo} escuro />
+        </div>
+      </section>
+    ) : (
+      <section class="sec" style="padding-top: 24px; padding-bottom: 48px">
+        <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+          <Topo />
+          <div style="display: flex; flex-direction: column; gap: 24px">
+            <p class="t-cap" style="color: #5e5e5e">{rotuloTopo}</p>
+            <h1 class="t-xl" style="max-width: 1100px">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}<span style="color: #0066ff">.</span></span>}</h1>
+            {p.intro && <p class="t-title-lg" style="max-width: 760px; color: #525252">{p.intro}</p>}
+          </div>
+          <Ficha ficha={p.ficha} escopo={p.escopo} />
+          {capa && <CapaCase {...capa} ratio={formato === 'narrativa' ? '21 / 9' : '16 / 9'} />}
+        </div>
+      </section>
+    )}
+
+    <main id="conteudo">
+      <section class="sec" style="padding-top: 48px">
+        {formato === 'narrativa' ? (
+          <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px)">
+            {nav.length > 0 && (
+              <aside class="cs-aside" style="flex: 1 1 200px; min-width: 0">
+                <nav class="cs-idx" aria-label="Neste case">
+                  <p class="t-cap" style="color: #5e5e5e; padding-bottom: 12px">Neste case</p>
+                  {nav.map((n, i) => <a class="t-sm" href={`#${n.id}`} aria-current={i === 0 ? 'true' : 'false'}>{n.rotulo}</a>)}
+                </nav>
+              </aside>
+            )}
+            <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: clamp(56px, 7vw, 104px)">
+              <Blocos secoes={p.secoes} coluna />
+            </div>
+          </div>
+        ) : (
+          <div class="wrap" style={`display: flex; flex-direction: column; gap: ${escuro ? 'clamp(64px, 9vw, 128px)' : 'clamp(40px, 5vw, 72px)'}`}>
+            <Blocos secoes={p.secoes} escuro={escuro} />
+          </div>
+        )}
+      </section>
+    </main>
+  </div>
+
+  <Proximos atual={slug} escuro={escuro} />
+
+  <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>Nova Santa Rita, RS · Brasil</span></div><div class="wrap" aria-hidden="true" style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8">Lucas Vieira</div></footer>
   <script>
     import '../../scripts/zoom';
+    // Índice lateral da Narrativa: marca a seção que está na tela.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-idx a')];
+    if (links.length) {
+      const alvos = links.map((a) => document.getElementById(a.hash.slice(1))).filter((x): x is HTMLElement => !!x);
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) links.forEach((a) => a.setAttribute('aria-current', a.hash === `#${e.target.id}` ? 'true' : 'false'));
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      alvos.forEach((t) => io.observe(t));
+    }
   </script>
 </Base>

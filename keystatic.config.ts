@@ -42,7 +42,7 @@ export default config({
       slugField: 'cliente',
       path: 'src/content/cases/*',
       format: { data: 'json' },
-      columns: ['cliente', 'periodo'],
+      columns: ['cliente', 'periodo', 'formato'],
       schema: {
         cliente: fields.slug({
           name: { label: 'Cliente', validation: { isRequired: true } },
@@ -51,7 +51,23 @@ export default config({
         periodo: fields.text({ label: 'Ano ou período', description: 'Ex.: 2025, ou 2022 a 2025. Vazio não aparece.' }),
         titulo: fields.text({ label: 'Título do card na home', validation: { isRequired: true } }),
         tag: fields.text({ label: 'Etiqueta', description: 'Ex.: Design system, Website.' }),
-        capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9.'),
+        formato: fields.select({
+          label: 'Formato da página',
+          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, em fundo escuro, feature por feature (ex.: Itaicy).',
+          options: [
+            { label: 'Sistema', value: 'sistema' },
+            { label: 'Narrativa', value: 'narrativa' },
+            { label: 'Galeria', value: 'galeria' },
+          ],
+          defaultValue: 'sistema',
+        }),
+        capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9, de preferência a cena gerada no Gemini.'),
+        logo: fields.image({
+          label: 'Logo do cliente (SVG)',
+          description: 'Aparece em branco por cima da capa. SVG de uma cor, com fundo transparente. Vazio: aparece o nome do cliente.',
+          directory: 'src/assets/cases',
+          publicPath: '../../assets/cases/',
+        }),
         capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
         publicada: fields.checkbox({
           label: 'Página do case publicada',
@@ -62,9 +78,15 @@ export default config({
           {
             descricao: fields.text({ label: 'Descrição para Google e redes', multiline: true }),
             titulo: titulo('Título da página'),
+            intro: fields.text({ label: 'Introdução', description: 'Duas ou três frases logo abaixo do título.', multiline: true }),
+            escopo: fields.array(fields.text({ label: 'Etiqueta' }), {
+              label: 'Escopo',
+              description: 'Etiquetas na ficha. Ex.: Discovery, UX/UI, Design system, IA.',
+              itemLabel: (p) => p.value,
+            }),
             ficha: fields.array(
               fields.object({
-                rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Papel, Período, Time.' }),
+                rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Ano, Cliente, Indústria, Papel.' }),
                 valor: fields.text({ label: 'Valor' }),
               }),
               { label: 'Ficha técnica', itemLabel: (p) => `${p.fields.rotulo.value}: ${p.fields.valor.value}` },
@@ -93,6 +115,66 @@ export default config({
                   schema: fields.object({
                     imagem: imagemCase('Imagem'),
                     alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                    legenda: fields.text({ label: 'Legenda', description: 'Opcional. Uma linha embaixo da imagem.' }),
+                  }),
+                },
+                galeria: {
+                  label: 'Galeria (várias imagens)',
+                  itemLabel: (p) => `Galeria: ${p.fields.imagens.elements.length} imagens`,
+                  schema: fields.object({
+                    imagens: fields.array(
+                      fields.object({
+                        imagem: imagemCase('Imagem'),
+                        alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                      }),
+                      { label: 'Imagens', description: 'Duas por linha; uma sozinha ocupa a largura toda.', itemLabel: (p) => p.fields.alt.value || 'Imagem' },
+                    ),
+                    legenda: fields.text({ label: 'Legenda', description: 'Opcional.' }),
+                  }),
+                },
+                feature: {
+                  label: 'Feature (texto ao lado de imagem)',
+                  itemLabel: (p) => `Feature: ${p.fields.titulo.value}`,
+                  schema: fields.object({
+                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
+                    titulo: fields.text({ label: 'Título' }),
+                    texto: fields.text({ label: 'Texto', multiline: true }),
+                    imagem: imagemCase('Imagem'),
+                    alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                    etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Ex.: 1920, 1440, 744, 390.', itemLabel: (p) => p.value }),
+                    lado: fields.select({
+                      label: 'Imagem do lado',
+                      options: [
+                        { label: 'Direito', value: 'direita' },
+                        { label: 'Esquerdo', value: 'esquerda' },
+                      ],
+                      defaultValue: 'direita',
+                    }),
+                  }),
+                },
+                decisoes: {
+                  label: 'Decisões (cards lado a lado)',
+                  itemLabel: (p) => `${p.fields.rotulo.value || 'Decisões'}: ${p.fields.titulo.fields.forte.value}`,
+                  schema: fields.object({
+                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Decisões.' }),
+                    titulo: titulo('Frase'),
+                    itens: fields.array(
+                      fields.object({
+                        rotulo: fields.text({ label: 'Rótulo do card', description: 'Opcional. Ex.: Linha de base, Decisão 1.' }),
+                        titulo: fields.text({ label: 'O que foi decidido', description: 'Uma linha.' }),
+                        texto: fields.text({ label: 'Por quê', description: 'Até duas frases.', multiline: true }),
+                      }),
+                      { label: 'Decisões', description: 'De 1 a 3 cards. Vazio não aparece.', itemLabel: (p) => p.fields.titulo.value, validation: { length: { max: 3 } } },
+                    ),
+                  }),
+                },
+                destaque: {
+                  label: 'Número em destaque (card escuro)',
+                  itemLabel: (p) => `${p.fields.rotulo.value || 'Número'}: ${p.fields.numero.value}`,
+                  schema: fields.object({
+                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Resultado, Linha de base.' }),
+                    numero: fields.text({ label: 'Número', description: 'Só número real e verificável.', validation: { isRequired: true } }),
+                    legenda: fields.text({ label: 'Legenda', multiline: true }),
                   }),
                 },
                 ia: {
@@ -147,6 +229,66 @@ export default config({
             ),
           },
           { label: 'Projetos' },
+        ),
+        porQue: fields.object(
+          {
+            rotulo: fields.text({ label: 'Etiqueta', description: 'Ex.: Por que me chamar' }),
+            titulo: titulo('Título'),
+            razoes: fields.array(
+              fields.object({
+                icone: fields.select({
+                  label: 'Ícone',
+                  options: [
+                    { label: 'Olho (entender)', value: 'olho' },
+                    { label: 'Grade (sistema)', value: 'grade' },
+                    { label: 'Código', value: 'codigo' },
+                    { label: 'IA', value: 'ia' },
+                  ],
+                  defaultValue: 'olho',
+                }),
+                titulo: fields.text({ label: 'Título' }),
+                texto: fields.text({ label: 'Texto', multiline: true }),
+                ia: fields.checkbox({ label: 'Card azul de IA', defaultValue: false }),
+              }),
+              { label: 'Razões', description: 'Quatro funcionam melhor. Vazio esconde a seção.', itemLabel: (p) => p.fields.titulo.value },
+            ),
+            publicos: fields.array(
+              fields.object({
+                rotulo: fields.text({ label: 'Etiqueta', description: 'Ex.: Para empresas' }),
+                titulo: fields.text({ label: 'Frase' }),
+                itens: fields.array(fields.text({ label: 'Item' }), { label: 'Itens', itemLabel: (p) => p.value }),
+                botao: fields.text({ label: 'Texto do botão', description: 'Leva ao contato.' }),
+              }),
+              { label: 'Públicos', itemLabel: (p) => p.fields.rotulo.value },
+            ),
+          },
+          { label: 'Por que me escolher' },
+        ),
+        depoimentos: fields.object(
+          {
+            rotulo: fields.text({ label: 'Etiqueta', description: 'Ex.: O que dizem de quem trabalhou comigo' }),
+            itens: fields.array(
+              fields.object({
+                texto: fields.text({
+                  label: 'Depoimento',
+                  description: 'Até 150 caracteres, para caber na citação grande sem quebrar o layout. Use as palavras da pessoa: corte, não reescreva.',
+                  multiline: true,
+                  validation: { isRequired: true, length: { max: 150 } },
+                }),
+                nome: fields.text({ label: 'Nome', description: 'Só nome e sobrenome.', validation: { isRequired: true } }),
+                cargo: fields.text({ label: 'Cargo e empresa', description: 'Ex.: Head de Produto · Bluecyber' }),
+                foto: fields.image({
+                  label: 'Foto',
+                  description: 'Quadrada. Vazio: aparecem as iniciais.',
+                  directory: 'src/assets/depoimentos',
+                  publicPath: '../../assets/depoimentos/',
+                }),
+                case: fields.relationship({ label: 'Case relacionado (opcional)', description: 'Se a página do case estiver publicada, aparece o link.', collection: 'cases' }),
+              }),
+              { label: 'Depoimentos', description: 'Só depoimento real, com autorização. Vazio esconde a seção.', itemLabel: (p) => p.fields.nome.value },
+            ),
+          },
+          { label: 'Depoimentos' },
         ),
         como: fields.object(
           {

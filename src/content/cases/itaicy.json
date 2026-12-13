@@ -3,7 +3,9 @@
   "periodo": "2025",
   "titulo": "12 páginas em 4 larguras de tela",
   "tag": "Website",
+  "formato": "galeria",
   "capa": "../../assets/cases/itaicy/capa.webp",
+  "logo": "../../assets/cases/itaicy/logo.svg",
   "capaAlt": "Capa do case Itaicy Pantanal: home do site",
   "publicada": false,
   "pagina": {

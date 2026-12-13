@@ -26,7 +26,6 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
 .nl{padding:12px 16px;font-size:.875rem;line-height:1.45;font-weight:500;border-radius:999px}.nl:hover{background:rgba(255,255,255,.1)}
 .pillw{position:fixed;top:16px;left:0;right:0;z-index:10;display:flex;justify-content:center;padding:0 12px;pointer-events:none;transition:opacity var(--dur-base) var(--ease-standard),transform var(--dur-base) var(--ease-standard)}
 .bp:hover{background:#e0e0e0}.bs:hover{background:rgba(255,255,255,.2)}
-.pj .pjimg{filter:grayscale(1);transition:filter var(--dur-base)}.pj:hover .pjimg,.pj:focus-visible .pjimg{filter:none}
 .pj .az{transition:background-color var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast)}.pj:hover .az,.pj:focus-visible .az{background:#0066ff;color:#ffffff;border-color:#0066ff}
 .pj{transition:transform var(--dur-base) var(--ease-standard),border-color var(--dur-fast)}.pj:hover{transform:translateY(-4px)}.pj3:hover{border-color:#0066ff}
 @media (prefers-reduced-motion:reduce){.pj:hover{transform:none}}
@@ -43,7 +42,7 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
 @media (max-width:640px){.hnav,.pillw .nl{display:none!important}
 .lgrid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.lgrid>div{height:80px!important}.lgrid .lg{transform:scale(.7)}
 .pj{flex-direction:column-reverse!important;flex-wrap:nowrap!important}.pj>div{flex:none!important}}
-@media (hover:none){.pj .pjimg{filter:none}.so-mouse{display:none}.so-toque{display:inline}
+@media (hover:none){.so-mouse{display:none}.so-toque{display:inline}
 .hb{min-height:0!important;gap:32px!important}.hb .ia{position:static;transform:none;margin:0 calc(-1*clamp(24px,2.8vw,40px)) calc(-1*clamp(24px,2.8vw,40px))}.hb .ia-tag{display:none!important}
 .tl .mais{grid-template-rows:1fr}.tl .sinal{display:none!important}}
 .txs{position:relative;overflow:hidden}.txs>*{position:relative;z-index:1}.txs::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(circle 420px at 100% 0,#000,transparent);mask-image:radial-gradient(circle 420px at 100% 0,#000,transparent)}
@@ -61,3 +60,52 @@ dialog.zoomd img{flex:none;display:block;width:auto;height:100%;max-width:none;m
 dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:0;background:#ffffff;color:#0e0e0e;font:500 1.5rem/1 var(--f-body);cursor:pointer}
 .pj-sem:hover{transform:none}
 @media (hover:hover) and (pointer:fine){.zoom-dica{display:none}}
+
+/* Capa no estilo Wirkus (CapaCase.astro): imagem sempre em cor, logo branco no centro.
+   No hover do pai .capa-hover a imagem amplia e desfoca e o logo continua nítido. No toque fica o estado parado. */
+.capa{position:relative;overflow:hidden;border-radius:8px;background:#161616;isolation:isolate}
+.capa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--dur-capa) var(--ease-out),filter var(--dur-capa) var(--ease-out)}
+.capa-vl{position:absolute;inset:0;background:rgba(14,14,14,.42);transition:background-color var(--dur-capa) var(--ease-out)}
+.capa-lg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;transition:transform var(--dur-capa) var(--ease-out)}
+.capa-logo{display:block;max-width:60%;max-height:40%;background:#ffffff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.capa-nome{font-family:var(--f-title);font-weight:600;font-size:clamp(1.75rem,1rem + 2.6vw,3.25rem);line-height:1;letter-spacing:-.03em;color:#ffffff;text-align:center}
+@media (hover:hover){.capa-hover:hover .capa-img,.capa-hover:focus-visible .capa-img{transform:scale(1.06);filter:blur(6px)}.capa-hover:hover .capa-vl,.capa-hover:focus-visible .capa-vl{background:rgba(14,14,14,.55)}.capa-hover:hover .capa-lg,.capa-hover:focus-visible .capa-lg{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.capa-img,.capa-lg{transition:none}}
+
+/* Por que me escolher */
+.pq-ia{background-color:#0066ff;color:#ffffff;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:24px 24px}
+.pq-li{display:flex;gap:12px}.pq-li svg{flex:none;margin-top:2px}
+
+/* Depoimentos: uma citação por vez. Todas ocupam a mesma célula da grade, então a altura é a da maior
+   e nada pula na troca. O texto é escrito letra a letra (Depoimentos.astro) e a troca é um fade cruzado. */
+.dp-list{display:flex;flex-direction:column;gap:64px}
+.dp-item{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.dp-js .dp-list{display:grid;gap:0}
+.dp-js .dp-item{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-standard),visibility 0s var(--dur-base)}
+.dp-js .dp-item.ativo{opacity:1;visibility:visible;transition:opacity var(--dur-reveal) var(--ease-out) var(--dur-base),visibility 0s var(--dur-base)}
+.dp-off{visibility:hidden}
+.dp-on.digitando::after{content:"";display:inline-block;width:3px;height:.82em;margin:0 -3px 0 0;vertical-align:-.06em;background:#0066ff;translate:4px 0}
+.dp-ctrl{display:none}
+.dp-js .dp-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:16px 24px}
+@media (min-width:900px){.dp-js{position:relative}.dp-js .dp-ctrl{position:absolute;right:0;bottom:0;height:56px}.dp-js .dp-autor{padding-right:460px}}
+.dp-nav{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#ffffff;cursor:pointer;transition:background-color var(--dur-fast),color var(--dur-fast)}
+@media (hover:hover){.dp-nav:hover{background:#ffffff;color:#0e0e0e}}
+.dp-pt{position:relative;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;transition:width var(--dur-base) var(--ease-standard)}
+.dp-pt::before,.dp-pt::after{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:999px}
+.dp-pt::before{background:rgba(255,255,255,.24)}
+.dp-pt::after{background:#0066ff;transform-origin:0 50%;transform:scaleX(0)}
+.dp-pt[aria-current="true"]{width:56px}.dp-pt[aria-current="true"]::after{transform:scaleX(var(--prog,1))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Página de case: três formatos (Sistema, Narrativa, Galeria) */
+.cs-fig{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:12px;background:#e0e0e0}
+.escuro .cs-fig{background:#161616}
+.cs-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.06)}
+.escuro .cs-chip{background:rgba(255,255,255,.1)}
+.cs-feat{display:flex;flex-wrap:wrap;align-items:center;gap:32px clamp(40px,6vw,96px)}.cs-feat.esq{flex-direction:row-reverse}
+.cs-idx a{display:flex;align-items:center;gap:10px;padding:8px 0;color:#6b6b6b;transition:color var(--dur-fast)}.cs-idx a:hover,.cs-idx a[aria-current="true"]{color:#0e0e0e}
+.cs-idx a[aria-current="true"]::before{content:"";flex:none;width:8px;height:8px;background:#0066ff}
+.cs-idx{position:sticky;top:96px}
+@media (max-width:900px){.cs-aside{display:none}}
+.cs-alvo{scroll-margin-top:96px}
+a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn.az:hover,a.btn.az:focus-visible{background:#0066ff!important;color:#ffffff!important}

@@ -27,6 +27,102 @@
       "itaicy"
     ]
   },
+  "porQue": {
+    "rotulo": "Por que me chamar",
+    "titulo": {
+      "forte": "Design que o time consegue construir.",
+      "suave": "E que continua de pé depois da entrega."
+    },
+    "razoes": [
+      {
+        "icone": "olho",
+        "titulo": "Entendo antes de desenhar",
+        "texto": "Começo pelo problema do negócio e por quem usa. A tela vem depois.",
+        "ia": false
+      },
+      {
+        "icone": "grade",
+        "titulo": "Sistema, não tela solta",
+        "texto": "Tokens e componentes que deixam o produto crescer sem virar colcha de retalhos.",
+        "ia": false
+      },
+      {
+        "icone": "codigo",
+        "titulo": "Falo a língua do dev",
+        "texto": "Vim do desenvolvimento. Desenho o que dá para construir e explico como.",
+        "ia": false
+      },
+      {
+        "icone": "ia",
+        "titulo": "IA a favor do prazo",
+        "texto": "Agentes auditam o Figma e eu prototipo em código real. Mais rodadas no mesmo prazo.",
+        "ia": true
+      }
+    ],
+    "publicos": [
+      {
+        "rotulo": "Para empresas",
+        "titulo": "Reforço no seu time de produto.",
+        "itens": [
+          "Entro no time de produto e sigo os ritos dele: sprint, refinamento, review.",
+          "Cuido da governança do design system junto com o time.",
+          "Handoff com estados, regras e casos de borda descritos."
+        ],
+        "botao": "Falar sobre uma vaga"
+      },
+      {
+        "rotulo": "Para freelas e agências",
+        "titulo": "Um projeto com começo, meio e fim.",
+        "itens": [
+          "Escopo e prazo fechados antes de começar.",
+          "Site, redesign ou design system, da descoberta ao handoff.",
+          "Entrega no Figma e, quando fizer sentido, em código."
+        ],
+        "botao": "Falar sobre um projeto"
+      }
+    ]
+  },
+  "depoimentos": {
+    "rotulo": "O que dizem de quem trabalhou comigo",
+    "itens": [
+      {
+        "texto": "Seu processo de handoff é preciso e bem estruturado: facilita a colaboração entre design e engenharia e reduz retrabalho.",
+        "nome": "Leo Martins",
+        "cargo": "Product Design Specialist & Technical Lead",
+        "case": null
+      },
+      {
+        "texto": "Sempre ancorado no impacto no negócio, não só no acabamento. Pensa em sistemas, constrói para escalar e garante consistência.",
+        "nome": "Stephan Oliveira",
+        "cargo": "Senior Product Designer",
+        "case": "sebrae"
+      },
+      {
+        "texto": "Combina visão de produto, técnica e estratégia, e eleva o nível de qualquer equipe. Não cria só interfaces bonitas: resolve problemas reais.",
+        "nome": "Felipe Guarneri",
+        "cargo": "Tech Manager",
+        "case": null
+      },
+      {
+        "texto": "Demonstrou sólida experiência em design de sistemas e profundo conhecimento em acessibilidade. Foi fundamental para o sucesso dos projetos.",
+        "nome": "Victor Lucas",
+        "cargo": "Engenheiro de Software Sênior",
+        "case": null
+      },
+      {
+        "texto": "Entende a fundo os desafios do negócio e os traduz em interfaces intuitivas, centradas no usuário. Une estratégia, criatividade e visão técnica.",
+        "nome": "Giulia Zelesco",
+        "cargo": "Marketing Manager",
+        "case": null
+      },
+      {
+        "texto": "Conhecimento técnico impressionante e resultados excepcionais. Um excelente colaborador, sempre disposto a ajudar e a compartilhar o que sabe.",
+        "nome": "Arnon Cornette",
+        "cargo": "Product Designer",
+        "case": null
+      }
+    ]
+  },
   "como": {
     "titulo": {
       "forte": "Como trabalho,",
@@ -77,7 +173,7 @@
         "periodo": "2022 a 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system de uma insurtech",
-        "detalhe": "Primeiro design system da empresa. No período, ela captou US$ 1,5 milhão e chegou a 7 países.",
+        "detalhe": "Primeiro design system da empresa. No período, ela captou US$ 1,5 milhão.",
         "atual": false
       },
       {
