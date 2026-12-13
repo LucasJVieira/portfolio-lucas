@@ -202,7 +202,7 @@
             "forte": "Um sistema antes da marca,",
             "suave": "para o produto crescer sem refazer."
           },
-          "texto": "Componentes documentados com anatomia, espaçamento e slots. Temas claro e escuro, desktop e mobile. O card de métrica e o card de widget viraram a base de todo o painel.",
+          "texto": "Componentes documentados com anatomia e espaçamento, e escalas de cor para os temas claro e escuro, no desktop e no mobile. O card de métrica virou a base de todo o painel.",
           "metrica": {}
         }
       },
