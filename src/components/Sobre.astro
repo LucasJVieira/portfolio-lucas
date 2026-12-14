@@ -1,7 +1,9 @@
 ---
-// Sobre mim: retrato, texto, fotos pessoais e a ficha (base, modelo, idiomas).
-// Arranjo (dez/2026): retrato + texto em cima; foto pessoal larga (2 colunas) + ficha embaixo.
-// Os limites de caracteres de keystatic.config.ts (sobre) foram medidos para este arranjo não quebrar nem deixar buraco.
+// Sobre mim: bento fixo (dez/2026): retrato + texto em cima, ficha (base, modelo, idiomas) embaixo.
+// Fotos pessoais não criam células: entram no quadrante do retrato, que vira carrossel (troca sozinha,
+// progresso discreto embaixo, setas só no hover; no toque, arrastar). Script em src/scripts/carrossel.ts.
+// Variações em teste com ?lab (data-car 1, 2, 3); depois da escolha, apagar as outras e o painel.
+// Os limites de caracteres de keystatic.config.ts (sobre) foram medidos para o texto não deixar buraco.
 import { Image } from 'astro:assets';
 import { getSobre } from '../data/conteudo';
 import { linguaDe, traduz } from '../i18n/ui';
@@ -14,11 +16,31 @@ const ficha = [
   { rotulo: t('sobre.modelo'), valor: sobre.modelo },
   { rotulo: t('sobre.idiomas'), valor: sobre.idiomas },
 ].filter((f) => f.valor);
+const slides = [
+  { src: sobre.retrato, alt: t('sobre.retrato') },
+  ...sobre.fotos.slice(0, 5).map((f) => ({ src: f.imagem, alt: f.alt || t('sobre.foto') })),
+];
 ---
 
 <section id="sobre" class="sec sb" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
   <div class="wrap sb-g">
-    <Image class="sb-ret" src={sobre.retrato} widths={[320, 480, 720, 960]} sizes="(max-width: 780px) 89vw, 30vw" alt={t('sobre.retrato')} />
+    {slides.length === 1 ? (
+      <Image class="sb-ret" src={sobre.retrato} widths={[320, 480, 720, 960]} sizes="(max-width: 780px) 89vw, 30vw" alt={t('sobre.retrato')} />
+    ) : (
+      <div class="sb-ret sb-car" data-car="1" role="region" aria-roledescription={t('car.nome')} aria-label={t('car.rotulo')}>
+        <div class="car-trilho">
+          {slides.map((f, i) => (
+            <div class="car-item" aria-hidden={i > 0 ? 'true' : undefined} data-ativo={i === 0 ? '' : undefined}>
+              <Image src={f.src} alt={f.alt} widths={[320, 480, 720, 960]} sizes="(max-width: 780px) 89vw, 30vw" loading={i === 0 ? undefined : 'lazy'} />
+            </div>
+          ))}
+        </div>
+        <div class="car-prog" aria-hidden="true">{slides.map(() => <span><i></i></span>)}</div>
+        <p class="car-num t-cap" aria-hidden="true"><b>1</b> / {slides.length}</p>
+        <button type="button" class="car-seta car-ant" aria-label={t('car.anterior')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="car-seta car-prox" aria-label={t('car.proxima')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    )}
     <div class="sb-txt">
       <p class="t-cap" style="color: #5e5e5e">{t('sobre.rotulo')}</p>
       <h2 class="t-display">{sobre.titulo.forte.trim()} {sobre.titulo.suave && <span style="color: #6b6b6b">{sobre.titulo.suave}</span>}</h2>
@@ -31,13 +53,6 @@ const ficha = [
         {sobre.linkedin && <a class="btn" href={sobre.linkedin} rel="me" style="background: #f2f2f2; color: #0e0e0e">LinkedIn</a>}
       </div>
     </div>
-    {sobre.fotos.length > 0 && (
-      <div class="sb-fotos">
-        {sobre.fotos.slice(0, 1).map((f) => (
-          <Image src={f.imagem} alt={f.alt || t('sobre.foto')} widths={[320, 480, 720, 960, 1280, 1600]} sizes="(max-width: 780px) 89vw, 60vw" />
-        ))}
-      </div>
-    )}
     {ficha.length > 0 && (
       <dl class="sb-ficha">
         {ficha.map((f) => <div><dt class="t-cap">{f.rotulo}</dt><dd class="t-title">{f.valor}</dd></div>)}
@@ -46,3 +61,23 @@ const ficha = [
   </div>
 </section>
 
+<script>
+  import { iniciaCarrosseis } from '../scripts/carrossel';
+  iniciaCarrosseis();
+  // Painel de teste: ?lab troca a variação do carrossel. Some depois da escolha.
+  if (new URLSearchParams(location.search).has('lab')) {
+    const car = document.querySelector<HTMLElement>('.sb-car');
+    if (car) {
+      const p = document.createElement('div');
+      p.className = 'sb-lab';
+      p.innerHTML = '<span>Carrossel</span>' + ['1', '2', '3'].map((v) => `<button type="button" data-v="${v}">${v}</button>`).join('');
+      document.body.append(p);
+      const marca = () => p.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === car.dataset.car)));
+      p.addEventListener('click', (e) => {
+        const v = (e.target as HTMLElement).dataset.v;
+        if (v) { car.dataset.car = v; car.dispatchEvent(new Event('car:reinicia')); marca(); }
+      });
+      marca();
+    }
+  }
+</script>
