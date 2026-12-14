@@ -4,6 +4,7 @@
   "titulo": "Site completo de uma rede de clínicas",
   "tag": "Website",
   "formato": "galeria",
+  "fundo": "escuro",
   "capa": "../../assets/cases/clinica-sim/capa.webp",
   "logo": "../../assets/cases/clinica-sim/logo.svg",
   "capaAlt": "Notebook e celular numa mesa clara com a home do site da Clínica SiM nas duas telas",

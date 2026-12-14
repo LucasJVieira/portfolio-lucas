@@ -1,10 +1,11 @@
 ---
 // Modelo único das páginas de case, nas duas línguas (src/pages/cases/[slug].astro e src/pages/en/cases/[slug].astro).
 // Só existe página para case com "Página do case publicada" ligado; em inglês, só se a página também estiver traduzida.
-// Três formatos, escolhidos no painel em "Formato da página":
-//   sistema   claro, texto em duas colunas e blocos largos (peças, regras, handoff)
-//   narrativa claro, capa panorâmica e índice lateral fixo com as seções que têm rótulo
-//   galeria   escuro, capa primeiro, as telas contam a história feature por feature
+// O topo é igual em todos: rótulo, título, intro, ficha e capa. Muda só o corpo, pelo "Formato da página":
+//   sistema   texto em duas colunas e blocos largos (peças, regras, handoff), capa 16:9
+//   narrativa capa panorâmica e índice lateral fixo com as seções que têm rótulo
+//   galeria   capa panorâmica, as telas contam a história feature por feature, com mais respiro
+// A cor vem do campo "Fundo" (claro ou escuro), escolhido case a case.
 import Base from '../layouts/Base.astro';
 import CapaCase from '../components/CapaCase.astro';
 import Topo from '../components/case/Topo.astro';
@@ -24,7 +25,8 @@ const t = traduz(lingua);
 const { c, slug, temOutra } = Astro.props;
 const p = c.pagina;
 const formato = c.formato;
-const escuro = formato === 'galeria';
+// Fundo claro ou escuro: campo próprio no painel, independente do formato.
+const escuro = c.fundo === 'escuro';
 const rotuloTopo = [t('case.rotulo'), c.cliente, c.periodo].filter(Boolean).join(' · ');
 const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boolean).join(' ') || c.titulo} · Lucas Vieira`;
 const nav = formato === 'narrativa' ? indice(p.secoes as never) : [];
@@ -38,35 +40,18 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
 
 <Base title={tituloSeo} description={p.descricao || undefined} imagem={og} temOutra={temOutra}>
   <div class={escuro ? 'escuro' : undefined} style={escuro ? 'background: #0e0e0e; color: #ffffff' : 'background: #f2f2f2; color: #0e0e0e'}>
-    {escuro ? (
-      <section class="sec" style="padding-top: 24px; padding-bottom: 56px">
-        <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-          <Topo escuro temOutra={temOutra} />
-          {capa && <CapaCase {...capa} ratio="21 / 9" />}
-          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px clamp(40px, 6vw, 96px); padding-top: 16px">
-            <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-              <p class="t-cap" style="color: #a8a8a8">{rotuloTopo}</p>
-              <h1 class="t-display">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}</span>}</h1>
-            </div>
-            {p.intro && <p class="t-body" style="flex: 1 1 360px; min-width: 0; color: #c4c4c4">{p.intro}</p>}
-          </div>
-          <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} escuro />
+    <section class="sec" style="padding-top: 24px; padding-bottom: 48px">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+        <Topo escuro={escuro} temOutra={temOutra} />
+        <div style="display: flex; flex-direction: column; gap: 24px">
+          <p class="t-cap" style={`color: ${escuro ? '#a8a8a8' : '#5e5e5e'}`}>{rotuloTopo}</p>
+          <h1 class="t-xl" style="max-width: 1100px">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}<span style="color: #0066ff">.</span></span>}</h1>
+          {p.intro && <p class="t-title-lg" style={`max-width: 760px; color: ${escuro ? '#c4c4c4' : '#525252'}`}>{p.intro}</p>}
         </div>
-      </section>
-    ) : (
-      <section class="sec" style="padding-top: 24px; padding-bottom: 48px">
-        <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-          <Topo temOutra={temOutra} />
-          <div style="display: flex; flex-direction: column; gap: 24px">
-            <p class="t-cap" style="color: #5e5e5e">{rotuloTopo}</p>
-            <h1 class="t-xl" style="max-width: 1100px">{p.titulo.forte || c.titulo} {p.titulo.suave && <span style={`color: ${h1Suave}`}>{p.titulo.suave}<span style="color: #0066ff">.</span></span>}</h1>
-            {p.intro && <p class="t-title-lg" style="max-width: 760px; color: #525252">{p.intro}</p>}
-          </div>
-          <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} />
-          {capa && <CapaCase {...capa} ratio={formato === 'narrativa' ? '21 / 9' : '16 / 9'} />}
-        </div>
-      </section>
-    )}
+        <Ficha ficha={p.ficha} escopo={p.escopo} site={c.site} escuro={escuro} />
+        {capa && <CapaCase {...capa} ratio={formato === 'sistema' ? '16 / 9' : '21 / 9'} />}
+      </div>
+    </section>
 
     <main id="conteudo">
       {p.secoes.length > 0 && (
@@ -82,11 +67,11 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
               </aside>
             )}
             <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: clamp(56px, 7vw, 104px)">
-              <Blocos secoes={p.secoes} coluna />
+              <Blocos secoes={p.secoes} escuro={escuro} coluna />
             </div>
           </div>
         ) : (
-          <div class="wrap" style={`display: flex; flex-direction: column; gap: ${escuro ? 'clamp(64px, 9vw, 128px)' : 'clamp(40px, 5vw, 72px)'}`}>
+          <div class="wrap" style={`display: flex; flex-direction: column; gap: ${formato === 'galeria' ? 'clamp(64px, 9vw, 128px)' : 'clamp(40px, 5vw, 72px)'}`}>
             <Blocos secoes={p.secoes} escuro={escuro} />
           </div>
         )}

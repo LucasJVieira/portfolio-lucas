@@ -34,7 +34,7 @@ const cases = (en: boolean) =>
     slugField: 'cliente',
     path: en ? 'src/content/en/cases/*' : 'src/content/cases/*',
     format: { data: 'json' },
-    columns: (en ? ['cliente', 'titulo'] : ['cliente', 'periodo', 'formato']) as never,
+    columns: (en ? ['cliente', 'titulo'] : ['cliente', 'periodo', 'formato', 'fundo']) as never,
     schema: {
       cliente: fields.slug({
         name: { label: 'Cliente', validation: { isRequired: true } },
@@ -48,13 +48,22 @@ const cases = (en: boolean) =>
       ...soPt(en, {
         formato: fields.select({
           label: 'Formato da página',
-          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, em fundo escuro, feature por feature (ex.: K2L).',
+          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, feature por feature (ex.: K2L). A cor da página fica no campo Fundo.',
           options: [
             { label: 'Sistema', value: 'sistema' },
             { label: 'Narrativa', value: 'narrativa' },
             { label: 'Galeria', value: 'galeria' },
           ],
           defaultValue: 'sistema',
+        }),
+        fundo: fields.select({
+          label: 'Fundo da página',
+          description: 'Claro ou escuro, em qualquer formato. O topo da página é igual nos dois.',
+          options: [
+            { label: 'Claro', value: 'claro' },
+            { label: 'Escuro', value: 'escuro' },
+          ],
+          defaultValue: 'claro',
         }),
         capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9, de preferência a cena gerada no Gemini.'),
         logo: fields.image({
