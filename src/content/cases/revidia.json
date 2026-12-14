@@ -112,7 +112,8 @@
           "rotulo": "Filtros",
           "titulo": "Cliente e período sempre à mão",
           "texto": "Todo o painel responde a dois filtros: de qual cliente são os dados e de qual período. No celular, cada filtro abre em tela própria.",
-          "alt": "[IMAGEM: Dashboard com o filtro de clientes aberto e o seletor de período, no desktop e no celular · Figma Iterações 435:38719 e 435:43242]",
+          "imagem": "../../assets/cases/revidia/03-filtros.webp",
+          "alt": "Dashboard da Revidia no desktop com o filtro de clientes aberto e, abaixo, com o seletor de período; ao lado, as duas janelas no celular, cada uma em tela própria",
           "etiquetas": [
             "Clientes",
             "Período",
