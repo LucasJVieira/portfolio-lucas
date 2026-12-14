@@ -5,17 +5,18 @@
   "tag": "Design system, UX/UI design",
   "formato": "sistema",
   "fundo": "claro",
-  "capa": "../../assets/cases/sebrae/capa.webp",
+  "capa": "../../assets/cases/sebrae/capa.jpg",
   "logo": "../../assets/cases/sebrae/logo.svg",
-  "capaAlt": "Capa do case Sebrae: componentes do design system",
-  "publicada": true,
+  "capaAlt": "Capa do case Sebrae: Celular com o app e notebook com website do Sebrae",
+  "site": "https://sebrae.com.br",
+  "publicada": false,
   "pagina": {
-    "descricao": "Case Sebrae: governança do design system do portal e do app, da medição do código ao handoff.",
+    "descricao": "Case Sebrae: Criação e padronização do design system do portal e do app, da medição do código ao handoff.",
     "titulo": {
       "forte": "Sebrae.",
       "suave": "O maior apoio a pequenos negócios do Brasil"
     },
-    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Na Publicis, cuido do design system dos dois: catalogamos 109 componentes para unificar e medi a linha de base, só 1,7% do código novo usava os tokens.",
+    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Via Publicis, cuido do design system dos dois: catalogamos 109 componentes para unificar e medi a linha de base, só 1,7% do código novo usava os tokens.",
     "escopo": [
       "Design system",
       "Componentes",
