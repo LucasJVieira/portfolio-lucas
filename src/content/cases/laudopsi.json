@@ -62,7 +62,8 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: 01 · Painel logado: sidebar, atalhos e os cards Total de Laudos, Em Andamento, Concluídos e Este Mês · print 13, nome e e-mail do profissional tarjados]",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagem.webp",
+          "alt": "Painel do LaudoPsi com a saudação, o atalho Continuar laudo, quatro cards de status e a lista Meus Laudos",
           "legenda": "O painel abre com o status dos laudos, para o psicólogo saber onde parou."
         }
       },
@@ -123,13 +124,14 @@
           "rotulo": "Editor",
           "titulo": "Seções à esquerda, documento ao centro",
           "texto": "O laudo é montado seção por seção, de Informações do Paciente a Encaminhamentos, com o documento ao lado em tempo real. Personalizar e Template ficam no topo, e o laudo só pode ser concluído quando está completo.",
-          "alt": "[IMAGEM: 02 · Tela Novo Laudo vazia: lista de seções, preview com cabeçalho do profissional e painel Informações do Paciente sem paciente · print 14, nome e CRP do profissional tarjados]",
           "etiquetas": [
             "10 seções",
             "Preview em tempo real",
             "Templates"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagem.webp",
+          "alt": "Tela Novo Laudo com a lista de seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita"
         }
       },
       {
@@ -138,7 +140,7 @@
           "rotulo": "IA redatora",
           "titulo": "A IA cruza o que já foi registrado",
           "texto": "Enquanto uma seção é gerada, o editor mostra o que está acontecendo, como \"Cruzando informações relevantes\". O texto entra como rascunho, para o psicólogo revisar.",
-          "alt": "[IMAGEM: 03 · Construtor do laudo com História Clínica em Gerando conteúdo · arquivo público ai-generating-clinical-history.webp da landing]",
+          "alt": "",
           "etiquetas": [
             "Rascunho",
             "Revisão humana"
@@ -147,17 +149,11 @@
         }
       },
       {
-        "discriminant": "galeria",
+        "discriminant": "imagem",
         "value": {
-          "imagens": [
-            {
-              "alt": "[IMAGEM: 04a · Diálogo Escolha um ponto de partida: Começar do zero ou Modelo TDAH Adulto · print 15]"
-            },
-            {
-              "alt": "[IMAGEM: 04b · Resultados dos testes: tabela de percentis e gráfico de barras · arquivo público charts.webp da landing]"
-            }
-          ],
-          "legenda": "O laudo começa do zero ou de um modelo, e os resultados dos testes viram tabela e gráfico."
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
+          "alt": "Diálogo Customize o seu laudo com quinze temas de cor à esquerda e a pré-visualização do documento à direita",
+          "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado."
         }
       },
       {
@@ -173,30 +169,25 @@
         }
       },
       {
-        "discriminant": "galeria",
-        "value": {
-          "imagens": [
-            {
-              "alt": "[IMAGEM: 05a · Tela Entrar: painel azul Toda a avaliação em um só lugar e Acesse sua conta · print 12]"
-            },
-            {
-              "alt": "[IMAGEM: 05b · Cadastro com validação de CRP e seleção de especialidade, campos vazios · print a capturar]"
-            }
-          ],
-          "legenda": "Login com Google ou e-mail, e cadastro com validação do CRP. [confirmar com o Lucas]"
-        }
-      },
-      {
         "discriminant": "feature",
         "value": {
           "rotulo": "Paciente",
           "titulo": "Cadastro de paciente sem sair do laudo",
           "texto": "O paciente é adicionado num modal a partir do próprio laudo. Só o nome é obrigatório; o resto pode ser preenchido depois.",
-          "alt": "[IMAGEM: 06 · Modal Adicionar novo paciente vazio: nome, data de nascimento, sexo, CPF opcional, responsável, contato, escolaridade · print 16]",
           "etiquetas": [
             "1 campo obrigatório"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
+          "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente"
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/10/value/imagem.webp",
+          "alt": "Ficha de um paciente fictício com dados de contato, status do laudo e abas de Laudos, Anamnese, Formulários e Instrumentos",
+          "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício."
         }
       },
       {
@@ -205,40 +196,13 @@
           "rotulo": "Planos",
           "titulo": "Planos e cobrança sem surpresa",
           "texto": "Revisamos as páginas de plano e cobrança: comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão.",
-          "alt": "[IMAGEM: 07 · Diálogo Ver planos dentro do app, com Essencial, Profissional e Especialista · print 18 (ou página pública /precos, print 11) · [confirmar com o Lucas qual versão]]",
           "etiquetas": [
             "3 planos",
             "14 dias grátis"
           ],
-          "lado": "esquerda"
-        }
-      },
-      {
-        "discriminant": "galeria",
-        "value": {
-          "imagens": [
-            {
-              "alt": "[IMAGEM: 08a · Assinatura: só o cabeçalho e os nomes dos limites do plano, SEM uso, restante, datas e faturas da conta · print 17 recortado]"
-            },
-            {
-              "alt": "[IMAGEM: 08b · Diálogo Enviar feedback: estrelas, categoria, descrição e anexo · print 19]"
-            }
-          ],
-          "legenda": "A assinatura mostra os limites do plano, e o feedback fica a um clique de qualquer tela."
-        }
-      },
-      {
-        "discriminant": "galeria",
-        "value": {
-          "imagens": [
-            {
-              "alt": "[IMAGEM: 09a · Privacidade: o nome fictício vira paciente antes de ir para a IA · print 10]"
-            },
-            {
-              "alt": "[IMAGEM: 09b · Questionários validados em carrossel de cards · print 9]"
-            }
-          ],
-          "legenda": "A IA não vê dados pessoais: o paciente é anonimizado antes do processamento."
+          "lado": "esquerda",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/11/value/imagem.webp",
+          "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos"
         }
       },
       {
