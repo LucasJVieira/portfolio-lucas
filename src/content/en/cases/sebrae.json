@@ -1,16 +1,16 @@
 {
   "cliente": "Sebrae",
   "periodo": "2026",
-  "titulo": "A new library for an app already in use",
+  "titulo": "A design system for the app, from catalog to code",
   "tag": "Design system, UX/UI design",
   "capaAlt": "Cover of the Sebrae case study: design system components",
   "pagina": {
-    "descricao": "Sebrae case study: portal components and a new app library, from catalog to handoff.",
+    "descricao": "Sebrae case study: portal components and the app's new design system, from a 109-component catalog to handoff.",
     "titulo": {
       "forte": "Sebrae.",
       "suave": "Brazil's largest small-business support network"
     },
-    "intro": "58 million service interactions by October 2025, across a national portal and an app with 743K active users. At Publicis, I designed portal components on top of Céu, Sebrae's design system, and reorganized the app library: I cataloged more than a hundred components, cross-checked them against the code and built a new library with screen templates.",
+    "intro": "58 million service interactions by October 2025, across a national portal and an app with 743K active users. At Publicis, I designed portal components on top of Céu, Sebrae's design system, and reorganized the app library: I cataloged 109 components, cross-checked them against the code and built a new library with 6 screen templates.",
     "escopo": [
       "Design system",
       "Components",
@@ -43,11 +43,18 @@
         "value": {
           "rotulo": "Context",
           "titulo": {
-            "forte": "Three libraries, two products.",
-            "suave": "And an app drifting away from the system."
+            "forte": "Three layers, two products.",
+            "suave": "And an app that went its own way."
           },
-          "texto": "Sebrae designs with three libraries: Céu, the organization's design system, the portal UI kit and the app UI kit. The app kit is the furthest from Céu, with its own tokens and no link to it. I joined Publicis in April 2026 on the portal squad, and took over the app in September.",
+          "texto": "Sebrae designs with three layers: Céu, the organization's design system, a UI kit for the portal and another for the app. The portal consumes Céu. The app had its own tokens, with no link to Céu, and only a light theme. I joined Publicis in April 2026 on the portal, and took over the app in September.",
           "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Home page of the Sebrae portal",
+          "legenda": "The national portal, built by editors in each state."
         }
       },
       {
@@ -55,7 +62,7 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Components editors can't break",
-          "texto": "The portal is built by state editors with no designer at their side. I designed components for visitors and page builders alike: fixed themes, simple usage rules and Céu tokens.",
+          "texto": "The portal is built by state editors with no designer at their side. I designed components for visitors and page builders alike: 3 fixed themes, simple usage rules and Céu tokens.",
           "alt": "Portal Hero Takeover in three fixed themes, dark, blue and light, side by side, with sample text",
           "etiquetas": [
             "Components",
@@ -68,25 +75,28 @@
       {
         "discriminant": "texto",
         "value": {
-          "rotulo": "Céu",
-          "titulo": {
-            "forte": "Using the system",
-            "suave": "without leaving it."
-          },
-          "texto": "I didn't touch Céu's tokens or its pipeline: I consumed what came from it. When something was missing, like headings that didn't scale down on mobile, I took the gap to Céu's owner and we adjusted it together. The last portal components were born with Céu's spacing, type and color tokens.",
-          "metrica": {}
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
           "rotulo": "App",
           "titulo": {
             "forte": "A redesign",
             "suave": "taken over halfway."
           },
-          "texto": "In September, I took over the app from Stephan, who had started the redesign. Céu's pipeline had stalled, and the app kit kept its own color, type and shadow tokens. In practice, old and new components lived on the same screen, each with its own rule.",
+          "texto": "In September, I took over the app from Stephan, who had started the redesign. Céu's pipeline had stalled, and the app kit kept its own color, type and shadow tokens. Old and new components lived on the same screen, each with its own rule.",
           "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Screens of the Sebrae app",
+          "legenda": "The Sebrae app, with 743K active users."
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Catalog",
+          "numero": "109",
+          "legenda": "components cataloged, each with a destination: update, unify, keep, retire or create."
         }
       },
       {
@@ -97,22 +107,15 @@
             "forte": "Before redesigning,",
             "suave": "count."
           },
-          "texto": "I gave every component in the library a destination: update, unify, keep, retire or create. Then I cross-checked Figma against the Storybook, a recording of the app in production and a code analysis the developer ran from a prompt I wrote. Figma was the target, not what was live: the newest header appeared on no screen, every overlay in Figma became a bottom sheet in the app, and some components existed in code with no match in Figma.",
+          "texto": "I cross-checked Figma against the Storybook (84 components, 13 with versions side by side), 195 recorded screens of the app in production and a code analysis the developer ran from a prompt I wrote. Figma was the target, not what was live. The code used a custom header on 117 screens, and the newest one appeared on none. Figma had 7 kinds of overlay; the app used only the bottom sheet, on 74 screens. In the developer's measurement, only 1.7% of style values in recent code used tokens, against 18.9% in older code. The 109 components went into 8 destinations and 21 unification groups.",
           "metrica": {}
         }
       },
       {
-        "discriminant": "feature",
+        "discriminant": "imagem",
         "value": {
-          "rotulo": "Catalog",
-          "titulo": "More than a hundred components, one destination each",
-          "texto": "I gathered components that played the same role under different names and structures. AI pre-classified them; what becomes one, I decided, group by group.",
-          "alt": "Sebrae design system components and their variants",
-          "etiquetas": [
-            "Inventory",
-            "Unification"
-          ],
-          "lado": "direita"
+          "alt": "Sheet of components from the new app kit",
+          "legenda": "Every component got a destination. Those playing the same role became one."
         }
       },
       {
@@ -127,32 +130,59 @@
             {
               "rotulo": "Library",
               "titulo": "A new library, not a patch.",
-              "texto": "Patching the old one kept two rules alive on the same screen. The new kit was born aligned with Céu in names, properties, sizes and states."
+              "texto": "Patching the old one kept two rules alive on the same screen. The new kit was born aligned with Céu."
             },
             {
               "rotulo": "Tokens",
               "titulo": "The same token names.",
-              "texto": "The new kit keeps the old token names, so switching doesn't break screens. A plugin relinks components, variables and styles to the new library."
+              "texto": "Switching doesn't break screens. A plugin relinks components, variables and styles to the new library."
             },
             {
               "rotulo": "Templates",
               "titulo": "Six screen templates.",
-              "texto": "Nine in ten screens shared the same structure. List, form, detail, message, showcase and intro cover those flows, with regions named the same in Figma and in code."
+              "texto": "Of the 72 screens analyzed, 66 (92%) shared the same structure."
             }
           ]
         }
       },
       {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Foundation",
+          "titulo": {
+            "forte": "The same names,",
+            "suave": "aligned with Céu."
+          },
+          "texto": "The new kit keeps the app's token names and aligns with Céu in names, properties, size scale, hierarchy, state and role. The toggle got Céu's look with the app's tokens; the chip was rebuilt from Céu's chip.",
+          "metrica": {}
+        }
+      },
+      {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Documentation",
-          "titulo": "Every component with what the developer needs",
-          "texto": "Each component has a state matrix, anatomy, measurements, tokens, a usage rule and a 360 px test. A spec alongside tells developers what changed and what to retire.",
+          "rotulo": "Components",
+          "titulo": "About 50 components, each with what developers need",
+          "texto": "State matrix, anatomy, measurements, tokens, a usage rule and a 360 px test. States follow Céu, and a spec alongside tells developers what changed and what to retire.",
           "alt": "Button state matrix in the design system: role, size and state in the rows, hierarchy and icon-only version in the columns, with default, pressed, disabled and loading",
           "etiquetas": [
             "States",
             "Variants",
             "Spec"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Templates",
+          "titulo": "Six structures for 92% of the app",
+          "texto": "List, form, detail, message, showcase and intro. Regions share the same names in Figma and in code. The templates are already applied to 7 real screens.",
+          "alt": "The six empty screen templates with their named regions",
+          "etiquetas": [
+            "Templates",
+            "Regions",
+            "Code"
           ],
           "lado": "esquerda"
         }
@@ -162,7 +192,7 @@
         "value": {
           "rotulo": "Feed Card",
           "titulo": "One card for every kind of content",
-          "texto": "The developers proposed one fixed template per content type. I designed a modular card, with header, body and footer, and it was approved: everything in the feed shares one design.",
+          "texto": "Developers estimated 6 months for a generic card with slots and proposed fixed templates. I designed the modular card, with header, body and footer, for 12 categories, and it was approved.",
           "alt": "Anatomy of the feed card, with header, body and footer numbered",
           "etiquetas": [
             "Slots",
@@ -175,8 +205,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Handoff",
-          "titulo": "The same format, from portal to app",
-          "texto": "On the portal, a handoff guide with accessibility in every delivery. On the app, journeys in Markdown, the format the team uses to write user stories.",
+          "titulo": "A spec next to every component",
+          "texto": "On the portal, a handoff guide with accessibility in every delivery. On the app, 6 journeys in Markdown, the format the team uses to write user stories.",
           "alt": "Sebrae flow handoff kit",
           "etiquetas": [
             "Flows",
@@ -194,7 +224,7 @@
             "forte": "Deprecate",
             "suave": "until it can be deleted."
           },
-          "texto": "Both libraries coexist. The old one stays published only to maintain old flows, the way IBM's Carbon keeps the previous version in maintenance when a new one ships. All new work uses the new library, each screen migrates when it's redesigned, with no mass swap, and an old component goes away once nothing uses it.",
+          "texto": "Both libraries coexist. The old one stays published only to maintain old flows, the way IBM's Carbon keeps the previous version in maintenance when a new one ships. All new work uses the new library, each screen migrates when it's redesigned, and an old component goes away once nothing uses it.",
           "metrica": {}
         }
       },
@@ -226,7 +256,7 @@
             "forte": "In implementation,",
             "suave": "one request at a time."
           },
-          "texto": "The modular Feed Card was approved, the developers prioritized the first component of the new kit and the templates are already applied to real screens. The next step is for each new request to swap a piece of the old kit, until it can leave the file.",
+          "texto": "The modular Feed Card was approved, the developers prioritized the first component of the new kit and the templates are already on 7 real screens. The next step is for each new request to swap a piece of the old kit, until it can leave the file.",
           "metrica": {}
         }
       }
