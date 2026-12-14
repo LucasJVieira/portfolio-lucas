@@ -83,7 +83,7 @@ const cases = (en: boolean) =>
       }),
       capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
       ...soPt(en, {
-        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Ver o site" na página do case.' }),
+        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Site no ar" na página do case.' }),
         publicada: fields.checkbox({
           label: 'Página do case publicada',
           description: 'Ligado: o card vira link para a página do case. Desligado: o card aparece sem link.',
@@ -365,7 +365,7 @@ function home(en: boolean) {
         contato: fields.object(
           {
             titulo: titulo('Título'),
-            botao: fields.text({ label: 'Texto do botão' }),
+            botao: fields.text({ label: 'Texto do botão', description: 'Verbo no infinitivo + complemento. Ex.: Escrever para o Lucas' }),
             whatsapp: fields.object(
               {
                 ...soPt(en, {
@@ -374,7 +374,7 @@ function home(en: boolean) {
                     description: 'Com DDI e DDD, só números. Ex.: 5548936189187. Vazio esconde o botão (nas duas línguas).',
                   }),
                 }),
-                botao: fields.text({ label: 'Texto do botão', description: 'Ex.: Chamar no WhatsApp' }),
+                botao: fields.text({ label: 'Texto do botão', description: 'Verbo no infinitivo + complemento. Ex.: Chamar no WhatsApp' }),
                 mensagem: fields.text({
                   label: 'Mensagem que já abre escrita',
                   description: 'A pessoa pode apagar antes de enviar. Vazio abre a conversa em branco.',

@@ -42,7 +42,7 @@
           "rotulo": "Challenge",
           "titulo": {
             "forte": "A palette full of energy",
-            "suave": "that couldn't cost readability."
+            "suave": "that could not get in the way of reading."
           },
           "texto": "Each Verde Campo product line has its own color, on top of the brand's greens and blues. The redesign had to keep that energy without making text and buttons hard to read.",
           "metrica": {}
@@ -73,7 +73,7 @@
         "value": {
           "rotulo": "Contrast",
           "titulo": "Contrast, argued for with the client",
-          "texto": "I made the case to the client for the contrast choices: the palette is still the brand's, but text and buttons stay readable.",
+          "texto": "I made the case to the client for the contrast choices, which keep the brand palette while text and buttons stay readable for everyone.",
           "alt": "",
           "etiquetas": [
             "Accessibility",
@@ -85,8 +85,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Recipes",
-          "titulo": "Recipes as a way into the product",
-          "texto": "The recipes page lists dishes made with the brand's products. Each recipe links back to the product it uses.",
+          "titulo": "Recipes that lead to the product",
+          "texto": "The recipes page lists dishes made with the brand's products, and each recipe links back to the product it uses.",
           "alt": "Verde Campo recipes page on a laptop and an open recipe on a phone",
           "etiquetas": [
             "Recipes",

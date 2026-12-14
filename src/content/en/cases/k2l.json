@@ -10,7 +10,7 @@
       "forte": "K2L.",
       "suave": "20+ years building artists' careers"
     },
-    "intro": "K2L has managed artists' careers for over 20 years and lived only on Instagram. Through Catency, I designed the brand's first website: 9 pages, components and color tokens. The roster was planned for 8 artists and now holds about 47 with the same layout.",
+    "intro": "K2L has managed artists' careers for over 20 years, and its online presence was limited to Instagram. Through Catency, I designed the brand's first website: 9 pages, components and color tokens. The roster was planned for 8 artists and now displays about 47 with no layout changes.",
     "escopo": [
       "Information architecture",
       "Web design",
@@ -42,9 +42,9 @@
           "rotulo": "Challenge",
           "titulo": {
             "forte": "Over 20 years in the business",
-            "suave": "and no website that looked like them."
+            "suave": "and no website of its own."
           },
-          "texto": "In 2024 K2L was launching a career management program and needed a home to say who they are and attract artists. Until then, their online presence was Instagram and standalone course pages.",
+          "texto": "In 2024, K2L was launching a career management program and needed a website to present the company and attract artists. Until then, its online presence was limited to Instagram and standalone course pages.",
           "metrica": {}
         }
       },
@@ -52,7 +52,7 @@
         "discriminant": "imagem",
         "value": {
           "alt": "Success stories section of the K2L home page, with two-tone artist cards",
-          "legenda": "Artist showcase on the home page. The card was designed so the list could grow without breaking the layout."
+          "legenda": "Artist showcase on the home page. The card was designed so the list could grow without changing the layout."
         }
       },
       {
@@ -60,7 +60,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "The home page tells the story in order",
-          "texto": "Proof in numbers, a showcase of success stories, a three-step method, services and a single invitation to talk. The order is there so visitors quickly understand who they're dealing with.",
+          "texto": "Proof in numbers, a showcase of success stories, a three-step method and services lead to a single invitation to talk, so visitors quickly understand who they are dealing with.",
           "alt": "Method section of the K2L home page, with the cards Discover the potential and Design the plan and strategy",
           "etiquetas": [
             "Numbers",
@@ -121,7 +121,7 @@
               "alt": "K2L Program page on a phone, in three scroll sections"
             }
           ],
-          "legenda": "Even the error page carries the brand, and the K2L Program was designed for mobile too."
+          "legenda": "The error page follows the brand identity, and the K2L Program was designed for mobile too."
         }
       },
       {
@@ -156,7 +156,7 @@
             "forte": "Live at k2l.com.br,",
             "suave": "with the structure shipped as designed."
           },
-          "texto": "The dev team built the site from Figma. The artist showcase, planned for 8 names, now has about 47 live and the layout holds up.",
+          "texto": "The dev team built the site from Figma, and the artist showcase, planned for 8 names, now displays about 47 with no layout changes.",
           "metrica": {
             "numero": "9 pages",
             "legenda": "on desktop, the main ones on mobile too, from kickoff in September 2024 to the final revisions in early 2025."

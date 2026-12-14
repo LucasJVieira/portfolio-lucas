@@ -5,7 +5,7 @@
       "forte": "Product Designer Sênior.",
       "suave": "Do sistema ao handoff"
     },
-    "subtitulo": "Design systems e produtos B2B. Hoje no portal e no app do Sebrae, pela Publicis."
+    "subtitulo": "Especialista em design systems e produtos B2B. Hoje atuo no portal e no app do Sebrae, pela Publicis."
   },
   "logos": {
     "titulo": {
@@ -32,9 +32,9 @@
     "rotulo": "Por que me chamar",
     "titulo": {
       "forte": "Design que o time consegue construir.",
-      "suave": "E que continua de pé depois da entrega."
+      "suave": "E que o produto mantém depois da entrega."
     },
-    "texto": "Começo pelo problema do negócio e por quem usa. A tela vem depois. Trabalho com tokens e componentes, para o produto crescer sem virar colcha de retalhos.\n\nVim do desenvolvimento, então desenho o que dá para construir e explico como. E uso agentes de IA para auditar o Figma e prototipar em código real, o que rende mais rodadas no mesmo prazo."
+    "texto": "Começo pelo problema do negócio e por quem usa o produto, porque é isso que define o que cada tela precisa resolver. A partir daí, estruturo tokens e componentes para que o produto cresça com consistência, sem que cada página nova invente a própria regra.\n\nComo comecei no desenvolvimento, desenho o que o time consegue construir e documento como construir. Uso agentes de IA para auditar o Figma e prototipar em código real, o que me permite validar mais rodadas de solução no mesmo prazo."
   },
   "depoimentos": {
     "rotulo": "O que dizem de quem trabalhou comigo",
@@ -86,20 +86,20 @@
       {
         "icone": "grade",
         "titulo": "Sistema antes da tela",
-        "texto": "Componentes e tokens definidos antes de multiplicar páginas.",
-        "ia": "Agentes auditam tokens, cores e espaçamento no Figma antes de eu multiplicar telas."
+        "texto": "Defino componentes e tokens antes de multiplicar páginas, para o produto crescer com uma regra só.",
+        "ia": "Agentes de IA auditam tokens, cores e espaçamento no Figma e apontam o que saiu do sistema."
       },
       {
         "icone": "codigo",
         "titulo": "Perto do código",
-        "texto": "Vim do desenvolvimento. Sei o que custa construir.",
+        "texto": "Comecei no desenvolvimento, por isso desenho sabendo quanto cada decisão custa para construir.",
         "ia": "Prototipo em código real com Claude Code e o Figma MCP, do componente à página."
       },
       {
         "icone": "doc",
         "titulo": "Handoff que responde",
-        "texto": "Estados e interações descritos em cada entrega.",
-        "ia": "A IA escreve o rascunho de estados e fluxos a partir do arquivo. Eu reviso e assino."
+        "texto": "Cada entrega descreve estados e interações, para o time construir sem precisar adivinhar.",
+        "ia": "A IA rascunha estados e fluxos a partir do arquivo, e eu reviso e assino cada um."
       }
     ]
   },
@@ -113,28 +113,28 @@
         "periodo": "2026 · hoje",
         "empresa": "Publicis Groupe",
         "resumo": "Portal e app do Sebrae",
-        "detalhe": "Time de 15 designers. Governança do design system, componentes e handoff do portal e do app.",
+        "detalhe": "Num time de 15 designers, cuido da governança do design system, dos componentes e do handoff do portal e do app.",
         "atual": true
       },
       {
         "periodo": "2025",
         "empresa": "Acerta Promotora",
         "resumo": "App e sistema web B2B2C",
-        "detalhe": "App com mais de 110 mil downloads. Sistema web usado por mais de 4.000 pessoas.",
+        "detalhe": "Um app com mais de 110 mil downloads e um sistema web usado por mais de 4.000 pessoas.",
         "atual": false
       },
       {
         "periodo": "2022 a 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system de uma insurtech",
-        "detalhe": "Primeiro design system da empresa. No período, ela captou US$ 1,5 milhão.",
+        "detalhe": "Criei o primeiro design system da empresa, que no mesmo período captou US$ 1,5 milhão.",
         "atual": false
       },
       {
         "periodo": "2022 a 2023",
         "empresa": "Ferreri · Angelus",
         "resumo": "Design system e handoff",
-        "detalhe": "Design system, componentes responsivos e handoff entre design e desenvolvimento.",
+        "detalhe": "Design system com componentes responsivos e o handoff entre design e desenvolvimento.",
         "atual": false
       }
     ]

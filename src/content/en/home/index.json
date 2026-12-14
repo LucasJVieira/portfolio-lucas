@@ -5,7 +5,7 @@
       "forte": "Senior Product Designer.",
       "suave": "From system to handoff"
     },
-    "subtitulo": "Design systems and B2B products. Currently designing the portal and app for Sebrae, Brazil's national small-business agency, at Publicis."
+    "subtitulo": "Specialist in design systems and B2B products. Today I work on the portal and app of Sebrae, Brazil's national small-business agency, at Publicis."
   },
   "logos": {
     "titulo": {
@@ -24,9 +24,9 @@
     "rotulo": "Why work with me",
     "titulo": {
       "forte": "Design your engineers can ship.",
-      "suave": "And that still holds up after launch."
+      "suave": "And that the product can sustain after launch."
     },
-    "texto": "I start with the business problem and the people who use the product. Screens come later. I work with tokens and components, so the product can grow without turning into a patchwork.\n\nI came from development, so I design what can actually be built and explain how. I also use AI agents to audit Figma files and prototype in real code, which buys more iterations within the same deadline."
+    "texto": "I start with the business problem and the people who use the product, because that is what defines what each screen needs to solve. From there, I structure tokens and components so the product grows consistently, without every new page inventing its own rules.\n\nSince I started in development, I design what the team can build and document how to build it. I use AI agents to audit Figma files and prototype in real code, which lets me validate more rounds of solutions within the same deadline."
   },
   "depoimentos": {
     "rotulo": "What people I've worked with say",
@@ -71,18 +71,18 @@
     "habitos": [
       {
         "titulo": "System before screens",
-        "texto": "Components and tokens defined before pages multiply.",
-        "ia": "Agents audit tokens, colors and spacing in Figma before I multiply screens."
+        "texto": "I define components and tokens before pages multiply, so the product grows under a single set of rules.",
+        "ia": "AI agents audit tokens, colors and spacing in Figma and flag whatever drifted from the system."
       },
       {
         "titulo": "Close to the code",
-        "texto": "I came from development. I know what things cost to build.",
+        "texto": "I started in development, so I design knowing what each decision costs to build.",
         "ia": "I prototype in real code with Claude Code and the Figma MCP, from component to page."
       },
       {
         "titulo": "Handoff that answers questions",
-        "texto": "States and interactions documented in every delivery.",
-        "ia": "AI drafts states and flows from the file. I review and sign off."
+        "texto": "Every delivery documents states and interactions, so the team can build without guessing.",
+        "ia": "AI drafts states and flows from the file, and I review and sign off on each one."
       }
     ]
   },
@@ -96,25 +96,25 @@
         "periodo": "2026 · now",
         "empresa": "Publicis Groupe",
         "resumo": "Sebrae's portal and app",
-        "detalhe": "A team of 15 designers. Design system governance, components and handoff for the portal and the app."
+        "detalhe": "On a team of 15 designers, I handle design system governance, components and handoff for the portal and the app."
       },
       {
         "periodo": "2025",
         "empresa": "Acerta Promotora",
         "resumo": "B2B2C app and web platform",
-        "detalhe": "An app with over 110,000 downloads. A web platform used by more than 4,000 people."
+        "detalhe": "An app with over 110,000 downloads and a web platform used by more than 4,000 people."
       },
       {
         "periodo": "2022 to 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system for an insurtech",
-        "detalhe": "The company's first design system. During that time, it raised US$1.5 million."
+        "detalhe": "I created the company's first design system, during a period in which it raised US$1.5 million."
       },
       {
         "periodo": "2022 to 2023",
         "empresa": "Ferreri · Angelus",
         "resumo": "Design system and handoff",
-        "detalhe": "Design system, responsive components and handoff between design and development."
+        "detalhe": "A design system with responsive components, plus the handoff between design and development."
       }
     ]
   },
