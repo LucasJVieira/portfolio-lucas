@@ -133,5 +133,16 @@ a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn
 .lg-sug button{background:#f2f2f2;color:#0e0e0e}
 @media (max-width:520px){.lg-sug{border-radius:16px;padding:12px;gap:8px}.lg-sug>span{flex:1 1 calc(100% - 32px);text-align:left}.lg-sug a,.lg-sug button{flex:1 1 0;justify-content:center;padding:0 10px;white-space:nowrap}}
 @media (prefers-reduced-motion:no-preference){.lg-sug:not([hidden]){animation:sobe var(--dur-reveal) var(--ease-out) both}}
-@media (max-width:640px){.pillw .lg-sel{display:none}}
+/* Seletor compacto (pílula ao rolar): um item só; hover/foco rola para a outra língua, clique troca. */
+.lg-um{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#ffffff;font-family:'JetBrains Mono Variable',monospace;font-size:12px;font-weight:500;letter-spacing:.04em;transition:background var(--dur-fast) var(--ease-standard)}
+.lg-um-rolo{display:inline-flex;flex-direction:column;height:20px;overflow:hidden}
+.lg-um-rolo>span{display:inline-flex;align-items:center;gap:6px;height:20px;flex:none;transition:transform var(--dur-base) var(--ease-standard)}
+.lg-um:hover .lg-um-rolo>span,.lg-um:focus-visible .lg-um-rolo>span{transform:translateY(-100%)}
+.lg-um:hover{background:rgba(255,255,255,.16)}
+.lg-um:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.lg-um-ic{display:none;opacity:.7}
+@media (hover:none){.lg-um-ic{display:block}}
+@media (prefers-reduced-motion:reduce){.lg-um-rolo>span{transition:none}}
 .escuro .cs-idx a{color:#878787}.escuro .cs-idx a:hover,.escuro .cs-idx a[aria-current="true"]{color:#ffffff}
+/* No celular a pílula já tem nome e contato: o seletor compacto vira só a bandeira (alvo de 44 px). */
+@media (max-width:640px){.lg-um{width:44px;padding:0;justify-content:center}.lg-um-cod,.lg-um .lg-um-ic{display:none!important}}

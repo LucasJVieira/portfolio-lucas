@@ -2,15 +2,35 @@
 // Seletor de língua (escolha do Lucas: S2, chave PT | EN). São links de verdade: levam à mesma página na outra língua.
 // Se a página ainda não existe na outra língua (case sem tradução), o link leva à home dela.
 // A escolha fica guardada (localStorage lv-lingua) só para a faixa de sugestão não insistir.
+// compacto (header em pílula, ao rolar): um item só, com a língua atual; no hover ou foco ela rola e mostra a outra,
+// e o clique troca. No toque aparece o ícone de troca ao lado.
 import Bandeira from './Bandeira.astro';
 import { linguas, linguaDe, rota, semLingua, traduz } from '../i18n/ui';
-interface Props { escuro?: boolean; temOutra?: boolean }
-const { escuro = true, temOutra = true } = Astro.props;
+interface Props { escuro?: boolean; temOutra?: boolean; compacto?: boolean }
+const { escuro = true, temOutra = true, compacto = false } = Astro.props;
 const atual = linguaDe(Astro.currentLocale);
 const base = semLingua(Astro.url.pathname);
 const t = traduz(atual);
+const outra = linguas.find((l) => l !== atual)!;
+const to = traduz(outra);
 ---
 
+{compacto ? (
+  <a
+    class="lg-um"
+    href={rota(outra, temOutra ? base : '/')}
+    hreflang={to('html.lang')}
+    data-lingua={outra}
+    aria-label={to('lingua.trocar')}
+    title={to('lingua.trocar')}
+  >
+    <span class="lg-um-rolo" aria-hidden="true">
+      <span><Bandeira lingua={atual} /><span class="lg-um-cod">{t('lingua.curto')}</span></span>
+      <span><Bandeira lingua={outra} /><span class="lg-um-cod">{to('lingua.curto')}</span></span>
+    </span>
+    <svg class="lg-um-ic" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h10l-3-3M13 10H3l3 3" /></svg>
+  </a>
+) : (
 <nav class={`lg-sel${escuro ? '' : ' claro'}`} aria-label={t('lingua.rotulo')}>
   {linguas.map((l) => (
     <a
@@ -27,9 +47,10 @@ const t = traduz(atual);
     </a>
   ))}
 </nav>
+)}
 
 <script>
-  document.querySelectorAll<HTMLAnchorElement>('.lg-sel a[data-lingua]').forEach((a) =>
+  document.querySelectorAll<HTMLAnchorElement>('.lg-sel a[data-lingua], a.lg-um').forEach((a) =>
     a.addEventListener('click', () => { try { localStorage.setItem('lv-lingua', a.dataset.lingua!); } catch {} }),
   );
 </script>
