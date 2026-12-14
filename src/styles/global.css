@@ -78,6 +78,7 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
    No hover do pai .capa-hover a imagem amplia e desfoca e o logo continua nítido. No toque fica o estado parado. */
 .capa{position:relative;overflow:hidden;border-radius:8px;background:#161616;isolation:isolate}
 .capa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--dur-capa) var(--ease-out),filter var(--dur-capa) var(--ease-out)}
+@media (max-width:840px){.capa-topo{aspect-ratio:16/9!important}}
 .capa-vl{position:absolute;inset:0;background:rgba(14,14,14,.42);transition:background-color var(--dur-capa) var(--ease-out)}
 .capa-lg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;transition:transform var(--dur-capa) var(--ease-out)}
 .capa-logo{display:block;max-width:60%;max-height:40%;background:#ffffff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
