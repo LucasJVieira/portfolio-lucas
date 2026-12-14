@@ -48,7 +48,7 @@
           "rotulo": "Desafio",
           "titulo": {
             "forte": "Uma paleta cheia de energia",
-            "suave": "que não podia custar a leitura."
+            "suave": "que não podia prejudicar a leitura."
           },
           "texto": "Cada linha de produto da Verde Campo tem cor própria, sobre os verdes e azuis da marca. O redesign precisava manter essa energia sem deixar texto e botões difíceis de ler.",
           "metrica": {}
@@ -82,7 +82,7 @@
         "value": {
           "rotulo": "Contraste",
           "titulo": "Contraste defendido com o cliente",
-          "texto": "Defendi com o cliente as escolhas de contraste: a paleta continua a da marca, mas texto e botões ficam legíveis.",
+          "texto": "Defendi com o cliente as escolhas de contraste, que mantêm a paleta da marca com texto e botões legíveis para todo mundo.",
           "alt": "[IMAGEM: Pares de cor de texto e fundo da paleta, com a escolha defendida · Figma Iterações sem tela pronta, montar a partir da paleta]",
           "etiquetas": [
             "Acessibilidade",
@@ -95,8 +95,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Receitas",
-          "titulo": "Receita como porta de entrada para o produto",
-          "texto": "A página de receitas lista os preparos com os produtos da marca. Cada receita leva de volta ao produto usado.",
+          "titulo": "Receitas que levam ao produto",
+          "texto": "A página de receitas lista preparos com os produtos da marca, e cada receita leva de volta ao produto usado.",
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem.webp",
           "alt": "Página de receitas da Verde Campo em um notebook e uma receita aberta no celular",
           "etiquetas": [

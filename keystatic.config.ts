@@ -83,7 +83,7 @@ const cases = (en: boolean) =>
       }),
       capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
       ...soPt(en, {
-        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Ver o site" na página do case.' }),
+        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Site no ar" na página do case.' }),
         publicada: fields.checkbox({
           label: 'Página do case publicada',
           description: 'Ligado: o card vira link para a página do case. Desligado: o card aparece sem link.',

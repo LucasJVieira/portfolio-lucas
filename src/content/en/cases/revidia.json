@@ -42,7 +42,7 @@
             "forte": "Revidia monetizes ads for publishers.",
             "suave": "Budgets were decided in spreadsheets."
           },
-          "texto": "Before any analysis, campaign managers pulled data by hand and worked out spend, profit and ROI. The dashboard was built to take that work out of the way of the decision."
+          "texto": "Before any analysis, campaign managers pulled data by hand to calculate spend, profit and ROI. The dashboard was built to remove that work and support decisions with the numbers already in place."
         }
       },
       {
@@ -57,10 +57,10 @@
         "value": {
           "rotulo": "Discovery",
           "titulo": {
-            "forte": "First, watch the spreadsheet in use.",
+            "forte": "First, follow the spreadsheet in use.",
             "suave": "Then, design."
           },
-          "texto": "I talked to the people making budget decisions every day. Each of them asked the same question: where to put more money and where to cut. That question became the dashboard's hierarchy."
+          "texto": "I talked to the people who made budget decisions every day and found the same question in all of them: where to invest more and where to cut. That question defined the dashboard's hierarchy."
         }
       },
       {
@@ -82,17 +82,17 @@
             {
               "rotulo": "Hierarchy",
               "titulo": "Spend, revenue and ROI at the top.",
-              "texto": "It's the first question anyone opening the dashboard asks. Budget distribution and ranking by niche come after."
+              "texto": "These numbers answer the first question of anyone who opens the dashboard. That is why budget distribution and niche ranking come after."
             },
             {
               "rotulo": "Scale",
               "titulo": "Edit the budget of many campaigns at once.",
-              "texto": "With this many campaigns, editing one by one didn't add up in time."
+              "texto": "With the volume of campaigns, editing them one by one took too long."
             },
             {
               "rotulo": "Themes",
               "titulo": "Light and dark from the first component.",
-              "texto": "Every component was born with both versions, so neither theme became an adaptation of the other."
+              "texto": "Every component was created in both versions, so neither theme would be an adaptation of the other."
             }
           ]
         }
@@ -102,7 +102,7 @@
         "value": {
           "rotulo": "Filters",
           "titulo": "Client and period always at hand",
-          "texto": "The whole dashboard answers to two filters: which client the data belongs to and which period. On mobile, each filter opens on its own screen.",
+          "texto": "The whole dashboard responds to two filters, client and period, and on mobile each one opens on its own screen.",
           "alt": "Dashboard with the client filter open and the period picker, on desktop and mobile",
           "etiquetas": [
             "Clients",
@@ -116,7 +116,7 @@
         "value": {
           "rotulo": "Report",
           "titulo": "The table that shows where the losses are",
-          "texto": "The ads report opens each campaign in expanded rows, with the numbers side by side. The overview report sums up the operation at a glance.",
+          "texto": "The ads report expands each campaign into rows with the numbers side by side, while the general report summarizes the whole operation on one screen.",
           "alt": "Revidia reports screen in the dark theme: investment, revenue and profit cards at the top and the ads-by-account table, with ROI indicators in green, red and orange",
           "etiquetas": [
             "Expanded table",
@@ -129,7 +129,7 @@
         "value": {
           "rotulo": "Bulk",
           "titulo": "Multi-select and bulk editing",
-          "texto": "The table supports multi-select. A floating bar gathers the actions and a panel edits the budget of several campaigns at once, on mobile too.",
+          "texto": "With multi-select, a floating bar groups the actions and a panel edits the budget of several campaigns at once, on mobile too.",
           "alt": "Revidia reports screen with rows selected in the table, the floating bulk action bar and the Edit budget panel open beside it",
           "etiquetas": [
             "Multi-select",
@@ -141,7 +141,7 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Alerts",
-          "titulo": "Notifications people set up themselves",
+          "titulo": "Alerts set up by the people who invest",
           "texto": "Instead of opening the dashboard to check, investors create alerts for the metrics that matter and get notified when something changes.",
           "alt": "Create a notification window open over the dimmed Revidia dashboard: senders, title and message filled in",
           "etiquetas": [
@@ -184,9 +184,9 @@
           "rotulo": "System",
           "titulo": {
             "forte": "A system before the brand,",
-            "suave": "so the product grows without redoing it."
+            "suave": "so the product can grow without rework."
           },
-          "texto": "Components documented with anatomy and spacing, and color scales for light and dark themes, on desktop and mobile. The metric card became the base of the whole dashboard."
+          "texto": "I documented the components with anatomy and spacing and created color scales for the light and dark themes, on desktop and mobile. The metric card became the foundation of the whole dashboard."
         }
       },
       {
@@ -211,7 +211,7 @@
             "forte": "A data dashboard is a decision dashboard.",
             "suave": "The right number beats many numbers."
           },
-          "texto": "Discovery showed the screen had to answer one question, not show everything. Cutting data mattered as much as choosing what stays."
+          "texto": "Discovery showed that the screen needed to answer one question, not display all the data. That is why deciding what to cut mattered as much as choosing what stays."
         }
       }
     ]

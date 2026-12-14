@@ -47,7 +47,7 @@
             "forte": "A Revidia monetiza anúncios para publishers.",
             "suave": "O orçamento era decidido em planilha."
           },
-          "texto": "Antes de qualquer análise, quem gerenciava as campanhas puxava dados à mão e calculava investimento, lucro e ROI. O painel nasceu para tirar esse trabalho do caminho da decisão.",
+          "texto": "Antes de qualquer análise, quem gerenciava as campanhas puxava dados à mão para calcular investimento, lucro e ROI. O painel foi criado para eliminar esse trabalho e entregar a decisão com os números prontos.",
           "metrica": {}
         }
       },
@@ -64,10 +64,10 @@
         "value": {
           "rotulo": "Discovery",
           "titulo": {
-            "forte": "Primeiro, ver a planilha sendo usada.",
+            "forte": "Primeiro, acompanhar a planilha em uso.",
             "suave": "Depois, desenhar."
           },
-          "texto": "Conversei com quem tomava decisão de orçamento todo dia. A pergunta de cada um era sempre a mesma: onde colocar mais dinheiro e onde cortar. Essa pergunta virou a hierarquia do painel.",
+          "texto": "Conversei com quem decidia orçamento todos os dias e encontrei a mesma pergunta em todos: onde investir mais e onde cortar. Essa pergunta definiu a hierarquia do painel.",
           "metrica": {}
         }
       },
@@ -91,17 +91,17 @@
             {
               "rotulo": "Hierarquia",
               "titulo": "Investimento, receita e ROI no topo.",
-              "texto": "É a primeira pergunta de quem abre o painel. Distribuição do orçamento e ranking por nicho vêm depois."
+              "texto": "Esses números respondem à primeira pergunta de quem abre o painel. Por isso, distribuição do orçamento e ranking por nicho vêm depois."
             },
             {
               "rotulo": "Escala",
               "titulo": "Editar o orçamento de várias campanhas de uma vez.",
-              "texto": "Com o volume de campanhas, editar uma por uma não fechava a conta do tempo."
+              "texto": "Com o volume de campanhas, editar uma por uma tomava tempo demais."
             },
             {
               "rotulo": "Temas",
               "titulo": "Claro e escuro desde o primeiro componente.",
-              "texto": "Cada componente nasceu com as duas versões, para nenhum tema virar adaptação do outro."
+              "texto": "Cada componente foi criado com as duas versões, para que nenhum tema fosse uma adaptação do outro."
             }
           ]
         }
@@ -111,7 +111,7 @@
         "value": {
           "rotulo": "Filtros",
           "titulo": "Cliente e período sempre à mão",
-          "texto": "Todo o painel responde a dois filtros: de qual cliente são os dados e de qual período. No celular, cada filtro abre em tela própria.",
+          "texto": "Todo o painel responde a dois filtros, cliente e período, e no celular cada um abre em tela própria.",
           "imagem": "../../assets/cases/revidia/03-filtros.webp",
           "alt": "Dashboard da Revidia no desktop com o filtro de clientes aberto e, abaixo, com o seletor de período; ao lado, as duas janelas no celular, cada uma em tela própria",
           "etiquetas": [
@@ -127,7 +127,7 @@
         "value": {
           "rotulo": "Relatório",
           "titulo": "A tabela que mostra onde está o prejuízo",
-          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação num olhar.",
+          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado, enquanto o relatório geral resume a operação inteira em uma tela.",
           "imagem": "../../assets/cases/revidia/04-relatorios.webp",
           "alt": "Tela de relatórios da Revidia no tema escuro: cards de investimento, receita e lucro no topo e a tabela de anúncios por conta, com indicadores de ROI em verde, vermelho e laranja",
           "etiquetas": [
@@ -142,7 +142,7 @@
         "value": {
           "rotulo": "Lote",
           "titulo": "Seleção múltipla e edição em lote",
-          "texto": "A tabela aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
+          "texto": "Com a seleção múltipla, uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
           "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
           "alt": "Tela de relatórios da Revidia com linhas selecionadas na tabela, a barra flutuante de ações em lote e o painel Editar orçamento aberto ao lado",
           "etiquetas": [
@@ -156,7 +156,7 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Alertas",
-          "titulo": "Notificações que a pessoa mesma configura",
+          "titulo": "Alertas configurados por quem investe",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
           "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
           "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: remetentes, título e mensagem preenchidos",
@@ -205,9 +205,9 @@
           "rotulo": "Sistema",
           "titulo": {
             "forte": "Um sistema antes da marca,",
-            "suave": "para o produto crescer sem refazer."
+            "suave": "para o produto crescer sem retrabalho."
           },
-          "texto": "Componentes documentados com anatomia e espaçamento, e escalas de cor para os temas claro e escuro, no desktop e no mobile. O card de métrica virou a base de todo o painel.",
+          "texto": "Documentei os componentes com anatomia e espaçamento e criei escalas de cor para os temas claro e escuro, no desktop e no mobile. O card de métrica se tornou a base de todo o painel.",
           "metrica": {}
         }
       },
@@ -235,7 +235,7 @@
             "forte": "Painel de dados é painel de decisão.",
             "suave": "O número certo vale mais que muitos números."
           },
-          "texto": "O discovery mostrou que a tela precisava responder uma pergunta, não mostrar tudo. Cortar dado foi tão importante quanto escolher o que fica.",
+          "texto": "O discovery mostrou que a tela precisava responder a uma pergunta, e não exibir todos os dados. Por isso, decidir o que cortar foi tão importante quanto escolher o que fica.",
           "metrica": {}
         }
       }
