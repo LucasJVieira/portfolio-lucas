@@ -128,7 +128,7 @@
           "titulo": "A tabela que mostra onde está o prejuízo",
           "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação num olhar.",
           "imagem": "../../assets/cases/revidia/04-relatorios.webp",
-          "alt": "Relatório de anúncios da Revidia com a tabela expandida, e o relatório geral ao fundo",
+          "alt": "Tabela do relatório de anúncios da Revidia: valores por campanha, indicadores de ROI em verde, vermelho e laranja e a linha em foco",
           "etiquetas": [
             "Tabela expandida",
             "Relatório geral"
@@ -143,7 +143,7 @@
           "titulo": "Seleção múltipla e edição em lote",
           "texto": "A tabela aceita seleção múltipla. Uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
           "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
-          "alt": "Relatório da Revidia com campanhas selecionadas, barra de ações em lote e painel de edição de orçamento",
+          "alt": "Linhas selecionadas da tabela da Revidia, os totais e a barra flutuante de ações em lote, com Editar orçamento e Alterar status",
           "etiquetas": [
             "Seleção múltipla",
             "Ações em lote"
@@ -158,7 +158,7 @@
           "titulo": "Notificações que a pessoa mesma configura",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
           "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
-          "alt": "Janela de criar notificação preenchida sobre o dashboard da Revidia",
+          "alt": "Janela Criar uma notificação da Revidia, com destinatários, assunto e mensagem preenchidos",
           "etiquetas": [
             "Criar alerta",
             "Métricas"
@@ -173,7 +173,7 @@
           "titulo": "Uma visão para o cliente, outra para quem administra",
           "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
           "imagem": "../../assets/cases/revidia/07-visoes.webp",
-          "alt": "Três telas da Revidia no tema claro: dashboard do cliente, estado vazio e gerenciamento de contas",
+          "alt": "Estado vazio do cliente, com o botão Vincular contas, ao lado da gaveta de gerenciamento de sites de uma conta",
           "etiquetas": [
             "Cliente",
             "Administrador",
@@ -188,11 +188,11 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/08-login-cadastro.webp",
-              "alt": "Telas de login e cadastro da Revidia"
+              "alt": "Telas de login e de cadastro da Revidia no tema escuro, com os campos e as regras de senha"
             },
             {
               "imagem": "../../assets/cases/revidia/09-integracao.webp",
-              "alt": "Tela de perfil da Revidia com a janela de adicionar integração"
+              "alt": "Janela Adicionar integração da Revidia, com o campo do código e os botões Cancelar e Adicionar"
             }
           ],
           "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."

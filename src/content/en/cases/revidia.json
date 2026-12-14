@@ -117,7 +117,7 @@
           "rotulo": "Report",
           "titulo": "The table that shows where the losses are",
           "texto": "The ads report opens each campaign in expanded rows, with the numbers side by side. The overview report sums up the operation at a glance.",
-          "alt": "Revidia ads report with the expanded table, and the overview report behind it",
+          "alt": "Revidia ads report table: values per campaign, ROI indicators in green, red and orange, and the focused row",
           "etiquetas": [
             "Expanded table",
             "Overview report"
@@ -130,7 +130,7 @@
           "rotulo": "Bulk",
           "titulo": "Multi-select and bulk editing",
           "texto": "The table supports multi-select. A floating bar gathers the actions and a panel edits the budget of several campaigns at once, on mobile too.",
-          "alt": "Revidia report with selected campaigns, bulk action bar and budget editing panel",
+          "alt": "Selected rows of the Revidia table, the totals and the floating bulk action bar, with Edit budget and Change status",
           "etiquetas": [
             "Multi-select",
             "Bulk actions"
@@ -143,7 +143,7 @@
           "rotulo": "Alerts",
           "titulo": "Notifications people set up themselves",
           "texto": "Instead of opening the dashboard to check, investors create alerts for the metrics that matter and get notified when something changes.",
-          "alt": "Create notification window filled in over the Revidia dashboard",
+          "alt": "Revidia Create a notification window, with recipients, subject and message filled in",
           "etiquetas": [
             "Create alert",
             "Metrics"
@@ -156,7 +156,7 @@
           "rotulo": "Views",
           "titulo": "One view for the client, another for the admin",
           "texto": "Clients see their own performance, with an empty state for when there's no data yet. Admins follow every account and manage access in a side drawer.",
-          "alt": "Three Revidia screens in light theme: client dashboard, empty state and account management",
+          "alt": "Client empty state with the Link accounts button, next to the side drawer for managing an account's sites",
           "etiquetas": [
             "Client",
             "Admin",
@@ -169,10 +169,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "Revidia login and sign-up screens"
+              "alt": "Revidia login and sign-up screens in the dark theme, with the fields and password rules"
             },
             {
-              "alt": "Revidia profile screen with the add integration window"
+              "alt": "Revidia Add integration window, with the code field and the Cancel and Add buttons"
             }
           ],
           "legenda": "Login, sign-up and settings use the same components as the dashboard."
