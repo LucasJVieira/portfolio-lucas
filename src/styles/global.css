@@ -129,8 +129,42 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
   .cs-feat-rot,.cs-feat-tit,.cs-feat-p,.cs-feat-tags{grid-column:1;grid-row:auto}
   .cs-feat-rot{margin-top:8px}
 }
-.cs-idx a{display:flex;align-items:center;gap:10px;padding:8px 0;color:#6b6b6b;transition:color var(--dur-fast)}.cs-idx a:hover,.cs-idx a[aria-current="true"]{color:#0e0e0e}
-.cs-idx a[aria-current="true"]::before{content:"";flex:none;width:8px;height:8px;background:#0066ff}
+/* Índice lateral dos cases. O marcador é um elemento só, que anda até o item ativo (--y, --h vêm do script).
+   a = quadrado desliza; b = traço no trilho estica e encolhe (padrão); c = trilho que enche com a leitura. */
+.cs-idx{--mk-ease:cubic-bezier(.65,0,.35,1)}
+.idx-lista{position:relative;padding-left:20px}
+.cs-idx a{display:block;padding:8px 0;color:#6b6b6b;transition:color 360ms var(--ease-standard),transform 480ms var(--ease-out)}
+.cs-idx a:hover,.cs-idx a[aria-current="true"]{color:#0e0e0e}
+.idx-mk,.idx-trilho{position:absolute;left:0;pointer-events:none}
+.idx-mk{top:0;width:8px;height:8px;background:#0066ff;opacity:0}
+.idx-trilho{top:8px;bottom:8px;width:2px;display:none}
+.idx-fio{position:absolute;left:0;top:0;width:100%;height:var(--fio,0px);background:#0066ff;border-radius:2px}
+.cs-idx.pronto .idx-mk,.cs-idx.pronto .idx-fio{transition-property:transform,top,height,clip-path,opacity}
+/* a: quadrado desliza até o item; o texto entra 4px */
+.cs-idx[data-idx="a"] .idx-mk{opacity:1;transform:translateY(calc(var(--y,0px) + var(--h,36px)/2 - 4px))}
+.cs-idx.pronto[data-idx="a"] .idx-mk{transition-duration:560ms;transition-timing-function:var(--ease-out)}
+.cs-idx[data-idx="a"] a[aria-current="true"]{transform:translateX(4px)}
+/* b: trilho cinza + traço azul que estica (ponta da frente sai antes) */
+.cs-idx[data-idx="b"] .idx-trilho{display:block;top:0;bottom:0;background:rgba(14,14,14,.08);border-radius:2px}
+.cs-idx[data-idx="b"] .idx-fio{display:none}
+.cs-idx[data-idx="b"] .idx-mk{opacity:1;width:2px;height:auto;top:var(--y,0px);bottom:calc(100% - var(--y,0px) - var(--h,36px));border-radius:2px}
+.cs-idx.pronto[data-idx="b"] .idx-mk{transition:top 420ms var(--mk-ease) var(--d-top,0ms),bottom 420ms var(--mk-ease) var(--d-bot,0ms)}
+.cs-idx[data-idx="b"] a[aria-current="true"]{transform:translateX(6px)}
+/* c: trilho que enche com a leitura; itens lidos ficam um tom mais escuros, ponto no ativo */
+.cs-idx[data-idx="c"] .idx-trilho{display:block;left:3px;background:rgba(14,14,14,.08);border-radius:2px}
+.cs-idx[data-idx="c"] .idx-fio{top:-8px}
+.cs-idx[data-idx="c"] .idx-mk{opacity:1;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #f2f2f2;transform:translateY(calc(var(--y,0px) + var(--h,36px)/2 - 4px))}
+.cs-idx.pronto[data-idx="c"] .idx-mk{transition-duration:480ms;transition-timing-function:var(--ease-out)}
+.cs-idx.pronto[data-idx="c"] .idx-fio{transition-duration:400ms;transition-timing-function:var(--ease-out)}
+.cs-idx[data-idx="c"] a.lido{color:#3d3d3d}
+.escuro .cs-idx[data-idx="b"] .idx-trilho,.escuro .cs-idx[data-idx="c"] .idx-trilho{background:rgba(255,255,255,.12)}
+.escuro .cs-idx[data-idx="c"] .idx-mk{box-shadow:0 0 0 4px #0e0e0e}
+.escuro .cs-idx[data-idx="c"] a.lido{color:#c4c4c4}
+@media (prefers-reduced-motion:reduce){.cs-idx a,.cs-idx .idx-mk,.cs-idx .idx-fio{transition:none!important}.cs-idx a[aria-current="true"]{transform:none}}
+.idx-lab{position:fixed;left:16px;bottom:16px;z-index:200;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:#0e0e0e;color:#fff;font:500 12px/1 var(--font-mono,monospace);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.idx-lab span{margin-right:6px;opacity:.7}
+.idx-lab button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.idx-lab button.on{background:#0066ff}
 .cs-idx{position:sticky;top:96px}
 @media (max-width:900px){.cs-aside{display:none}}
 .cs-alvo{scroll-margin-top:96px}
