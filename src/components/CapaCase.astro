@@ -17,21 +17,25 @@ interface Props {
   sizes?: string;
   eager?: boolean;
   zoom?: boolean;
+  /** Topo da página do case: só a imagem, sem véu nem logo (o título já diz de quem é), e 3:4 no celular. */
+  limpa?: boolean;
+  /** Com limpa: que parte da largura aparece no recorte 3:4 do celular (0 a 100). */
+  foco?: number;
 }
-const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 840px) calc(89vw - 32px), (max-width: 1520px) 55vw, 830px', eager = false } = Astro.props;
+const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 840px) calc(89vw - 32px), (max-width: 1520px) 55vw, 830px', eager = false, limpa = false, foco = 50 } = Astro.props;
 const proporcao = logo ? `${logo.width} / ${logo.height}` : '';
 // Logos mais quadrados ganham menos largura, para todos terem peso visual parecido sobre a capa.
 const fator = logo ? Math.min(1, Math.sqrt(logo.width / logo.height / 3.2)).toFixed(2) : '1';
 ---
 
-<div class="capa" style={`aspect-ratio: ${ratio}`}>
+<div class:list={['capa', { 'capa-topo': limpa }]} style={`aspect-ratio: ${ratio}${limpa ? `; --foco: ${foco}%` : ''}`}>
   <Image class="capa-img" src={capa} alt={alt} widths={[480, 640, 800, 1000, 1280, 1600, 2000, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
-  <span class="capa-vl" aria-hidden="true"></span>
-  <div class="capa-lg">
+  {!limpa && <span class="capa-vl" aria-hidden="true"></span>}
+  {!limpa && <div class="capa-lg">
     {logo ? (
       <span class="capa-logo" role="img" aria-label={cliente} style={`--m: url(${logo.src}); width: calc(${largura} * ${fator}); aspect-ratio: ${proporcao}`}></span>
     ) : (
       <span class="capa-nome" aria-hidden="true">{cliente}</span>
     )}
-  </div>
+  </div>}
 </div>

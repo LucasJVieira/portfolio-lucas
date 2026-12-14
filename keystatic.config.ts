@@ -35,6 +35,8 @@ const imagemCase = (label: string, descricao?: string) =>
 // O que fica de fora vem do português. Listas (seções, depoimentos, hábitos...) casam item a item, na mesma ordem.
 const soPt = <T extends Record<string, unknown>>(en: boolean, campos: T) => (en ? ({} as Partial<T>) : campos);
 const EN = ' (EN)';
+// No celular toda imagem de case fica em 3:4. Sem versão própria, a imagem é recortada: o foco diz onde.
+const FOCO = fields.integer({ label: 'Foco no celular (0 a 100)', description: 'Sem imagem própria do celular, a imagem é recortada em 3:4. 0 mostra a ponta esquerda, 50 o centro, 100 a ponta direita.', defaultValue: 50, validation: { min: 0, max: 100 } });
 
 const cases = (en: boolean) =>
   collection({
@@ -83,6 +85,7 @@ const cases = (en: boolean) =>
       }),
       capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
       ...soPt(en, {
+        capaFoco: fields.integer({ label: 'Foco da capa no celular (0 a 100)', description: 'No topo da página do case, no celular, a capa é recortada em 3:4. 0 mostra a ponta esquerda, 50 o centro, 100 a ponta direita.', defaultValue: 50, validation: { min: 0, max: 100 } }),
         site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Site no ar" na página do case.' }),
         publicada: fields.checkbox({
           label: 'Página do case publicada',
@@ -129,7 +132,7 @@ const cases = (en: boolean) =>
                 label: 'Imagem',
                 itemLabel: (p) => `Imagem: ${p.fields.alt.value}`,
                 schema: fields.object({
-                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
+                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas, em 3:4 (1500 x 2000), com uma peça em foco e o texto grande. Vazio usa a imagem de cima recortada em 3:4.'), foco: FOCO }),
                   alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                   legenda: fields.text({ label: 'Legenda', description: 'Opcional. Uma linha embaixo da imagem.' }),
                 }),
@@ -140,7 +143,7 @@ const cases = (en: boolean) =>
                 schema: fields.object({
                   imagens: fields.array(
                     fields.object({
-                      ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
+                      ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas, em 3:4 (1500 x 2000), com uma peça em foco e o texto grande. Vazio usa a imagem de cima recortada em 3:4.'), foco: FOCO }),
                       alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                     }),
                     { label: 'Imagens', description: en ? 'Uma descrição por imagem, na mesma ordem do português.' : 'Duas por linha; uma sozinha ocupa a largura toda.', itemLabel: (p) => p.fields.alt.value || 'Imagem' },
@@ -155,7 +158,7 @@ const cases = (en: boolean) =>
                   rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
                   titulo: fields.text({ label: 'Título', description: 'Até 60 caracteres.', validation: { length: { max: 60 } } }),
                   texto: fields.text({ label: 'Texto', description: 'Até 220 caracteres. Fica embaixo da imagem, ao lado do título.', multiline: true, validation: { length: { max: 220 } } }),
-                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
+                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas, em 3:4 (1500 x 2000), com uma peça em foco e o texto grande. Vazio usa a imagem de cima recortada em 3:4.'), foco: FOCO }),
                   alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                   etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Até 3. Ex.: 1920, 1440, 390.', itemLabel: (p) => p.value, validation: { length: { max: 3 } } }),
                   ...soPt(en, {

@@ -47,7 +47,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     const v = s.value;
     return v.imagem ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-        <Midia src={v.imagem} celular={v.imagemCelular} alt={v.alt} sizes={larg} />
+        <Midia src={v.imagem} celular={v.imagemCelular} foco={v.foco} alt={v.alt} sizes={larg} />
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
     ) : null;
@@ -58,7 +58,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     return imgs.length ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
         <div style={`display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${imgs.length > 1 ? '400px' : '100%'}), 1fr)); gap: 16px`}>
-          {imgs.map((x) => <Midia src={x.imagem!} celular={x.imagemCelular} alt={x.alt} sizes={imgs.length > 1 ? '(max-width: 900px) 89vw, 45vw' : larg} />)}
+          {imgs.map((x) => <Midia src={x.imagem!} celular={x.imagemCelular} foco={x.foco} alt={x.alt} sizes={imgs.length > 1 ? '(max-width: 900px) 89vw, 45vw' : larg} />)}
         </div>
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
@@ -75,7 +75,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
           {v.texto && <p class="t-sm cs-feat-p" style={`color: ${cor.texto}`}>{v.texto}</p>}
           {v.etiquetas.length > 0 && <div class="cs-feat-tags">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
         </div>
-        {v.imagem && <Midia classe="cs-feat-img" src={v.imagem} celular={v.imagemCelular} alt={v.alt} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} />}
+        {v.imagem && <Midia classe="cs-feat-img" src={v.imagem} celular={v.imagemCelular} foco={v.foco} alt={v.alt} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} />}
       </section>
     );
   }

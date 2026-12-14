@@ -19,6 +19,7 @@ const cases = defineCollection({
       capa: image().optional(),
       logo: image().optional(),
       capaAlt: texto,
+      capaFoco: z.number().int().min(0).max(100).default(50),
       site: texto,
       publicada: z.boolean().default(false),
       pagina: z.object({
@@ -41,11 +42,11 @@ const cases = defineCollection({
               }),
               z.object({
                 discriminant: z.literal('imagem'),
-                value: z.object({ imagem: image().optional(), imagemCelular: image().optional(), alt: texto, legenda: texto }),
+                value: z.object({ imagem: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto, legenda: texto }),
               }),
               z.object({
                 discriminant: z.literal('galeria'),
-                value: z.object({ imagens: z.array(z.object({ imagem: image().optional(), imagemCelular: image().optional(), alt: texto })).default([]), legenda: texto }),
+                value: z.object({ imagens: z.array(z.object({ imagem: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto })).default([]), legenda: texto }),
               }),
               z.object({
                 discriminant: z.literal('feature'),
@@ -55,6 +56,7 @@ const cases = defineCollection({
                   texto: texto,
                   imagem: image().optional(),
                   imagemCelular: image().optional(),
+                  foco: z.number().int().min(0).max(100).default(50),
                   alt: texto,
                   etiquetas: z.array(z.string()).default([]),
                   lado: z.enum(['direita', 'esquerda']).default('direita'),
