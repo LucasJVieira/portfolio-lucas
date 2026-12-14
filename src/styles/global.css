@@ -149,38 +149,22 @@ a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn
 
 /* ---------- Sobre mim (src/components/Sobre.astro): arranjos a, b, c em teste (?lab) ---------- */
 .sb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.8vw,40px)}
-.sb-g img{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px}
-.sb-ret{grid-column:1;aspect-ratio:4/5;max-height:560px}
-.sb-txt{grid-column:2/4;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px;padding:clamp(24px,2.8vw,40px);border-radius:12px;background:#ffffff}
-.sb-p{display:flex;flex-direction:column;gap:12px;max-width:560px;color:#525252}
-.sb-fotos{display:grid;gap:clamp(16px,2.8vw,40px);min-width:0}
-.sb-fotos img{height:100%;min-height:0}
-.sb-ficha,.sb-ficha-in{margin:0;display:flex;gap:24px}
-.sb-ficha div,.sb-ficha-in div{display:flex;flex-direction:column;gap:4px}
-.sb-ficha dt,.sb-ficha-in dt{color:#5e5e5e}
-.sb-ficha{flex-direction:column;justify-content:space-between;padding:clamp(24px,2.8vw,40px);border-radius:12px;background:#ffffff}
-.sb-ficha-in{display:none}
-/* a: conserto. Foto pessoal quadrada (1/3) ao lado da ficha (2/3). */
-.sb[data-sobre=a] .sb-fotos{grid-column:1}
-.sb[data-sobre=a] .sb-fotos img{aspect-ratio:1/1}
-.sb[data-sobre=a] .sb-ficha{grid-column:2/4}
-/* b: faixa. Ficha em linha dentro do card de texto; fotos numa faixa larga. */
-.sb[data-sobre=b] .sb-ficha{display:none}
-.sb[data-sobre=b] .sb-ficha-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));width:100%;padding-top:20px;margin-top:8px}
-.sb[data-sobre=b] .sb-fotos{grid-column:1/4;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.sb[data-sobre=b] .sb-fotos img{aspect-ratio:4/5;max-height:560px}
-.sb[data-sobre=b] .sb-fotos[data-n="1"] img{aspect-ratio:21/9;object-position:50% 35%}
-/* c: destaque. Foto pessoal larga (2/3) com a ficha ao lado, mesma altura. */
-.sb[data-sobre=c] .sb-fotos{grid-column:1/3}
-.sb[data-sobre=c] .sb-fotos img{aspect-ratio:16/10;object-position:50% 35%}
-.sb[data-sobre=c] .sb-ficha{grid-column:3}
+.sb-g img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.sb-ret{grid-column:1;min-height:100%;aspect-ratio:4/5;object-position:50% 20%}
+.sb-txt{grid-column:2/4;display:flex;flex-direction:column;align-items:flex-start;gap:28px;padding:clamp(24px,2.8vw,40px);border-radius:12px;background:#ffffff}
+.sb-txt>:last-child{margin-top:auto}
+.sb-p{display:flex;flex-direction:column;gap:12px;max-width:600px;color:#525252}
+.sb-fotos{grid-column:1/3;min-width:0}
+.sb-fotos img{aspect-ratio:16/9;object-position:50% 35%}
+.sb-ficha{grid-column:1/-1;margin:0;display:flex;flex-wrap:wrap;gap:24px 48px;padding:clamp(24px,2.8vw,40px);border-radius:12px;background:#ffffff}
+.sb-fotos~.sb-ficha{grid-column:3;flex-direction:column;flex-wrap:nowrap;justify-content:space-between}
+.sb-ficha div{display:flex;flex-direction:column;gap:4px}
+.sb-ficha dt{color:#5e5e5e}
+.sb-fotos~.sb-ficha dd{font-size:clamp(1.125rem,.9rem + .45vw,1.5rem);line-height:1.3}
 @media (max-width:780px){
   .sb-g{grid-template-columns:minmax(0,1fr)}
-  .sb-ret,.sb-txt,.sb[data-sobre] .sb-fotos,.sb[data-sobre] .sb-ficha{grid-column:1/-1}
-  .sb[data-sobre] .sb-fotos img{aspect-ratio:4/5;max-height:520px}
-  .sb[data-sobre=a] .sb-fotos img{aspect-ratio:1/1}
-  .sb[data-sobre=a] .sb-ficha,.sb[data-sobre=c] .sb-ficha{gap:20px}
+  .sb-ret,.sb-txt,.sb-fotos,.sb-fotos~.sb-ficha{grid-column:1/-1}
+  .sb-ret{aspect-ratio:4/5;min-height:0}
+  .sb-fotos img{aspect-ratio:4/5;max-height:520px}
+  .sb-fotos~.sb-ficha{gap:20px}
 }
-.sb-lab{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#0e0e0e;color:#ffffff;font:500 12px/1 'JetBrains Mono Variable',monospace}
-.sb-lab button{width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#ffffff;font:inherit;cursor:pointer}
-.sb-lab button[aria-pressed=true]{background:#0066ff}

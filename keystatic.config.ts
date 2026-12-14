@@ -6,11 +6,19 @@ import { config, collection, singleton, fields } from '@keystatic/core';
 const REPO = 'LucasJVieira/portfolio-lucas';
 
 // Título em dois tons: a primeira parte em preto, a segunda em cinza.
-const titulo = (label: string, descricao?: string) =>
+const titulo = (label: string, descricao?: string, max?: { forte: number; suave: number }) =>
   fields.object(
     {
-      forte: fields.text({ label: `${label}: parte em destaque`, validation: { isRequired: true } }),
-      suave: fields.text({ label: `${label}: parte em cinza`, description: 'Opcional. Aparece em cinza logo depois.' }),
+      forte: fields.text({
+        label: `${label}: parte em destaque`,
+        description: max ? `Até ${max.forte} caracteres.` : undefined,
+        validation: { isRequired: true, length: max ? { max: max.forte } : undefined },
+      }),
+      suave: fields.text({
+        label: `${label}: parte em cinza`,
+        description: `Opcional. Aparece em cinza logo depois.${max ? ` Até ${max.suave} caracteres.` : ''}`,
+        validation: max ? { length: { max: max.suave } } : undefined,
+      }),
     },
     { label, description: descricao, layout: [6, 6] },
   );
@@ -380,9 +388,16 @@ function sobre(en: boolean) {
             validation: { isRequired: true },
           }),
         }),
-        titulo: titulo('Título'),
-        texto: fields.text({ label: 'Texto', multiline: true }),
-        foraDoTrabalho: fields.text({ label: 'Fora do trabalho', description: 'Uma linha. Vazio não aparece.' }),
+        // Limites medidos no arranjo do Sobre (dez/2026): acima deles o card de texto fica bem mais alto que o retrato
+        // e a ficha quebra em três linhas na coluna estreita. Ver src/components/Sobre.astro.
+        titulo: titulo('Título', undefined, { forte: 40, suave: 45 }),
+        texto: fields.text({
+          label: 'Texto',
+          description: 'Até 450 caracteres. Linha em branco separa parágrafos (no máximo 2).',
+          multiline: true,
+          validation: { length: { max: 450 } },
+        }),
+        foraDoTrabalho: fields.text({ label: 'Fora do trabalho', description: 'Uma linha, até 80 caracteres. Vazio não aparece.', validation: { length: { max: 80 } } }),
         fotos: fields.array(
           fields.object({
             ...soPt(en, {
@@ -393,13 +408,18 @@ function sobre(en: boolean) {
                 validation: { isRequired: true },
               }),
             }),
-            alt: fields.text({ label: 'Descrição da foto (acessibilidade)' }),
+            alt: fields.text({ label: 'Descrição da foto (acessibilidade)', description: 'Até 125 caracteres.', validation: { length: { max: 125 } } }),
           }),
-          { label: 'Fotos pessoais', description: 'Quadradas. Aparecem ao lado do bloco de base e idiomas.', itemLabel: (p) => p.fields.alt.value || 'Foto' },
+          {
+            label: 'Foto pessoal',
+            description: 'Uma foto, mostrada larga (16:9) ao lado do bloco de base e idiomas. Horizontal, de preferência.',
+            itemLabel: (p) => p.fields.alt.value || 'Foto',
+            validation: { length: { max: 1 } },
+          },
         ),
-        base: fields.text({ label: 'Base' }),
-        modelo: fields.text({ label: 'Modelo de trabalho' }),
-        idiomas: fields.text({ label: 'Idiomas' }),
+        base: fields.text({ label: 'Base', description: 'Até 36 caracteres.', validation: { length: { max: 36 } } }),
+        modelo: fields.text({ label: 'Modelo de trabalho', description: 'Até 36 caracteres.', validation: { length: { max: 36 } } }),
+        idiomas: fields.text({ label: 'Idiomas', description: 'Até 36 caracteres.', validation: { length: { max: 36 } } }),
         ...soPt(en, {
           email: fields.text({ label: 'E-mail' }),
           linkedin: fields.url({ label: 'LinkedIn', description: 'Vazio não aparece.' }),
