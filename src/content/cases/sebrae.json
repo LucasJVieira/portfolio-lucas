@@ -12,7 +12,7 @@
     "descricao": "Case Sebrae: governança do design system do portal e do app, da medição do código ao handoff.",
     "titulo": {
       "forte": "Sebrae.",
-      "suave": "Um design system que chega ao código"
+      "suave": "O maior apoio a pequenos negócios do Brasil"
     },
     "ficha": [
       {
@@ -129,7 +129,7 @@
         }
       }
     ],
-    "intro": "Entrei no portal em abril de 2026 e assumi o app em setembro. O sistema já existia. Meu trabalho é fazer ele chegar ao código.",
+    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Na Publicis, cuido do design system dos dois: catalogamos 109 componentes para unificar e medi a linha de base, só 1,7% do código novo usava os tokens.",
     "escopo": [
       "Design system",
       "Componentes",
