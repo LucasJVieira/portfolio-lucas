@@ -1,21 +1,27 @@
 ---
-// Imagem de conteúdo do case. Com "Imagem no celular" (vertical, 4:5 ou 3:4), o navegador troca sozinho
-// até 780 px de largura (<picture>, direção de arte). O zoom abre sempre a imagem grande original.
+// Imagem de conteúdo do case. No celular (até 780 px) toda imagem fica, no mínimo, em 3:4 de altura.
+// Com "Imagem no celular" (vertical, 3:4 ou mais alta), o navegador troca sozinho (<picture>, direção de arte).
+// Sem ela, a imagem grande é recortada em 3:4; "foco" (0 a 100) diz que parte da largura aparece.
+// O zoom abre sempre a imagem grande original.
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { src: ImageMetadata; celular?: ImageMetadata; alt: string; sizes: string; classe?: string }
-const { src, celular, alt, sizes, classe = '' } = Astro.props;
+interface Props { src: ImageMetadata; celular?: ImageMetadata; foco?: number; alt: string; sizes: string; classe?: string }
+const { src, celular, foco = 50, alt, sizes, classe = '' } = Astro.props;
 const widths = [480, 720, 960, 1280, 1600, 2000, 2400, 2880, 3840];
 const mob = celular
   ? await getImage({ src: celular, widths: [480, 720, 960, 1280, 1600].filter((w) => w <= celular.width), sizes: '89vw', quality: 95, format: 'webp' })
   : null;
+// Recorta no celular só o que é mais baixo que 3:4.
+const recorta = !celular && src.height / src.width < 4 / 3;
+const cls = `cs-fig zoom ${recorta ? 'cel34' : ''} ${classe}`;
+const estilo = recorta ? `--foco: ${foco}%` : undefined;
 ---
 
 {mob ? (
   <picture>
     <source media="(max-width: 780px)" srcset={mob.srcSet.attribute} sizes="89vw" width={celular!.width} height={celular!.height} />
-    <Image class={`cs-fig zoom ${classe}`} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} />
+    <Image class={cls} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} />
   </picture>
 ) : (
-  <Image class={`cs-fig zoom ${classe}`} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} />
+  <Image class={cls} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} style={estilo} />
 )}
