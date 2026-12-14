@@ -102,3 +102,18 @@ medir();
 
 // 5. Grade do hero
 if (document.querySelector('lv-hero-grade')) import('./hero-grade');
+
+// Laboratório do menu no celular (?lab): a pílula flutuante, b barra encostada, c sempre à mão.
+if (pill && new URLSearchParams(location.search).has('lab')) {
+  const caixa = document.createElement('div');
+  caixa.className = 'barra-lab';
+  caixa.innerHTML = '<span>Menu</span>' + ['a', 'b', 'c'].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join('');
+  const usar = (v: string) => {
+    pill.dataset.barra = v;
+    caixa.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+    localStorage.setItem('lv-lab-barra', v);
+  };
+  caixa.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) usar(b.dataset.v!); });
+  document.body.append(caixa);
+  usar(localStorage.getItem('lv-lab-barra') || 'a');
+}
