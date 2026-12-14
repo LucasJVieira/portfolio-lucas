@@ -237,3 +237,16 @@ a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn
   .sb-car .car-seta{opacity:1;transform:none}
 }
 @media (max-width:780px){.sb-car{aspect-ratio:4/5}}
+
+/* ---------- Página inteira (bloco "pagina" dos cases): tira desktop + celular, cortada, com "Mostrar página inteira" ---------- */
+.cs-pg{display:flex;flex-direction:column;gap:20px}
+.cs-pg-tira{--alto:clamp(520px,78vh,820px);position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,2.8vw,40px);align-items:start;max-height:var(--alto);overflow:hidden;transition:max-height 900ms var(--ease-out)}
+.cs-pg-tira::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--pg-fundo,#f2f2f2));transition:opacity var(--dur-base)}
+.escuro .cs-pg-tira{--pg-fundo:#0e0e0e}
+.cs-pg[data-aberto="true"] .cs-pg-tira::after{opacity:0}
+.cs-pg-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cs-pg-col img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.08)}
+.cs-pg-cel img{border-radius:20px}
+.cs-pg-pe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+@media (max-width:780px){.cs-pg-tira{grid-template-columns:minmax(0,1fr);--alto:min(140vw,760px)}.cs-pg-desk{display:none}.cs-pg-cel{max-width:420px;margin:0 auto;width:100%}}
+@media (prefers-reduced-motion:reduce){.cs-pg-tira{transition:none}}

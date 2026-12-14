@@ -186,6 +186,19 @@ const cases = (en: boolean) =>
                   ),
                 }),
               },
+              pagina: {
+                label: 'Página inteira (site no desktop e no celular)',
+                itemLabel: (p) => `Página inteira: ${p.fields.rotulo.value || p.fields.alt.value}`,
+                schema: fields.object({
+                  rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: O site inteiro. Também entra no índice.' }),
+                  ...soPt(en, {
+                    desktop: imagemCase('Página no desktop', 'A página inteira, de cima a baixo, com 1440 de largura (exportar em 2x: 2880 de largura). Sem moldura.'),
+                    celular: imagemCase('Página no celular', 'A mesma página com 390 de largura (exportar em 3x: 1170 de largura). Sem moldura.'),
+                  }),
+                  alt: fields.text({ label: 'Descrição (acessibilidade)', description: 'Ex.: Página inicial da K2L inteira, no desktop e no celular.' }),
+                  legenda: fields.text({ label: 'Legenda', description: 'Opcional.' }),
+                }),
+              },
               destaque: {
                 label: 'Número em destaque (card escuro)',
                 itemLabel: (p) => `${p.fields.rotulo.value || 'Número'}: ${p.fields.numero.value}`,

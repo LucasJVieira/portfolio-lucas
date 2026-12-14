@@ -65,6 +65,10 @@ const cases = defineCollection({
                 value: z.object({ rotulo: texto, titulo: duasPartes, itens: z.array(z.object({ rotulo: texto, titulo: texto, texto: texto })).max(3).default([]) }),
               }),
               z.object({
+                discriminant: z.literal('pagina'),
+                value: z.object({ rotulo: texto, desktop: image().optional(), celular: image().optional(), alt: texto, legenda: texto }),
+              }),
+              z.object({
                 discriminant: z.literal('destaque'),
                 value: z.object({ rotulo: texto, numero: texto, legenda: texto }),
               }),
