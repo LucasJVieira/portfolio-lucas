@@ -140,7 +140,7 @@
           "titulo": "Uma página para quem contrata para o time",
           "texto": "Além de pacientes, a rede atende empresas. A página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem.webp",
-          "alt": "Página Para empresas da Clínica SiM em um notebook, com o formulário de contato",
+          "alt": "Página Para empresas da Clínica SiM: o título com o argumento para empresas e o formulário de contato em duas etapas",
           "etiquetas": [
             "B2B"
           ],
@@ -165,7 +165,7 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem.webp",
-              "alt": "Página de cancelamento de assinatura da Clínica SiM em um notebook"
+              "alt": "Página de cancelamento de assinatura da Clínica SiM, com o passo a passo, o prazo e o botão para solicitar o cancelamento"
             }
           ],
           "legenda": "O cancelamento da assinatura também foi desenhado: sair é tão claro quanto entrar."
@@ -184,7 +184,7 @@
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem.webp",
-              "alt": "Página de pacotes da Clínica SiM em dois celulares"
+              "alt": "Lista de pacotes da Clínica SiM no celular, em coluna única, com os botões Saiba mais e Solicitar orçamento"
             }
           ],
           "legenda": "No celular, a busca continua no topo e os catálogos viram lista."
