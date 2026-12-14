@@ -28,6 +28,12 @@ npm run check    # astro check
 
 Vercel, importando este repositório (framework Astro, sem configuração extra). Quando houver domínio, defina `SITE_URL` em Settings > Environment Variables; sem ele o site sai com `noindex`. Com `SITE_URL`, o build também anuncia o `sitemap-index.xml` no `robots.txt` e monta os endereços de canonical e de compartilhamento.
 
+## Deploys (limite de 100 por dia no plano gratuito)
+
+- `vercel.json` desliga o deploy automático nas branches `claude/**`: PR não gera prévia. Confira local (build + prints) antes de abrir o PR.
+- Para o Lucas testar no celular antes do merge, suba o commit também para a branch `preview` (`git push origin HEAD:preview --force-with-lease`): um deploy só, sempre no mesmo endereço.
+- Junte os ajustes: um commit por pedido, não um push por ajuste. O `main` vai ao ar a cada merge, e cada Save no painel também é um deploy.
+
 ## Regras
 
 - Hover não existe no toque: tudo que depende de hover tem equivalente em `@media (hover: none)`.
