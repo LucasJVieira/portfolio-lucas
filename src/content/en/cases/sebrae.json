@@ -8,9 +8,9 @@
     "descricao": "Sebrae case study: design system governance for the portal and app, from measuring the code to handoff.",
     "titulo": {
       "forte": "Sebrae.",
-      "suave": "A design system that makes it into the code"
+      "suave": "Brazil's largest small-business support network"
     },
-    "intro": "I joined the portal team in April 2026 and took over the app in September. The system already existed. My job is to get it into the code.",
+    "intro": "58 million service interactions by October 2025, across a national portal and an app with 743K active users. At Publicis I run the design system behind both: we mapped 109 components for unification and I measured the baseline, only 1.7% of new code used the tokens.",
     "escopo": [
       "Design system",
       "Components",
