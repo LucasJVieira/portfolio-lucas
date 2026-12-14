@@ -1,13 +1,14 @@
 {
   "retrato": "../../assets/sobre/retrato.jpg",
   "titulo": {
-    "forte": "Eu transformo ideias em produtos digitais ",
-    "suave": "que engajam, convertem e impulsionam negócios."
+    "forte": "Transformo ideias em produtos digitais",
+    "suave": "que funcionam no negócio e no código."
   },
-  "texto": "Para mim, design é uma ferramenta estratégica, não apenas estética. Meu trabalho vai além da tela—busco entender o negócio, identificar oportunidades e criar soluções que realmente geram impacto.\n\nCom mais de três anos de experiência, já atuei em InsurTechs, HealthTechs e FinTechs, criando Design Systems, produtos digitais e interfaces escaláveis. Meu background como desenvolvedor me dá uma visão técnica que poucos designers possuem, garantindo que tudo que eu crio seja eficiente, funcional e entregue com qualidade.",
+  "texto": "Para mim, design é ferramenta de estratégia, não só de estética. Antes de abrir a tela, busco entender o negócio, achar a oportunidade e desenhar o que de fato muda o resultado.\n\nSão 6 anos de experiência em insurtechs, healthtechs e fintechs, criando design systems, produtos digitais e interfaces que crescem sem quebrar. Comecei como desenvolvedor, então desenho sabendo como cada tela vai ser construída.",
   "fotos": [
     {
-      "imagem": "../../assets/sobre/fotos/0/imagem.jpg"
+      "imagem": "../../assets/sobre/fotos/0/imagem.jpg",
+      "alt": "Lucas sorrindo numa selfie ao ar livre, à beira de um rio"
     }
   ],
   "base": "Nova Santa Rita, RS",
