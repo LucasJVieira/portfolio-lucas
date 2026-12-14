@@ -3,10 +3,14 @@
     "forte": "I turn ideas into digital products",
     "suave": "that work for the business and in code."
   },
-  "texto": "To me, design is strategy. 6 years across insurtech, healthtech and fintech, building design systems and products that scale without breaking. I started in code, so I design knowing how each screen gets built.",
-  "fotos": [],
+  "texto": "To me, design is a strategy tool, not just an aesthetic one. Before I open a canvas, I try to understand the business, find the opportunity and design what actually moves the result.\n\n6 years across insurtech, healthtech and fintech, building design systems, digital products and interfaces that scale without breaking. I started as a developer, so I design knowing how each screen will be built.",
+  "fotos": [
+    {
+      "alt": "Lucas smiling in an outdoor selfie by a river"
+    }
+  ],
   "base": "Nova Santa Rita, Brazil (UTC−3)",
   "modelo": "Remote",
-  "idiomas": "Portuguese (native) · English (intermediate, B1)",
+  "idiomas": "Portuguese (native) · English (B1)",
   "curriculo": "/arquivos/en/curriculo.pdf"
 }
