@@ -73,8 +73,7 @@
           "etiquetas": [
             "Especialidade",
             "Exame",
-            "Sintoma",
-            "Unidade"
+            "Sintoma"
           ],
           "lado": "direita"
         }

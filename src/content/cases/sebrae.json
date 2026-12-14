@@ -61,7 +61,7 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Componentes que quem edita não consegue quebrar",
-          "texto": "O portal é montado por editores das unidades estaduais, sem designer ao lado. Cada componente tinha dois usuários: quem visita e quem monta a página. Desenhei destaques de campanha com temas fechados, banners com uma regra simples de qual usar, títulos que se ajustam ao celular e uma barra que tirou os elementos flutuantes de cima do botão principal.",
+          "texto": "O portal é montado por editores dos estados, sem designer ao lado. Desenhei componentes para quem visita e para quem monta a página: temas fechados, regras simples de uso e tokens do Céu.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp",
           "alt": "Hero Takeover do portal em três temas fechados, escuro, azul e claro, lado a lado, com textos de exemplo",
           "etiquetas": [
@@ -155,7 +155,7 @@
         "value": {
           "rotulo": "Documentação",
           "titulo": "Cada componente com o que o dev precisa",
-          "texto": "Cada documentação traz matriz de estados e variações, anatomia, medidas e tokens, regra de uso e teste de pior caso em 360 px. Os estados seguem o Céu, e uma spec ao lado diz ao dev o que mudou e qual componente antigo aposentar.",
+          "texto": "Cada componente traz matriz de estados, anatomia, medidas, tokens, regra de uso e teste em 360 px. Uma spec ao lado diz ao dev o que mudou e o que aposentar.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/7/value/imagem.webp",
           "alt": "Matriz de estados do botão no design system: papel, tamanho e estado nas linhas, hierarquia e versão só com ícone nas colunas, com padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
@@ -171,7 +171,7 @@
         "value": {
           "rotulo": "Feed Card",
           "titulo": "Um card para todo tipo de conteúdo",
-          "texto": "O feed mistura cursos, eventos, notícias, áudios e vídeos. Os devs propunham um template fechado por tipo, porque um card genérico com slots parecia caro demais. Desenhei o card em cabeçalho, corpo e rodapé, e a proposta modular foi aprovada: quem usa o app reconhece qualquer conteúdo pelo mesmo desenho, e o time cria um tipo novo sem desenhar outro card.",
+          "texto": "Os devs propunham um template fechado por tipo de conteúdo. Desenhei um card modular, em cabeçalho, corpo e rodapé, e ele foi aprovado: tudo no feed com o mesmo desenho.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
@@ -186,7 +186,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "O mesmo formato, do portal ao app",
-          "texto": "No portal, montei um guia de handoff modular com acessibilidade em cada entrega. No app, os handoffs das jornadas saíram em Markdown, no formato que o time de desenvolvimento usa para escrever as histórias.",
+          "texto": "No portal, um guia de handoff com acessibilidade em cada entrega. No app, jornadas em Markdown, no formato que o time usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp",
           "alt": "Kit de handoff de fluxos do Sebrae",
           "etiquetas": [
