@@ -102,3 +102,4 @@ medir();
 
 // 5. Grade do hero
 if (document.querySelector('lv-hero-grade')) import('./hero-grade');
+
