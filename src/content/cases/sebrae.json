@@ -160,6 +160,7 @@
           "titulo": "Componentes documentados para quem constrói",
           "texto": "Documentei cerca de 50 componentes com estados, anatomia, tokens e regra de uso, cada um com a spec que mostra ao dev o que mudou e o que deve ser descontinuado.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/8/value/imagemCelular.webp",
           "alt": "Matriz de estados do botão no design system: primário e tonal, grande e médio, versão com ícone, nos estados padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
             "Estados",
@@ -182,7 +183,8 @@
             "Código"
           ],
           "lado": "esquerda",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp"
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/9/value/imagemCelular.webp"
         }
       },
       {
@@ -192,6 +194,7 @@
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "Em vez de um template por tipo de conteúdo, criei um card modular. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/10/value/imagemCelular.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, status, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
             "Slots",
@@ -227,6 +230,7 @@
           "titulo": "Handoff que vira história de usuário",
           "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, as jornadas vão em Markdown, no formato que o time já usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/12/value/imagemCelular.webp",
           "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
           "etiquetas": [
             "Fluxos",
