@@ -129,8 +129,14 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
   .cs-feat-rot,.cs-feat-tit,.cs-feat-p,.cs-feat-tags{grid-column:1;grid-row:auto}
   .cs-feat-rot{margin-top:8px}
 }
-.cs-idx a{display:flex;align-items:center;gap:10px;padding:8px 0;color:#6b6b6b;transition:color var(--dur-fast)}.cs-idx a:hover,.cs-idx a[aria-current="true"]{color:#0e0e0e}
-.cs-idx a[aria-current="true"]::before{content:"";flex:none;width:8px;height:8px;background:#0066ff}
+/* Índice lateral dos cases: um quadrado só, que desliza até o item ativo (--y vem do script); o texto entra 4px. */
+.idx-lista{position:relative;padding-left:20px}
+.cs-idx a{display:block;padding:8px 0;color:#6b6b6b;transition:color 360ms var(--ease-standard),transform 480ms var(--ease-out)}
+.cs-idx a:hover,.cs-idx a[aria-current="true"]{color:#0e0e0e}
+.cs-idx a[aria-current="true"]{transform:translateX(4px)}
+.idx-mk{position:absolute;left:0;top:0;width:8px;height:8px;background:#0066ff;pointer-events:none;transform:translateY(calc(var(--y,18px) - 4px))}
+.cs-idx.pronto .idx-mk{transition:transform 560ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.cs-idx a,.cs-idx .idx-mk{transition:none!important}.cs-idx a[aria-current="true"]{transform:none}}
 .cs-idx{position:sticky;top:96px}
 @media (max-width:900px){.cs-aside{display:none}}
 .cs-alvo{scroll-margin-top:96px}
@@ -170,6 +176,22 @@ a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn
 .escuro .cs-idx a{color:#878787}.escuro .cs-idx a:hover,.escuro .cs-idx a[aria-current="true"]{color:#ffffff}
 /* No celular a pílula já tem nome e contato: o seletor compacto vira só a bandeira (alvo de 44 px). */
 @media (max-width:640px){.lg-um{width:44px;padding:0;justify-content:center}.lg-um-cod,.lg-um .lg-um-ic{display:none!important}}
+.lg-um.claro{background:rgba(14,14,14,.06);color:#0e0e0e}.lg-um.claro:hover{background:rgba(14,14,14,.1)}
+/* Pílula e topo do case no celular: uma linha só, alvos de 44 px. */
+.tp-lg-mini{display:none}
+@media (max-width:640px){
+  .pillw .pn-cta{height:44px;padding:0 18px;white-space:nowrap}
+  .pn-nome{white-space:nowrap}
+  .pillw nav>a:first-child{gap:8px!important;padding:0 8px 0 0!important}
+  .tp-lg{display:none}.tp-lg-mini{display:inline-flex}
+  .tp-voltar{width:44px;height:44px;padding:0!important;justify-content:center}
+  .tp-voltar>svg{margin:0!important}
+  .tp-voltar-txt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:379px){
+  .pn-nome{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pillw nav>a:first-child{padding:0!important}
+}
 
 /* ---------- Sobre mim (src/components/Sobre.astro): bento fixo ---------- */
 .sb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.8vw,40px)}
