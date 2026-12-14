@@ -65,8 +65,7 @@
           "etiquetas": [
             "Specialty",
             "Exam",
-            "Symptom",
-            "Location"
+            "Symptom"
           ]
         }
       },

@@ -55,7 +55,7 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Components editors can't break",
-          "texto": "The portal is built by editors in the state offices, with no designer at their side. Every component had two users: the visitor and the person building the page. I designed campaign highlights with fixed themes, banners with a simple rule for which to use, headings that adapt to mobile and a bar that moved floating elements off the main button.",
+          "texto": "The portal is built by state editors with no designer at their side. I designed components for visitors and page builders alike: fixed themes, simple usage rules and Céu tokens.",
           "alt": "Portal Hero Takeover in three fixed themes, dark, blue and light, side by side, with sample text",
           "etiquetas": [
             "Components",
@@ -147,7 +147,7 @@
         "value": {
           "rotulo": "Documentation",
           "titulo": "Every component with what the developer needs",
-          "texto": "Each doc has a matrix of states and variants, anatomy, measurements and tokens, a usage rule and a worst-case test at 360 px. States follow Céu, and a spec alongside tells the developer what changed and which old component to retire.",
+          "texto": "Each component has a state matrix, anatomy, measurements, tokens, a usage rule and a 360 px test. A spec alongside tells developers what changed and what to retire.",
           "alt": "Button state matrix in the design system: role, size and state in the rows, hierarchy and icon-only version in the columns, with default, pressed, disabled and loading",
           "etiquetas": [
             "States",
@@ -162,7 +162,7 @@
         "value": {
           "rotulo": "Feed Card",
           "titulo": "One card for every kind of content",
-          "texto": "The feed mixes courses, events, news, audio and video. The developers proposed one fixed template per type, because a generic card with slots seemed too costly. I designed the card as header, body and footer, and the modular proposal was approved: people recognize any content by the same design, and the team adds a new type without designing another card.",
+          "texto": "The developers proposed one fixed template per content type. I designed a modular card, with header, body and footer, and it was approved: everything in the feed shares one design.",
           "alt": "Anatomy of the feed card, with header, body and footer numbered",
           "etiquetas": [
             "Slots",
@@ -176,7 +176,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "The same format, from portal to app",
-          "texto": "On the portal, I set up a modular handoff guide with accessibility in every delivery. On the app, journey handoffs shipped in Markdown, the format the development team uses to write user stories.",
+          "texto": "On the portal, a handoff guide with accessibility in every delivery. On the app, journeys in Markdown, the format the team uses to write user stories.",
           "alt": "Sebrae flow handoff kit",
           "etiquetas": [
             "Flows",
