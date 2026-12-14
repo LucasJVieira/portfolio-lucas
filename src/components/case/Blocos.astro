@@ -64,16 +64,17 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     ) : null;
   }
   if (s.discriminant === 'feature') {
+    // Imagem na largura toda, texto curto embaixo (dez/2026). Limites de texto no painel (keystatic.config.ts).
     const v = s.value;
     return (
       <section id={id} class={`cs-alvo cs-feat${v.lado === 'esquerda' ? ' esq' : ''}`} data-entra>
-        <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-          {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
-          {v.titulo && <h2 class="t-statement">{v.titulo}</h2>}
-          {v.texto && <p class="t-body" style={`color: ${cor.texto}`}>{v.texto}</p>}
-          {v.etiquetas.length > 0 && <div style="display: flex; flex-wrap: wrap; gap: 8px">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
+        <div class="cs-feat-txt">
+          {v.rotulo && <p class="t-cap cs-feat-rot" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
+          {v.titulo && <h2 class="t-title-lg cs-feat-tit">{v.titulo}</h2>}
+          {v.texto && <p class="t-sm cs-feat-p" style={`color: ${cor.texto}`}>{v.texto}</p>}
+          {v.etiquetas.length > 0 && <div class="cs-feat-tags">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
         </div>
-        {v.imagem && <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000]} sizes="(max-width: 980px) 99vw, (max-width: 1520px) 56vw, 850px" data-full={v.imagem.src} style="flex: 1.6 1 480px; min-width: 0; width: auto; aspect-ratio: 16 / 10" />}
+        {v.imagem && <Image class="cs-fig zoom cs-feat-img" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} quality={90} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} data-full={v.imagem.src} />}
       </section>
     );
   }

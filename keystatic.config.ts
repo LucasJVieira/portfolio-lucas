@@ -149,15 +149,15 @@ const cases = (en: boolean) =>
                 }),
               },
               feature: {
-                label: 'Feature (texto ao lado de imagem)',
+                label: 'Feature (imagem grande + texto curto)',
                 itemLabel: (p) => `Feature: ${p.fields.titulo.value}`,
                 schema: fields.object({
                   rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
-                  titulo: fields.text({ label: 'Título' }),
-                  texto: fields.text({ label: 'Texto', multiline: true }),
+                  titulo: fields.text({ label: 'Título', description: 'Até 60 caracteres.', validation: { length: { max: 60 } } }),
+                  texto: fields.text({ label: 'Texto', description: 'Até 220 caracteres. Fica embaixo da imagem, ao lado do título.', multiline: true, validation: { length: { max: 220 } } }),
                   ...soPt(en, { imagem: imagemCase('Imagem') }),
                   alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
-                  etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Ex.: 1920, 1440, 744, 390.', itemLabel: (p) => p.value }),
+                  etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Até 3. Ex.: 1920, 1440, 390.', itemLabel: (p) => p.value, validation: { length: { max: 3 } } }),
                   ...soPt(en, {
                     lado: fields.select({
                       label: 'Imagem do lado',
