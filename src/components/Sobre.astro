@@ -1,11 +1,74 @@
 ---
+// Sobre mim: retrato, texto, fotos pessoais e a ficha (base, modelo, idiomas).
+// Três arranjos em teste (dez/2026, depois que as fotos pessoais entraram pelo painel), trocáveis com ?lab:
+//   a  conserto: mesma estrutura de antes, foto pessoal quadrada ao lado da ficha
+//   b  faixa: ficha dentro do card de texto, fotos pessoais numa faixa larga embaixo
+//   c  destaque: foto pessoal larga embaixo do retrato e do texto, ficha ao lado dela
+// Depois da escolha, apagar os outros dois e o painel ?lab.
 import { Image } from 'astro:assets';
 import { getSobre } from '../data/conteudo';
 import { linguaDe, traduz } from '../i18n/ui';
-const t = traduz(linguaDe(Astro.currentLocale));
-const sobre = await getSobre(linguaDe(Astro.currentLocale));
-const foto = sobre.retrato;
-const links = sobre;
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const sobre = await getSobre(lingua);
+const paragrafos = (sobre.texto ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+const ficha = [
+  { rotulo: t('sobre.base'), valor: sobre.base },
+  { rotulo: t('sobre.modelo'), valor: sobre.modelo },
+  { rotulo: t('sobre.idiomas'), valor: sobre.idiomas },
+].filter((f) => f.valor);
 ---
 
-<section id="sobre" class="sec" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0"><div class="wrap" style="display: flex; flex-direction: column; gap: clamp(16px, 2.8vw, 40px)"><div style="display: flex; flex-wrap: wrap; gap: clamp(16px, 2.8vw, 40px)"><Image src={foto} widths={[320, 480, 720, 960]} sizes="(max-width: 780px) 89vw, 480px" alt={t('sobre.retrato')} style="flex: 1 1 280px; min-width: 0; width: 100%; max-height: 520px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px" /><div style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 32px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #ffffff"><p class="t-cap" style="color: #5e5e5e">{t('sobre.rotulo')}</p><h2 class="t-display">{sobre.titulo.forte} {sobre.titulo.suave && <span style="color: #6b6b6b">{sobre.titulo.suave}</span>}</h2><p class="t-body" style="max-width: 520px; color: #525252">{sobre.texto}{sobre.foraDoTrabalho && ` ${t('sobre.fora')} ${sobre.foraDoTrabalho}`}</p><div style="display: flex; flex-wrap: wrap; gap: 12px">{links.curriculo && <a class="btn" href={links.curriculo} style="background: #0e0e0e; color: #ffffff">{t('sobre.cv')}</a>}{links.linkedin && <a class="btn" href={links.linkedin} rel="me" style="background: #f2f2f2; color: #0e0e0e">LinkedIn</a>}</div></div></div><div style="display: flex; flex-wrap: wrap; gap: clamp(16px, 2.8vw, 40px)">{sobre.fotos.map((f) => <Image src={f.imagem} alt={f.alt} widths={[320, 480, 720, 960]} sizes="(max-width: 640px) 89vw, 33vw" style="flex: 1 1 240px; min-width: 0; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px" />)}<dl style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #ffffff"><div style="display: flex; flex-direction: column; gap: 4px"><dt class="t-cap" style="color: #5e5e5e">{t('sobre.base')}</dt><dd class="t-title">{sobre.base}</dd></div><div style="display: flex; flex-direction: column; gap: 4px"><dt class="t-cap" style="color: #5e5e5e">{t('sobre.modelo')}</dt><dd class="t-title">{sobre.modelo}</dd></div><div style="display: flex; flex-direction: column; gap: 4px"><dt class="t-cap" style="color: #5e5e5e">{t('sobre.idiomas')}</dt><dd class="t-title">{sobre.idiomas}</dd></div></dl></div></div></section>
+<section id="sobre" class="sec sb" data-sobre="a" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
+  <div class="wrap sb-g">
+    <Image class="sb-ret" src={sobre.retrato} widths={[320, 480, 720, 960]} sizes="(max-width: 780px) 89vw, 30vw" alt={t('sobre.retrato')} />
+    <div class="sb-txt">
+      <p class="t-cap" style="color: #5e5e5e">{t('sobre.rotulo')}</p>
+      <h2 class="t-display">{sobre.titulo.forte.trim()} {sobre.titulo.suave && <span style="color: #6b6b6b">{sobre.titulo.suave}</span>}</h2>
+      <div class="sb-p t-body">
+        {paragrafos.map((p) => <p>{p}</p>)}
+        {sobre.foraDoTrabalho && <p>{t('sobre.fora')} {sobre.foraDoTrabalho}</p>}
+      </div>
+      {ficha.length > 0 && (
+        <dl class="sb-ficha-in">
+          {ficha.map((f) => <div><dt class="t-cap">{f.rotulo}</dt><dd class="t-title">{f.valor}</dd></div>)}
+        </dl>
+      )}
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        {sobre.curriculo && <a class="btn" href={sobre.curriculo} style="background: #0e0e0e; color: #ffffff">{t('sobre.cv')}</a>}
+        {sobre.linkedin && <a class="btn" href={sobre.linkedin} rel="me" style="background: #f2f2f2; color: #0e0e0e">LinkedIn</a>}
+      </div>
+    </div>
+    {sobre.fotos.length > 0 && (
+      <div class="sb-fotos" data-n={Math.min(sobre.fotos.length, 3)}>
+        {sobre.fotos.slice(0, 3).map((f) => (
+          <Image src={f.imagem} alt={f.alt || t('sobre.foto')} widths={[320, 480, 720, 960, 1280, 1600]} sizes="(max-width: 780px) 89vw, 60vw" />
+        ))}
+      </div>
+    )}
+    {ficha.length > 0 && (
+      <dl class="sb-ficha">
+        {ficha.map((f) => <div><dt class="t-cap">{f.rotulo}</dt><dd class="t-title">{f.valor}</dd></div>)}
+      </dl>
+    )}
+  </div>
+</section>
+
+<script>
+  // Painel de teste: ?lab mostra os três arranjos do Sobre para escolher. Some depois da escolha.
+  if (new URLSearchParams(location.search).has('lab')) {
+    const sec = document.querySelector<HTMLElement>('.sb');
+    if (sec) {
+      const p = document.createElement('div');
+      p.className = 'sb-lab';
+      p.innerHTML = '<span>Sobre</span>' + ['a', 'b', 'c'].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join('');
+      document.body.append(p);
+      const marca = () => p.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === sec.dataset.sobre)));
+      p.addEventListener('click', (e) => {
+        const v = (e.target as HTMLElement).dataset.v;
+        if (v) { sec.dataset.sobre = v; marca(); }
+      });
+      marca();
+    }
+  }
+</script>
