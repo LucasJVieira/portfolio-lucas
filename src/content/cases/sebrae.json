@@ -5,8 +5,8 @@
   "tag": "Design system, UX/UI design",
   "formato": "sistema",
   "fundo": "claro",
-  "capa": "../../assets/cases/sebrae.com.br/capa.webp",
-  "logo": "../../assets/cases/sebrae.com.br/logo.svg",
+  "capa": "../../assets/cases/sebrae/capa.webp",
+  "logo": "../../assets/cases/sebrae/logo.svg",
   "capaAlt": "Capa do case Sebrae: componentes do design system",
   "publicada": true,
   "pagina": {
@@ -114,7 +114,7 @@
           "rotulo": "Catálogo",
           "titulo": "109 componentes, 21 grupos",
           "texto": "Juntei componentes que faziam a mesma coisa com nomes e estilos diferentes. A IA agrupou os parecidos; o que vira um só, decidi eu, grupo por grupo.",
-          "imagem": "../../assets/cases/sebrae.com.br/pagina/secoes/5/value/imagem.webp",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/5/value/imagem.webp",
           "alt": "Componentes do design system do Sebrae e suas variantes",
           "etiquetas": [
             "Inventário",
@@ -172,7 +172,7 @@
           "rotulo": "Handoff",
           "titulo": "Um kit que chega a quem não tem Dev Mode",
           "texto": "Cada fluxo sai com regras, estados e acessibilidade de cada tela. O time de desenvolvimento não tinha Dev Mode, então o kit também sai em Markdown.",
-          "imagem": "../../assets/cases/sebrae.com.br/pagina/secoes/9/value/imagem.webp",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp",
           "alt": "Kit de handoff de fluxos do Sebrae",
           "etiquetas": [
             "Fluxos",
