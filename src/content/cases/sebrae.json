@@ -1,7 +1,7 @@
 {
   "cliente": "Sebrae",
   "periodo": "2026",
-  "titulo": "Design system que chega ao código",
+  "titulo": "Biblioteca nova para um app em uso",
   "tag": "Design system, UX/UI design",
   "formato": "sistema",
   "fundo": "claro",
@@ -11,15 +11,16 @@
   "site": "https://sebrae.com.br",
   "publicada": false,
   "pagina": {
-    "descricao": "Case Sebrae: Criação e padronização do design system do portal e do app, da medição do código ao handoff.",
+    "descricao": "Case Sebrae: componentes do portal e biblioteca nova do app, do catálogo ao handoff.",
     "titulo": {
       "forte": "Sebrae.",
       "suave": "O maior apoio a pequenos negócios do Brasil"
     },
-    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Via Publicis, cuido do design system dos dois: catalogamos 109 componentes para unificar e medi a linha de base, só 1,7% do código novo usava os tokens.",
+    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Pela Publicis, desenhei componentes do portal sobre o Céu, o design system do Sebrae, e reorganizei a biblioteca do app: cataloguei mais de cem componentes, cruzei com o código e criei uma biblioteca nova, com templates de tela.",
     "escopo": [
       "Design system",
       "Componentes",
+      "Templates",
       "Handoff",
       "Acessibilidade",
       "IA"
@@ -48,18 +49,50 @@
         "value": {
           "rotulo": "Contexto",
           "titulo": {
-            "forte": "Um portal nacional e um app.",
-            "suave": "O mesmo sistema por trás dos dois."
+            "forte": "Três bibliotecas, dois produtos.",
+            "suave": "E um app que se afastava do sistema."
           },
-          "texto": "Entrei no portal em abril de 2026 e assumi o app em setembro. O design system já existia no Figma. Meu trabalho é fazer ele chegar ao código, sem parar dois produtos que crescem todo mês.",
+          "texto": "O Sebrae desenha em três bibliotecas: o Céu, design system da instituição, o UI kit do portal e o UI kit do app. O do app é o que mais se afasta do Céu, com tokens próprios e sem vínculo com ele. Entrei na Publicis em abril de 2026, no squad do portal, e em setembro assumi o app.",
           "metrica": {}
         }
       },
       {
-        "discriminant": "imagem",
+        "discriminant": "feature",
         "value": {
-          "alt": "[IMAGEM: visão geral do design system, com os grupos de componentes lado a lado em fundo liso, sem mockup · foco: a amplitude do sistema, nenhum componente em destaque · fonte: arquivo New UI kit no Figma, a indicar pelo Lucas]",
-          "legenda": "Portal e app partem da mesma biblioteca. O desafio era ela aparecer no código."
+          "rotulo": "Portal",
+          "titulo": "Componentes que quem edita não consegue quebrar",
+          "texto": "O portal é montado por editores das unidades estaduais, sem designer ao lado. Cada componente tinha dois usuários: quem visita e quem monta a página. Desenhei destaques de campanha com temas fechados, banners com uma regra simples de qual usar, títulos que se ajustam ao celular e uma barra que tirou os elementos flutuantes de cima do botão principal.",
+          "alt": "[IMAGEM: documentação do Hero Takeover em fundo liso, com os temas lado a lado · foco: os temas fechados que o editor escolhe · sem tela do portal · fonte: FKABxKZpnWG5pz9w3pSmd2, nó 12037:1782]",
+          "etiquetas": [
+            "Componentes",
+            "Regras de uso",
+            "Acessibilidade"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Céu",
+          "titulo": {
+            "forte": "Consumir o sistema",
+            "suave": "sem sair dele."
+          },
+          "texto": "Não mexi nos tokens nem na esteira do Céu: eu consumia o que vinha de lá. Quando faltava algo, como títulos que não reduziam no celular, levava a lacuna ao responsável pelo Céu e ajustávamos juntos. Os últimos componentes do portal já nasceram com os tokens de espaçamento, tipografia e cor do Céu.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "App",
+          "titulo": {
+            "forte": "Um redesenho",
+            "suave": "assumido no meio do caminho."
+          },
+          "texto": "Em setembro, assumi o app no lugar do Stephan, que tinha começado o redesenho. A esteira do Céu estava parada, e o kit do app seguia com tokens próprios de cor, tipografia e sombra. Na prática, componente antigo e componente novo conviviam na mesma tela, cada um com uma regra.",
+          "metrica": {}
         }
       },
       {
@@ -67,54 +100,19 @@
         "value": {
           "rotulo": "Diagnóstico",
           "titulo": {
-            "forte": "Antes de propor, medir.",
-            "suave": "O Figma não contava a história toda."
+            "forte": "Antes de redesenhar,",
+            "suave": "contar."
           },
-          "texto": "Medi como o código novo usava o sistema. A biblioteca era importada, mas os tokens quase nunca: cor, espaço e tipografia eram escritos à mão, tela por tela.",
+          "texto": "Dei um destino a cada componente da biblioteca: atualizar, unificar, manter, descontinuar ou criar. Depois cruzei o Figma com o Storybook, com uma gravação do app em produção e com uma análise do código que o dev fez a partir de um prompt meu. O Figma era o alvo, não o que estava no ar: o cabeçalho mais novo não aparecia em nenhuma tela, as janelas sobrepostas do Figma viravam todas folha inferior no app, e havia componentes no código sem par no Figma.",
           "metrica": {}
-        }
-      },
-      {
-        "discriminant": "destaque",
-        "value": {
-          "rotulo": "Linha de base",
-          "numero": "1,7%",
-          "legenda": "do código novo usava tokens do sistema em novembro de 2026. A próxima medição mostra o depois."
-        }
-      },
-      {
-        "discriminant": "decisoes",
-        "value": {
-          "rotulo": "Decisões",
-          "titulo": {
-            "forte": "Três escolhas",
-            "suave": "que definem o trabalho."
-          },
-          "itens": [
-            {
-              "rotulo": "Migração",
-              "titulo": "Unificar por demanda, não num mutirão.",
-              "texto": "Parar o time para migrar 109 componentes custaria meses. Cada tela tocada já sai no componente unificado."
-            },
-            {
-              "rotulo": "Componente",
-              "titulo": "Um card base com slots no lugar de templates fechados.",
-              "texto": "Os templates foram estimados em 6 meses de desenvolvimento. Um componente com cabeçalho, corpo e rodapé cobre 12 categorias de conteúdo."
-            },
-            {
-              "rotulo": "Acessibilidade",
-              "titulo": "Tirar o plugin de cima do botão principal.",
-              "texto": "No mobile do portal, elementos flutuantes escondiam a ação principal. Tudo foi para uma barra utilitária, e a acessibilidade entrou no guia de handoff."
-            }
-          ]
         }
       },
       {
         "discriminant": "feature",
         "value": {
           "rotulo": "Catálogo",
-          "titulo": "109 componentes, 21 grupos",
-          "texto": "Juntei componentes que faziam a mesma coisa com nomes e estilos diferentes. A IA agrupou os parecidos; o que vira um só, decidi eu, grupo por grupo.",
+          "titulo": "Mais de cem componentes, um destino para cada",
+          "texto": "Juntei componentes que faziam o mesmo papel com nomes e estruturas diferentes. A IA pré-classificou; o que vira um só, decidi eu, grupo por grupo.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/5/value/imagem.webp",
           "alt": "Componentes do design system do Sebrae e suas variantes",
           "etiquetas": [
@@ -125,15 +123,44 @@
         }
       },
       {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisões",
+          "titulo": {
+            "forte": "Três escolhas",
+            "suave": "que vêm do diagnóstico."
+          },
+          "itens": [
+            {
+              "rotulo": "Biblioteca",
+              "titulo": "Uma biblioteca nova, não um remendo.",
+              "texto": "Remendar a antiga mantinha duas regras vivas na mesma tela. O kit novo nasceu alinhado ao Céu em nomes, propriedades, tamanhos e estados."
+            },
+            {
+              "rotulo": "Tokens",
+              "titulo": "Os mesmos nomes de token.",
+              "texto": "O kit novo usa os nomes do antigo, para a troca não quebrar telas. Um plugin religa componentes, variáveis e estilos à biblioteca nova."
+            },
+            {
+              "rotulo": "Templates",
+              "titulo": "Seis templates de tela.",
+              "texto": "Nove em cada dez telas tinham a mesma estrutura. Lista, formulário, detalhe, mensagem, vitrine e introdução cobrem esses fluxos, com regiões de mesmo nome no Figma e no código."
+            }
+          ]
+        }
+      },
+      {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Card base",
-          "titulo": "Um card, 12 categorias de conteúdo",
-          "texto": "Em vez de um template fechado para cada tipo de conteúdo, um card com três slots: cabeçalho, corpo e rodapé. Cada categoria preenche os slots do seu jeito.",
-          "alt": "[IMAGEM: anatomia do card base em fundo liso, com os três slots (cabeçalho, corpo e rodapé) marcados e nomeados · foco: os slots, não o conteúdo dentro deles · ao lado, 2 ou 3 variações do mesmo card preenchidas · fonte: Figma do Sebrae, a indicar pelo Lucas]",
+          "rotulo": "Documentação",
+          "titulo": "Cada componente com o que o dev precisa",
+          "texto": "Cada documentação traz matriz de estados e variações, anatomia, medidas e tokens, regra de uso e teste de pior caso em 360 px. Os estados seguem o Céu, e uma spec ao lado diz ao dev o que mudou e qual componente antigo aposentar.",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/7/value/imagem.webp",
+          "alt": "Matriz de estados do botão no design system: papel, tamanho e estado nas linhas, hierarquia e versão só com ícone nas colunas, com padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
-            "Slots",
-            "Composição"
+            "Estados",
+            "Variantes",
+            "Spec"
           ],
           "lado": "esquerda"
         }
@@ -141,15 +168,13 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Estados",
-          "titulo": "Cada estado escrito, não imaginado",
-          "texto": "A documentação de cada componente mostra todas as combinações de tamanho, variante e estado numa matriz. Quem desenvolve não precisa adivinhar como fica o pressionado, o desabilitado ou o carregando.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/7/value/imagem.webp",
-          "alt": "Matriz de estados do botão no design system: papel, tamanho e estado nas linhas, hierarquia e versão só com ícone nas colunas, com padrão, pressionado, desabilitado e carregando",
+          "rotulo": "Feed Card",
+          "titulo": "Um card para todo tipo de conteúdo",
+          "texto": "O feed mistura cursos, eventos, notícias, áudios e vídeos. Os devs propunham um template fechado por tipo, porque um card genérico com slots parecia caro demais. Desenhei o card em cabeçalho, corpo e rodapé, e a proposta modular foi aprovada: quem usa o app reconhece qualquer conteúdo pelo mesmo desenho, e o time cria um tipo novo sem desenhar outro card.",
+          "alt": "[IMAGEM: anatomia do feedCard em fundo liso, com cabeçalho, corpo e rodapé numerados · foco: as três partes · versão com placeholders, sem jornada real · fonte: New UI kit (cópia rPGaZZcvKQicCP1eDv5QsQ), feedCard Hand-off 40000585:8944]",
           "etiquetas": [
-            "Variantes",
-            "Estados",
-            "Tamanhos"
+            "Slots",
+            "Composição"
           ],
           "lado": "direita"
         }
@@ -157,23 +182,9 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Acessibilidade",
-          "titulo": "Uma barra para o que flutuava",
-          "texto": "O plugin de acessibilidade e outros elementos flutuantes cobriam o botão principal no celular. Eles foram para uma barra utilitária, e a regra entrou no guia de handoff.",
-          "alt": "[IMAGEM: documentação do componente da barra utilitária em fundo liso, com os itens que antes flutuavam · foco: a barra e a ordem dos itens · sem tela de produto do portal · fonte: Figma do Sebrae, a indicar pelo Lucas]",
-          "etiquetas": [
-            "Mobile",
-            "Barra utilitária"
-          ],
-          "lado": "esquerda"
-        }
-      },
-      {
-        "discriminant": "feature",
-        "value": {
           "rotulo": "Handoff",
-          "titulo": "Um kit que chega a quem não tem Dev Mode",
-          "texto": "Cada fluxo sai com regras, estados e acessibilidade de cada tela. O time de desenvolvimento não tinha Dev Mode, então o kit também sai em Markdown.",
+          "titulo": "O mesmo formato, do portal ao app",
+          "texto": "No portal, montei um guia de handoff modular com acessibilidade em cada entrega. No app, os handoffs das jornadas saíram em Markdown, no formato que o time de desenvolvimento usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp",
           "alt": "Kit de handoff de fluxos do Sebrae",
           "etiquetas": [
@@ -181,25 +192,37 @@
             "Regras",
             "Markdown"
           ],
-          "lado": "direita"
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Depreciação",
+          "titulo": {
+            "forte": "Deprecar",
+            "suave": "até poder apagar."
+          },
+          "texto": "As duas bibliotecas convivem. A antiga segue publicada só para manter fluxos antigos, como o Carbon, da IBM, faz com a versão anterior quando lança uma nova. Toda demanda nova usa a biblioteca nova, cada tela migra quando é redesenhada, sem troca em massa, e o componente antigo sai quando ninguém mais o usa.",
+          "metrica": {}
         }
       },
       {
         "discriminant": "ia",
         "value": {
-          "titulo": "A IA mediu e catalogou. As decisões foram minhas.",
+          "titulo": "A IA levantou. As decisões foram minhas.",
           "itens": [
             {
-              "rotulo": "Diagnóstico",
-              "texto": "Escrevi os prompts da análise que mediu o uso de tokens no código."
-            },
-            {
               "rotulo": "Catálogo",
-              "texto": "A IA agrupou componentes parecidos. O que unificar, decidi eu."
+              "texto": "A IA extraiu o inventário do Storybook e pré-classificou a planilha. Revisei componente a componente."
             },
             {
-              "rotulo": "Handoff",
-              "texto": "O rascunho da documentação sai do arquivo. Eu reviso antes de entregar."
+              "rotulo": "Código",
+              "texto": "Escrevi o prompt que o dev rodou no código para medir o uso de tokens."
+            },
+            {
+              "rotulo": "Kit novo",
+              "texto": "Construí componentes e documentação com o Figma MCP, e o plugin que religa as telas foi escrito com IA."
             }
           ]
         }
@@ -207,12 +230,12 @@
       {
         "discriminant": "texto",
         "value": {
-          "rotulo": "O que vem",
+          "rotulo": "Onde está hoje",
           "titulo": {
-            "forte": "Um design system só existe",
-            "suave": "quando chega ao código."
+            "forte": "Em implementação,",
+            "suave": "uma demanda por vez."
           },
-          "texto": "A linha de base de 1,7% virou a régua do trabalho. A próxima medição diz se unificar por demanda está funcionando, e é com ela que este case continua.",
+          "texto": "O Feed Card modular foi aprovado, os devs priorizaram o primeiro componente do kit novo e os templates já foram aplicados em telas reais. O próximo passo é cada demanda nova trocar um pedaço do kit antigo, até ele poder sair do arquivo.",
           "metrica": {}
         }
       }
