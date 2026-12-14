@@ -85,18 +85,6 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
   <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>{t('rodape.local')}</span></div><div class="wrap wm" aria-hidden="true" data-t={site.nome} style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8"></div></footer>
   <script>
     import '../scripts/zoom';
-    // Painel de teste: ?lab troca a proporção imagem/texto das features (a, b, c). Some depois da escolha.
-    if (new URLSearchParams(location.search).has('lab') && document.querySelector('.cs-feat')) {
-      const h = document.documentElement;
-      h.dataset.feat = h.dataset.feat || 'a';
-      const p = document.createElement('div');
-      p.className = 'cs-lab';
-      p.innerHTML = '<span>Feature</span>' + ['a', 'b', 'c'].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join('');
-      document.body.append(p);
-      const marca = () => p.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === h.dataset.feat)));
-      p.addEventListener('click', (e) => { const v = (e.target as HTMLElement).dataset.v; if (v) { h.dataset.feat = v; marca(); } });
-      marca();
-    }
     // Índice lateral da Narrativa: marca a seção que está na tela.
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-idx a')];
     if (links.length) {

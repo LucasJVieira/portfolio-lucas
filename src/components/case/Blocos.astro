@@ -64,7 +64,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     ) : null;
   }
   if (s.discriminant === 'feature') {
-    // Imagem grande, texto curto ao lado (dez/2026). Proporções em teste com ?lab (html[data-feat] a, b, c), ver global.css.
+    // Imagem na largura toda, texto curto embaixo (dez/2026). Limites de texto no painel (keystatic.config.ts).
     const v = s.value;
     return (
       <section id={id} class={`cs-alvo cs-feat${v.lado === 'esquerda' ? ' esq' : ''}`} data-entra>
@@ -74,7 +74,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
           {v.texto && <p class="t-sm cs-feat-p" style={`color: ${cor.texto}`}>{v.texto}</p>}
           {v.etiquetas.length > 0 && <div class="cs-feat-tags">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
         </div>
-        {v.imagem && <Image class="cs-fig zoom cs-feat-img" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 980px) 89vw, (max-width: 1520px) 72vw, 1100px'} data-full={v.imagem.src} />}
+        {v.imagem && <Image class="cs-fig zoom cs-feat-img" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} quality={90} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} data-full={v.imagem.src} />}
       </section>
     );
   }
