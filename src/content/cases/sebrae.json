@@ -9,7 +9,7 @@
   "logo": "../../assets/cases/sebrae/logo.svg",
   "capaAlt": "Capa do case Sebrae: Celular com o app e notebook com website do Sebrae",
   "site": "https://sebrae.com.br",
-  "publicada": false,
+  "publicada": true,
   "pagina": {
     "descricao": "Case Sebrae: componentes do portal e biblioteca nova do app, do catálogo ao handoff.",
     "titulo": {
