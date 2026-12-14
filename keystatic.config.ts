@@ -23,6 +23,198 @@ const imagemCase = (label: string, descricao?: string) =>
     publicPath: '../../assets/cases/',
   });
 
+// Versão em inglês: os mesmos formulários, só com os campos de texto (sem imagens, ordem, links e chaves).
+// O que fica de fora vem do português. Listas (seções, depoimentos, hábitos...) casam item a item, na mesma ordem.
+const soPt = <T extends Record<string, unknown>>(en: boolean, campos: T) => (en ? ({} as Partial<T>) : campos);
+const EN = ' (EN)';
+
+const cases = (en: boolean) =>
+  collection({
+    label: en ? `Cases${EN}` : 'Cases',
+    slugField: 'cliente',
+    path: en ? 'src/content/en/cases/*' : 'src/content/cases/*',
+    format: { data: 'json' },
+    columns: (en ? ['cliente', 'titulo'] : ['cliente', 'periodo', 'formato', 'fundo']) as never,
+    schema: {
+      cliente: fields.slug({
+        name: { label: 'Cliente', validation: { isRequired: true } },
+        slug: en
+          ? { label: 'Endereço da página', description: 'Use o MESMO endereço do case em português (ex.: sebrae). É assim que os dois se encontram.' }
+          : { label: 'Endereço da página', description: 'Vira /cases/<endereço>. Evite mudar depois de publicado.' },
+      }),
+      periodo: fields.text({ label: 'Ano ou período', description: en ? 'Ex.: 2022 to 2025.' : 'Ex.: 2025, ou 2022 a 2025. Vazio não aparece.' }),
+      titulo: fields.text({ label: 'Título do card na home', validation: { isRequired: true } }),
+      tag: fields.text({ label: 'Etiqueta', description: en ? 'Ex.: Design system, Website.' : 'Ex.: Design system, Website.' }),
+      ...soPt(en, {
+        formato: fields.select({
+          label: 'Formato da página',
+          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, feature por feature (ex.: K2L). A cor da página fica no campo Fundo.',
+          options: [
+            { label: 'Sistema', value: 'sistema' },
+            { label: 'Narrativa', value: 'narrativa' },
+            { label: 'Galeria', value: 'galeria' },
+          ],
+          defaultValue: 'sistema',
+        }),
+        fundo: fields.select({
+          label: 'Fundo da página',
+          description: 'Claro ou escuro, em qualquer formato. O topo da página é igual nos dois.',
+          options: [
+            { label: 'Claro', value: 'claro' },
+            { label: 'Escuro', value: 'escuro' },
+          ],
+          defaultValue: 'claro',
+        }),
+        capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9, de preferência a cena gerada no Gemini.'),
+        logo: fields.image({
+          label: 'Logo do cliente (SVG)',
+          description: 'Aparece em branco por cima da capa. SVG de uma cor, com fundo transparente. Vazio: aparece o nome do cliente.',
+          directory: 'src/assets/cases',
+          publicPath: '../../assets/cases/',
+        }),
+      }),
+      capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
+      ...soPt(en, {
+        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Ver o site" na página do case.' }),
+        publicada: fields.checkbox({
+          label: 'Página do case publicada',
+          description: 'Ligado: o card vira link para a página do case. Desligado: o card aparece sem link.',
+          defaultValue: false,
+        }),
+      }),
+      pagina: fields.object(
+        {
+          descricao: fields.text({ label: 'Descrição para Google e redes', multiline: true }),
+          titulo: titulo('Título da página', en ? 'Sem o título, a página em inglês não é publicada (só o card).' : undefined),
+          intro: fields.text({ label: 'Introdução', description: 'Duas ou três frases logo abaixo do título.', multiline: true }),
+          escopo: fields.array(fields.text({ label: 'Etiqueta' }), {
+            label: 'Escopo',
+            description: 'Etiquetas na ficha. Ex.: Discovery, UX/UI, Design system, IA.',
+            itemLabel: (p) => p.value,
+          }),
+          ficha: fields.array(
+            fields.object({
+              rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Ano, Cliente, Indústria, Papel.' }),
+              valor: fields.text({ label: 'Valor' }),
+            }),
+            { label: 'Ficha técnica', itemLabel: (p) => `${p.fields.rotulo.value}: ${p.fields.valor.value}` },
+          ),
+          secoes: fields.blocks(
+            {
+              texto: {
+                label: 'Texto',
+                itemLabel: (p) => `${p.fields.rotulo.value || 'Texto'}: ${p.fields.titulo.fields.forte.value}`,
+                schema: fields.object({
+                  rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Desafio, Abordagem, Resultado.' }),
+                  titulo: titulo('Frase'),
+                  texto: fields.text({ label: 'Texto', multiline: true }),
+                  metrica: fields.object(
+                    {
+                      numero: fields.text({ label: 'Número', description: 'Só número real e verificável.' }),
+                      legenda: fields.text({ label: 'Legenda do número' }),
+                    },
+                    { label: 'Métrica (opcional)' },
+                  ),
+                }),
+              },
+              imagem: {
+                label: 'Imagem',
+                itemLabel: (p) => `Imagem: ${p.fields.alt.value}`,
+                schema: fields.object({
+                  ...soPt(en, { imagem: imagemCase('Imagem') }),
+                  alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                  legenda: fields.text({ label: 'Legenda', description: 'Opcional. Uma linha embaixo da imagem.' }),
+                }),
+              },
+              galeria: {
+                label: 'Galeria (várias imagens)',
+                itemLabel: (p) => `Galeria: ${p.fields.imagens.elements.length} imagens`,
+                schema: fields.object({
+                  imagens: fields.array(
+                    fields.object({
+                      ...soPt(en, { imagem: imagemCase('Imagem') }),
+                      alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                    }),
+                    { label: 'Imagens', description: en ? 'Uma descrição por imagem, na mesma ordem do português.' : 'Duas por linha; uma sozinha ocupa a largura toda.', itemLabel: (p) => p.fields.alt.value || 'Imagem' },
+                  ),
+                  legenda: fields.text({ label: 'Legenda', description: 'Opcional.' }),
+                }),
+              },
+              feature: {
+                label: 'Feature (texto ao lado de imagem)',
+                itemLabel: (p) => `Feature: ${p.fields.titulo.value}`,
+                schema: fields.object({
+                  rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
+                  titulo: fields.text({ label: 'Título' }),
+                  texto: fields.text({ label: 'Texto', multiline: true }),
+                  ...soPt(en, { imagem: imagemCase('Imagem') }),
+                  alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
+                  etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Ex.: 1920, 1440, 744, 390.', itemLabel: (p) => p.value }),
+                  ...soPt(en, {
+                    lado: fields.select({
+                      label: 'Imagem do lado',
+                      options: [
+                        { label: 'Direito', value: 'direita' },
+                        { label: 'Esquerdo', value: 'esquerda' },
+                      ],
+                      defaultValue: 'direita',
+                    }),
+                  }),
+                }),
+              },
+              decisoes: {
+                label: 'Decisões (cards lado a lado)',
+                itemLabel: (p) => `${p.fields.rotulo.value || 'Decisões'}: ${p.fields.titulo.fields.forte.value}`,
+                schema: fields.object({
+                  rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Decisões.' }),
+                  titulo: titulo('Frase'),
+                  itens: fields.array(
+                    fields.object({
+                      rotulo: fields.text({ label: 'Rótulo do card', description: 'Opcional. Ex.: Linha de base, Decisão 1.' }),
+                      titulo: fields.text({ label: 'O que foi decidido', description: 'Uma linha.' }),
+                      texto: fields.text({ label: 'Por quê', description: 'Até duas frases.', multiline: true }),
+                    }),
+                    { label: 'Decisões', description: 'De 1 a 3 cards. Vazio não aparece.', itemLabel: (p) => p.fields.titulo.value, validation: { length: { max: 3 } } },
+                  ),
+                }),
+              },
+              destaque: {
+                label: 'Número em destaque (card escuro)',
+                itemLabel: (p) => `${p.fields.rotulo.value || 'Número'}: ${p.fields.numero.value}`,
+                schema: fields.object({
+                  rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Resultado, Linha de base.' }),
+                  numero: fields.text({ label: 'Número', description: 'Só número real e verificável.', validation: { isRequired: true } }),
+                  legenda: fields.text({ label: 'Legenda', multiline: true }),
+                }),
+              },
+              ia: {
+                label: 'IA neste projeto (bloco azul)',
+                itemLabel: () => 'IA neste projeto',
+                schema: fields.object({
+                  titulo: fields.text({ label: 'Frase' }),
+                  itens: fields.array(
+                    fields.object({
+                      rotulo: fields.text({ label: 'Rótulo' }),
+                      texto: fields.text({ label: 'Texto', multiline: true }),
+                    }),
+                    { label: 'Itens', itemLabel: (p) => p.fields.rotulo.value },
+                  ),
+                }),
+              },
+            },
+            {
+              label: 'Seções da página',
+              description: en
+                ? 'Mesmas seções, na MESMA ordem do case em português: o site casa uma com a outra pela posição. Imagens vêm do português.'
+                : 'Arraste para mudar a ordem. Mudou a ordem? Mude também no case (EN).',
+            },
+          ),
+        },
+        { label: 'Página do case' },
+      ),
+    },
+  });
+
 export default config({
   // PUBLIC_KEYSTATIC_STORAGE=github força o modo GitHub também no dev (útil para testar o login).
   storage:
@@ -34,177 +226,25 @@ export default config({
     navigation: {
       'Home': ['home', 'sobre'],
       'Projetos': ['cases'],
+      'English': ['homeEn', 'sobreEn', 'casesEn'],
     },
   },
   collections: {
-    cases: collection({
-      label: 'Cases',
-      slugField: 'cliente',
-      path: 'src/content/cases/*',
-      format: { data: 'json' },
-      columns: ['cliente', 'periodo', 'formato'],
-      schema: {
-        cliente: fields.slug({
-          name: { label: 'Cliente', validation: { isRequired: true } },
-          slug: { label: 'Endereço da página', description: 'Vira /cases/<endereço>. Evite mudar depois de publicado.' },
-        }),
-        periodo: fields.text({ label: 'Ano ou período', description: 'Ex.: 2025, ou 2022 a 2025. Vazio não aparece.' }),
-        titulo: fields.text({ label: 'Título do card na home', validation: { isRequired: true } }),
-        tag: fields.text({ label: 'Etiqueta', description: 'Ex.: Design system, Website.' }),
-        formato: fields.select({
-          label: 'Formato da página',
-          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, em fundo escuro, feature por feature (ex.: K2L).',
-          options: [
-            { label: 'Sistema', value: 'sistema' },
-            { label: 'Narrativa', value: 'narrativa' },
-            { label: 'Galeria', value: 'galeria' },
-          ],
-          defaultValue: 'sistema',
-        }),
-        capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9, de preferência a cena gerada no Gemini.'),
-        logo: fields.image({
-          label: 'Logo do cliente (SVG)',
-          description: 'Aparece em branco por cima da capa. SVG de uma cor, com fundo transparente. Vazio: aparece o nome do cliente.',
-          directory: 'src/assets/cases',
-          publicPath: '../../assets/cases/',
-        }),
-        capaAlt: fields.text({ label: 'Descrição da capa (acessibilidade)' }),
-        site: fields.url({ label: 'Site no ar (opcional)', description: 'Endereço completo, com https://. Vira o botão "Ver o site" na página do case.' }),
-        publicada: fields.checkbox({
-          label: 'Página do case publicada',
-          description: 'Ligado: o card vira link para a página do case. Desligado: o card aparece sem link.',
-          defaultValue: false,
-        }),
-        pagina: fields.object(
-          {
-            descricao: fields.text({ label: 'Descrição para Google e redes', multiline: true }),
-            titulo: titulo('Título da página'),
-            intro: fields.text({ label: 'Introdução', description: 'Duas ou três frases logo abaixo do título.', multiline: true }),
-            escopo: fields.array(fields.text({ label: 'Etiqueta' }), {
-              label: 'Escopo',
-              description: 'Etiquetas na ficha. Ex.: Discovery, UX/UI, Design system, IA.',
-              itemLabel: (p) => p.value,
-            }),
-            ficha: fields.array(
-              fields.object({
-                rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Ano, Cliente, Indústria, Papel.' }),
-                valor: fields.text({ label: 'Valor' }),
-              }),
-              { label: 'Ficha técnica', itemLabel: (p) => `${p.fields.rotulo.value}: ${p.fields.valor.value}` },
-            ),
-            secoes: fields.blocks(
-              {
-                texto: {
-                  label: 'Texto',
-                  itemLabel: (p) => `${p.fields.rotulo.value || 'Texto'}: ${p.fields.titulo.fields.forte.value}`,
-                  schema: fields.object({
-                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Desafio, Abordagem, Resultado.' }),
-                    titulo: titulo('Frase'),
-                    texto: fields.text({ label: 'Texto', multiline: true }),
-                    metrica: fields.object(
-                      {
-                        numero: fields.text({ label: 'Número', description: 'Só número real e verificável.' }),
-                        legenda: fields.text({ label: 'Legenda do número' }),
-                      },
-                      { label: 'Métrica (opcional)' },
-                    ),
-                  }),
-                },
-                imagem: {
-                  label: 'Imagem',
-                  itemLabel: (p) => `Imagem: ${p.fields.alt.value}`,
-                  schema: fields.object({
-                    imagem: imagemCase('Imagem'),
-                    alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
-                    legenda: fields.text({ label: 'Legenda', description: 'Opcional. Uma linha embaixo da imagem.' }),
-                  }),
-                },
-                galeria: {
-                  label: 'Galeria (várias imagens)',
-                  itemLabel: (p) => `Galeria: ${p.fields.imagens.elements.length} imagens`,
-                  schema: fields.object({
-                    imagens: fields.array(
-                      fields.object({
-                        imagem: imagemCase('Imagem'),
-                        alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
-                      }),
-                      { label: 'Imagens', description: 'Duas por linha; uma sozinha ocupa a largura toda.', itemLabel: (p) => p.fields.alt.value || 'Imagem' },
-                    ),
-                    legenda: fields.text({ label: 'Legenda', description: 'Opcional.' }),
-                  }),
-                },
-                feature: {
-                  label: 'Feature (texto ao lado de imagem)',
-                  itemLabel: (p) => `Feature: ${p.fields.titulo.value}`,
-                  schema: fields.object({
-                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
-                    titulo: fields.text({ label: 'Título' }),
-                    texto: fields.text({ label: 'Texto', multiline: true }),
-                    imagem: imagemCase('Imagem'),
-                    alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
-                    etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Ex.: 1920, 1440, 744, 390.', itemLabel: (p) => p.value }),
-                    lado: fields.select({
-                      label: 'Imagem do lado',
-                      options: [
-                        { label: 'Direito', value: 'direita' },
-                        { label: 'Esquerdo', value: 'esquerda' },
-                      ],
-                      defaultValue: 'direita',
-                    }),
-                  }),
-                },
-                decisoes: {
-                  label: 'Decisões (cards lado a lado)',
-                  itemLabel: (p) => `${p.fields.rotulo.value || 'Decisões'}: ${p.fields.titulo.fields.forte.value}`,
-                  schema: fields.object({
-                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Decisões.' }),
-                    titulo: titulo('Frase'),
-                    itens: fields.array(
-                      fields.object({
-                        rotulo: fields.text({ label: 'Rótulo do card', description: 'Opcional. Ex.: Linha de base, Decisão 1.' }),
-                        titulo: fields.text({ label: 'O que foi decidido', description: 'Uma linha.' }),
-                        texto: fields.text({ label: 'Por quê', description: 'Até duas frases.', multiline: true }),
-                      }),
-                      { label: 'Decisões', description: 'De 1 a 3 cards. Vazio não aparece.', itemLabel: (p) => p.fields.titulo.value, validation: { length: { max: 3 } } },
-                    ),
-                  }),
-                },
-                destaque: {
-                  label: 'Número em destaque (card escuro)',
-                  itemLabel: (p) => `${p.fields.rotulo.value || 'Número'}: ${p.fields.numero.value}`,
-                  schema: fields.object({
-                    rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Resultado, Linha de base.' }),
-                    numero: fields.text({ label: 'Número', description: 'Só número real e verificável.', validation: { isRequired: true } }),
-                    legenda: fields.text({ label: 'Legenda', multiline: true }),
-                  }),
-                },
-                ia: {
-                  label: 'IA neste projeto (bloco azul)',
-                  itemLabel: () => 'IA neste projeto',
-                  schema: fields.object({
-                    titulo: fields.text({ label: 'Frase' }),
-                    itens: fields.array(
-                      fields.object({
-                        rotulo: fields.text({ label: 'Rótulo' }),
-                        texto: fields.text({ label: 'Texto', multiline: true }),
-                      }),
-                      { label: 'Itens', itemLabel: (p) => p.fields.rotulo.value },
-                    ),
-                  }),
-                },
-              },
-              { label: 'Seções da página', description: 'Arraste para mudar a ordem.' },
-            ),
-          },
-          { label: 'Página do case' },
-        ),
-      },
-    }),
+    cases: cases(false),
+    casesEn: cases(true),
   },
   singletons: {
-    home: singleton({
-      label: 'Home',
-      path: 'src/content/home/',
+    home: home(false),
+    sobre: sobre(false),
+    homeEn: home(true),
+    sobreEn: sobre(true),
+  },
+});
+
+function home(en: boolean) {
+  return singleton({
+      label: en ? `Home${EN}` : 'Home',
+      path: en ? 'src/content/en/home/' : 'src/content/home/',
       format: { data: 'json' },
       schema: {
         hero: fields.object(
@@ -220,14 +260,16 @@ export default config({
           {
             titulo: titulo('Título'),
             periodo: fields.text({ label: 'Período mostrado ao lado', description: 'Ex.: 2022 a 2026' }),
-            ordem: fields.array(
-              fields.relationship({ label: 'Case', collection: 'cases', validation: { isRequired: true } }),
-              {
-                label: 'Cases na home, na ordem',
-                description: 'Arraste para reordenar. Case fora desta lista não aparece na home.',
-                itemLabel: (p) => p.value ?? 'Escolha um case',
-              },
-            ),
+            ...soPt(en, {
+              ordem: fields.array(
+                fields.relationship({ label: 'Case', collection: 'cases', validation: { isRequired: true } }),
+                {
+                  label: 'Cases na home, na ordem',
+                  description: 'Arraste para reordenar. Case fora desta lista não aparece na home.',
+                  itemLabel: (p) => p.value ?? 'Escolha um case',
+                },
+              ),
+            }),
           },
           { label: 'Projetos' },
         ),
@@ -256,13 +298,15 @@ export default config({
                 }),
                 nome: fields.text({ label: 'Nome', description: 'Só nome e sobrenome.', validation: { isRequired: true } }),
                 cargo: fields.text({ label: 'Cargo e empresa', description: 'Ex.: Head de Produto · Bluecyber' }),
-                foto: fields.image({
-                  label: 'Foto',
-                  description: 'Quadrada. Vazio: aparecem as iniciais.',
-                  directory: 'src/assets/depoimentos',
-                  publicPath: '../../assets/depoimentos/',
+                ...soPt(en, {
+                  foto: fields.image({
+                    label: 'Foto',
+                    description: 'Quadrada. Vazio: aparecem as iniciais.',
+                    directory: 'src/assets/depoimentos',
+                    publicPath: '../../assets/depoimentos/',
+                  }),
+                  case: fields.relationship({ label: 'Case relacionado (opcional)', description: 'Se a página do case estiver publicada, aparece o link.', collection: 'cases' }),
                 }),
-                case: fields.relationship({ label: 'Case relacionado (opcional)', description: 'Se a página do case estiver publicada, aparece o link.', collection: 'cases' }),
               }),
               { label: 'Depoimentos', description: 'Só depoimento real, com autorização. Vazio esconde a seção.', itemLabel: (p) => p.fields.nome.value },
             ),
@@ -274,14 +318,16 @@ export default config({
             titulo: titulo('Título'),
             habitos: fields.array(
               fields.object({
-                icone: fields.select({
-                  label: 'Ícone',
-                  options: [
-                    { label: 'Grade (sistema)', value: 'grade' },
-                    { label: 'Código', value: 'codigo' },
-                    { label: 'Documento', value: 'doc' },
-                  ],
-                  defaultValue: 'grade',
+                ...soPt(en, {
+                  icone: fields.select({
+                    label: 'Ícone',
+                    options: [
+                      { label: 'Grade (sistema)', value: 'grade' },
+                      { label: 'Código', value: 'codigo' },
+                      { label: 'Documento', value: 'doc' },
+                    ],
+                    defaultValue: 'grade',
+                  }),
                 }),
                 titulo: fields.text({ label: 'Título' }),
                 texto: fields.text({ label: 'Texto', multiline: true }),
@@ -301,7 +347,7 @@ export default config({
                 empresa: fields.text({ label: 'Empresa' }),
                 resumo: fields.text({ label: 'Resumo (uma linha)' }),
                 detalhe: fields.text({ label: 'Detalhe (abre no hover)', multiline: true }),
-                atual: fields.checkbox({ label: 'Emprego atual (ponto azul)', defaultValue: false }),
+                ...soPt(en, { atual: fields.checkbox({ label: 'Emprego atual (ponto azul)', defaultValue: false }) }),
               }),
               { label: 'Paradas', itemLabel: (p) => `${p.fields.periodo.value} · ${p.fields.empresa.value}` },
             ),
@@ -316,29 +362,36 @@ export default config({
           { label: 'Contato' },
         ),
       },
-    }),
-    sobre: singleton({
-      label: 'Sobre mim e links',
-      path: 'src/content/sobre/',
+    });
+}
+
+function sobre(en: boolean) {
+  return singleton({
+      label: en ? `Sobre mim${EN}` : 'Sobre mim e links',
+      path: en ? 'src/content/en/sobre/' : 'src/content/sobre/',
       format: { data: 'json' },
       schema: {
-        retrato: fields.image({
-          label: 'Retrato',
-          description: 'Também aparece no menu. Quadrado ou 4:5.',
-          directory: 'src/assets/sobre',
-          publicPath: '../../assets/sobre/',
-          validation: { isRequired: true },
+        ...soPt(en, {
+          retrato: fields.image({
+            label: 'Retrato',
+            description: 'Também aparece no menu e na abertura do site. Quadrado ou 4:5.',
+            directory: 'src/assets/sobre',
+            publicPath: '../../assets/sobre/',
+            validation: { isRequired: true },
+          }),
         }),
         titulo: titulo('Título'),
         texto: fields.text({ label: 'Texto', multiline: true }),
         foraDoTrabalho: fields.text({ label: 'Fora do trabalho', description: 'Uma linha. Vazio não aparece.' }),
         fotos: fields.array(
           fields.object({
-            imagem: fields.image({
-              label: 'Foto',
-              directory: 'src/assets/sobre',
-              publicPath: '../../assets/sobre/',
-              validation: { isRequired: true },
+            ...soPt(en, {
+              imagem: fields.image({
+                label: 'Foto',
+                directory: 'src/assets/sobre',
+                publicPath: '../../assets/sobre/',
+                validation: { isRequired: true },
+              }),
             }),
             alt: fields.text({ label: 'Descrição da foto (acessibilidade)' }),
           }),
@@ -347,15 +400,16 @@ export default config({
         base: fields.text({ label: 'Base' }),
         modelo: fields.text({ label: 'Modelo de trabalho' }),
         idiomas: fields.text({ label: 'Idiomas' }),
-        email: fields.text({ label: 'E-mail' }),
-        linkedin: fields.url({ label: 'LinkedIn', description: 'Vazio não aparece.' }),
+        ...soPt(en, {
+          email: fields.text({ label: 'E-mail' }),
+          linkedin: fields.url({ label: 'LinkedIn', description: 'Vazio não aparece.' }),
+        }),
         curriculo: fields.file({
-          label: 'Currículo em PDF',
-          description: 'Vazio não aparece.',
-          directory: 'public/arquivos',
-          publicPath: '/arquivos/',
+          label: en ? 'Currículo em PDF, em inglês' : 'Currículo em PDF',
+          description: en ? 'Vazio: o site em inglês usa o currículo em português.' : 'Vazio não aparece.',
+          directory: en ? 'public/arquivos/en' : 'public/arquivos',
+          publicPath: en ? '/arquivos/en/' : '/arquivos/',
         }),
       },
-    }),
-  },
-});
+    });
+}

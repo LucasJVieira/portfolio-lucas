@@ -1,0 +1,53 @@
+---
+// Home nas duas línguas (a língua vem do endereço: / ou /en/). Páginas em src/pages/index.astro e src/pages/en/index.astro.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PillNav from '../components/PillNav.astro';
+import Logos from '../components/Logos.astro';
+import Projetos from '../components/Projetos.astro';
+import PorQue from '../components/PorQue.astro';
+import Como from '../components/Como.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Sobre from '../components/Sobre.astro';
+import Trajetoria from '../components/Trajetoria.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../data/site';
+import { linguaDe, traduz } from '../i18n/ui';
+import { getSobre } from '../data/conteudo';
+
+// Dados estruturados para buscadores: quem é a pessoa deste site. Só o que já está público na página.
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const sobre = await getSobre(lingua);
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nome,
+  jobTitle: t('site.cargo'),
+  description: t('site.descricao'),
+  ...(Astro.site ? { url: new URL(lingua === 'en' ? '/en/' : '/', Astro.site).href } : {}),
+  ...(sobre.linkedin ? { sameAs: [sobre.linkedin] } : {}),
+};
+---
+
+<Base dados={dados}>
+  <Hero />
+  <PillNav />
+  <main id="conteudo">
+    <Logos />
+    <Projetos />
+    <PorQue />
+    <Como />
+    <Depoimentos />
+    <Sobre />
+    <Trajetoria />
+    <div style="background: #ffffff; padding-top: 12px">
+      <Contato />
+    </div>
+  </main>
+  <Rodape />
+  <script>
+    import '../scripts/home';
+  </script>
+</Base>

@@ -1,6 +1,8 @@
 ---
 // Ficha do case no estilo Wirkus: rótulos do painel (Ano, Cliente, Indústria...) e o escopo em etiquetas.
 interface Props { ficha: { rotulo: string; valor: string }[]; escopo: string[]; site?: string; escuro?: boolean }
+import { linguaDe, traduz } from '../../i18n/ui';
+const t = traduz(linguaDe(Astro.currentLocale));
 const { ficha, escopo, site = '', escuro = false } = Astro.props;
 const dominio = site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const linha = escuro ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.14)';
@@ -18,13 +20,13 @@ const itens = ficha.filter((f) => f.rotulo && f.valor);
     ))}
     {site && (
       <div style={`display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid ${linha}`}>
-        <dt class="t-cap" style={`color: ${rot}`}>Site no ar</dt>
+        <dt class="t-cap" style={`color: ${rot}`}>{t('case.site')}</dt>
         <dd class="t-title"><a class="cs-site" href={site} target="_blank" rel="noopener">{dominio}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8" /></svg></a></dd>
       </div>
     )}
     {escopo.length > 0 && (
       <div style={`display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid ${linha}`}>
-        <dt class="t-cap" style={`color: ${rot}`}>Escopo</dt>
+        <dt class="t-cap" style={`color: ${rot}`}>{t('case.escopo')}</dt>
         <dd style="display: flex; flex-wrap: wrap; gap: 6px">{escopo.map((x) => <span class="cs-chip t-cap">{x}</span>)}</dd>
       </div>
     )}

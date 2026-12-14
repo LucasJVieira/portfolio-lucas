@@ -1,0 +1,13 @@
+---
+// Páginas de case em inglês: /en/cases/<slug>. Só para case publicado e com a página traduzida no painel.
+import Case from '../../../paginas/Case.astro';
+import { getCases, slugsEn } from '../../../data/conteudo';
+
+export async function getStaticPaths() {
+  const en = await slugsEn();
+  const cases = (await getCases('en')).filter((c) => en.has(c.id));
+  return cases.map((c) => ({ params: { slug: c.id }, props: { c: c.data, slug: c.id, temOutra: true } }));
+}
+---
+
+<Case {...Astro.props} />

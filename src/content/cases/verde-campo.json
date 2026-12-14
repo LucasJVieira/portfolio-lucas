@@ -4,18 +4,19 @@
   "titulo": "Redesign do site de uma marca de lácteos",
   "tag": "Website",
   "formato": "galeria",
+  "fundo": "claro",
   "capa": "../../assets/cases/verde-campo/capa.webp",
   "logo": "../../assets/cases/verde-campo/logo.svg",
   "capaAlt": "Notebook e celular numa bancada de cozinha com a home do site da Verde Campo nas duas telas",
-  "site": "",
+  "site": "https://www.verdecampo.com.br/bra/pt",
   "publicada": true,
   "pagina": {
-    "descricao": "Case Verde Campo: redesign do site institucional da marca de lácteos da Coca-Cola, feito pela Wigoo em 2023.",
+    "descricao": "Case Verde Campo: redesign do site da marca de lácteos que em 2023 pertencia à Coca-Cola, feito pela Wigoo.",
     "titulo": {
       "forte": "Verde Campo.",
-      "suave": "Uma marca de cores vivas, legível para todo mundo"
+      "suave": "A pioneira do sem lactose no Brasil"
     },
-    "intro": "A Verde Campo é a marca de lácteos da Coca-Cola. O redesign do site institucional foi feito pela Wigoo entre julho e setembro de 2023. Conduzi o design no Figma e defendi com o cliente as escolhas de contraste, para a paleta da marca continuar legível para todo mundo.",
+    "intro": "Marca de lácteos de Lavras (MG), criadora da linha LacFree e, em 2023, parte da Coca-Cola. Pela Wigoo, conduzi em 3 meses o redesign do site institucional e defendi com o cliente o contraste, para a paleta viva da marca seguir legível para todo mundo.",
     "escopo": [
       "Web design",
       "Responsivo",
@@ -56,7 +57,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "imagem": "../../assets/cases/verde-campo/01-home.webp",
+          "imagem": "../../assets/cases/verde-campo/pagina/secoes/1/value/imagem.webp",
           "alt": "Home da Verde Campo no desktop em três colunas: banner, Nossas Linhas, produtos, vídeo, benefícios e chamada para a loja",
           "legenda": "A Home apresenta as linhas, leva para receitas e mantém o Onde comprar sempre no topo."
         }
@@ -67,7 +68,7 @@
           "rotulo": "Produtos",
           "titulo": "Cada linha com sua cor, cada produto com sua página",
           "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne o que a pessoa procura antes de comprar e sugere receitas com ele.",
-          "imagem": "../../assets/cases/verde-campo/02-linhas-e-produto.webp",
+          "imagem": "../../assets/cases/verde-campo/pagina/secoes/2/value/imagem.webp",
           "alt": "Página de produtos e detalhe de um iogurte da Verde Campo no desktop",
           "etiquetas": [
             "Linhas",
@@ -96,7 +97,7 @@
           "rotulo": "Receitas",
           "titulo": "Receita como porta de entrada para o produto",
           "texto": "A página de receitas lista os preparos com os produtos da marca. Cada receita leva de volta ao produto usado.",
-          "imagem": "../../assets/cases/verde-campo/04-receitas.webp",
+          "imagem": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem.webp",
           "alt": "Página de receitas da Verde Campo em um notebook e uma receita aberta no celular",
           "etiquetas": [
             "Receitas",
@@ -111,7 +112,7 @@
           "rotulo": "Onde comprar",
           "titulo": "A pergunta mais comum tem botão próprio",
           "texto": "Onde comprar fica no topo de todas as páginas e abre uma página só para isso, também no celular.",
-          "imagem": "../../assets/cases/verde-campo/05-onde-comprar.webp",
+          "imagem": "../../assets/cases/verde-campo/pagina/secoes/5/value/imagem.webp",
           "alt": "Página Onde comprar da Verde Campo em um notebook e em um celular, com a busca por CEP ou cidade",
           "etiquetas": [
             "Topo fixo",
@@ -126,7 +127,7 @@
           "rotulo": "Atendimento",
           "titulo": "Dúvida e reclamação em caminhos separados",
           "texto": "A página de dúvidas separa os dois assuntos em formulários próprios, que no celular abrem como modais.",
-          "imagem": "../../assets/cases/verde-campo/06-duvidas.webp",
+          "imagem": "../../assets/cases/verde-campo/pagina/secoes/6/value/imagem.webp",
           "alt": "Formulário de dúvida da Verde Campo em um notebook e formulário de reclamação no celular",
           "etiquetas": [
             "Formulários",
@@ -140,11 +141,11 @@
         "value": {
           "imagens": [
             {
-              "imagem": "../../assets/cases/verde-campo/07-nossa-historia.webp",
+              "imagem": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/0/imagem.webp",
               "alt": "Página Nossa história da Verde Campo em um notebook"
             },
             {
-              "imagem": "../../assets/cases/verde-campo/08-blog.webp",
+              "imagem": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/1/imagem.webp",
               "alt": "Artigo e página do blog da Verde Campo no desktop"
             }
           ],
@@ -156,15 +157,15 @@
         "value": {
           "imagens": [
             {
-              "imagem": "../../assets/cases/verde-campo/09-home-mobile.webp",
+              "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem.webp",
               "alt": "Topo da Home da Verde Campo no celular"
             },
             {
-              "imagem": "../../assets/cases/verde-campo/10-menu-mobile.webp",
+              "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/1/imagem.webp",
               "alt": "Menu aberto e topo da Home da Verde Campo em dois celulares"
             },
             {
-              "imagem": "../../assets/cases/verde-campo/11-linhas-mobile.webp",
+              "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/2/imagem.webp",
               "alt": "Produtos e linhas da Verde Campo em três celulares"
             }
           ],

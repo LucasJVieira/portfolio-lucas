@@ -2,7 +2,9 @@
 // Por que me chamar: só texto. Título em dois tons de um lado e o parágrafo do outro, na grade de 12 colunas.
 // Sem cards, ícones nem botões (escolha do Lucas). Sem texto no painel, a seção some.
 import { getHome } from '../data/conteudo';
-const { porQue } = await getHome();
+import { linguaDe } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const { porQue } = await getHome(lingua);
 const paragrafos = (porQue?.texto ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 ---
 

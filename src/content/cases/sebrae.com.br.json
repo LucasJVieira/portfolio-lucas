@@ -1,0 +1,219 @@
+{
+  "cliente": "Sebrae",
+  "periodo": "2026",
+  "titulo": "Design system que chega ao código",
+  "tag": "Design system, UX/UI design",
+  "formato": "sistema",
+  "fundo": "claro",
+  "capa": "../../assets/cases/sebrae.com.br/capa.webp",
+  "logo": "../../assets/cases/sebrae.com.br/logo.svg",
+  "capaAlt": "Capa do case Sebrae: componentes do design system",
+  "publicada": true,
+  "pagina": {
+    "descricao": "Case Sebrae: governança do design system do portal e do app, da medição do código ao handoff.",
+    "titulo": {
+      "forte": "Sebrae.",
+      "suave": "O maior apoio a pequenos negócios do Brasil"
+    },
+    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Na Publicis, cuido do design system dos dois: catalogamos 109 componentes para unificar e medi a linha de base, só 1,7% do código novo usava os tokens.",
+    "escopo": [
+      "Design system",
+      "Componentes",
+      "Handoff",
+      "Acessibilidade",
+      "IA"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "2026"
+      },
+      {
+        "rotulo": "Cliente",
+        "valor": "Sebrae, pela Publicis"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Setor público, apoio a pequenos negócios"
+      },
+      {
+        "rotulo": "Papel",
+        "valor": "Product Designer Sênior"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Contexto",
+          "titulo": {
+            "forte": "Um portal nacional e um app.",
+            "suave": "O mesmo sistema por trás dos dois."
+          },
+          "texto": "Entrei no portal em abril de 2026 e assumi o app em setembro. O design system já existia no Figma. Meu trabalho é fazer ele chegar ao código, sem parar dois produtos que crescem todo mês.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: visão geral do design system, com os grupos de componentes lado a lado em fundo liso, sem mockup · foco: a amplitude do sistema, nenhum componente em destaque · fonte: arquivo New UI kit no Figma, a indicar pelo Lucas]",
+          "legenda": "Portal e app partem da mesma biblioteca. O desafio era ela aparecer no código."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Diagnóstico",
+          "titulo": {
+            "forte": "Antes de propor, medir.",
+            "suave": "O Figma não contava a história toda."
+          },
+          "texto": "Medi como o código novo usava o sistema. A biblioteca era importada, mas os tokens quase nunca: cor, espaço e tipografia eram escritos à mão, tela por tela.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Linha de base",
+          "numero": "1,7%",
+          "legenda": "do código novo usava tokens do sistema em novembro de 2026. A próxima medição mostra o depois."
+        }
+      },
+      {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisões",
+          "titulo": {
+            "forte": "Três escolhas",
+            "suave": "que definem o trabalho."
+          },
+          "itens": [
+            {
+              "rotulo": "Migração",
+              "titulo": "Unificar por demanda, não num mutirão.",
+              "texto": "Parar o time para migrar 109 componentes custaria meses. Cada tela tocada já sai no componente unificado."
+            },
+            {
+              "rotulo": "Componente",
+              "titulo": "Um card base com slots no lugar de templates fechados.",
+              "texto": "Os templates foram estimados em 6 meses de desenvolvimento. Um componente com cabeçalho, corpo e rodapé cobre 12 categorias de conteúdo."
+            },
+            {
+              "rotulo": "Acessibilidade",
+              "titulo": "Tirar o plugin de cima do botão principal.",
+              "texto": "No mobile do portal, elementos flutuantes escondiam a ação principal. Tudo foi para uma barra utilitária, e a acessibilidade entrou no guia de handoff."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Catálogo",
+          "titulo": "109 componentes, 21 grupos",
+          "texto": "Juntei componentes que faziam a mesma coisa com nomes e estilos diferentes. A IA agrupou os parecidos; o que vira um só, decidi eu, grupo por grupo.",
+          "imagem": "../../assets/cases/sebrae.com.br/pagina/secoes/5/value/imagem.webp",
+          "alt": "Componentes do design system do Sebrae e suas variantes",
+          "etiquetas": [
+            "Inventário",
+            "Unificação"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Card base",
+          "titulo": "Um card, 12 categorias de conteúdo",
+          "texto": "Em vez de um template fechado para cada tipo de conteúdo, um card com três slots: cabeçalho, corpo e rodapé. Cada categoria preenche os slots do seu jeito.",
+          "alt": "[IMAGEM: anatomia do card base em fundo liso, com os três slots (cabeçalho, corpo e rodapé) marcados e nomeados · foco: os slots, não o conteúdo dentro deles · ao lado, 2 ou 3 variações do mesmo card preenchidas · fonte: Figma do Sebrae, a indicar pelo Lucas]",
+          "etiquetas": [
+            "Slots",
+            "Composição"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Estados",
+          "titulo": "Cada estado escrito, não imaginado",
+          "texto": "A documentação de cada componente mostra todas as combinações de tamanho, variante e estado numa matriz. Quem desenvolve não precisa adivinhar o hover, o foco ou o desabilitado.",
+          "alt": "[IMAGEM: matriz de estados do botão em fundo liso, recortada para ler os rótulos de linha e coluna · foco: uma linha de estados (padrão, hover, foco, desabilitado) legível · fonte: New UI kit, página button 40000007:605, frame Component 9068:26637 com o component set 8342:13347 por cima]",
+          "etiquetas": [
+            "Variantes",
+            "Estados",
+            "Tamanhos"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Acessibilidade",
+          "titulo": "Uma barra para o que flutuava",
+          "texto": "O plugin de acessibilidade e outros elementos flutuantes cobriam o botão principal no celular. Eles foram para uma barra utilitária, e a regra entrou no guia de handoff.",
+          "alt": "[IMAGEM: documentação do componente da barra utilitária em fundo liso, com os itens que antes flutuavam · foco: a barra e a ordem dos itens · sem tela de produto do portal · fonte: Figma do Sebrae, a indicar pelo Lucas]",
+          "etiquetas": [
+            "Mobile",
+            "Barra utilitária"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Handoff",
+          "titulo": "Um kit que chega a quem não tem Dev Mode",
+          "texto": "Cada fluxo sai com regras, estados e acessibilidade de cada tela. O time de desenvolvimento não tinha Dev Mode, então o kit também sai em Markdown.",
+          "imagem": "../../assets/cases/sebrae.com.br/pagina/secoes/9/value/imagem.webp",
+          "alt": "Kit de handoff de fluxos do Sebrae",
+          "etiquetas": [
+            "Fluxos",
+            "Regras",
+            "Markdown"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "ia",
+        "value": {
+          "titulo": "A IA mediu e catalogou. As decisões foram minhas.",
+          "itens": [
+            {
+              "rotulo": "Diagnóstico",
+              "texto": "Escrevi os prompts da análise que mediu o uso de tokens no código."
+            },
+            {
+              "rotulo": "Catálogo",
+              "texto": "A IA agrupou componentes parecidos. O que unificar, decidi eu."
+            },
+            {
+              "rotulo": "Handoff",
+              "texto": "O rascunho da documentação sai do arquivo. Eu reviso antes de entregar."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "O que vem",
+          "titulo": {
+            "forte": "Um design system só existe",
+            "suave": "quando chega ao código."
+          },
+          "texto": "A linha de base de 1,7% virou a régua do trabalho. A próxima medição diz se unificar por demanda está funcionando, e é com ela que este case continua.",
+          "metrica": {}
+        }
+      }
+    ]
+  }
+}

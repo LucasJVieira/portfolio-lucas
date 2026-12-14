@@ -4,6 +4,7 @@
   "titulo": "O site de uma empresa que gerencia carreiras artísticas",
   "tag": "Website",
   "formato": "galeria",
+  "fundo": "escuro",
   "capa": "../../assets/cases/k2l/capa.webp",
   "logo": "../../assets/cases/k2l/logo.svg",
   "capaAlt": "Notebook e celular num palco com a home do site da K2L nas duas telas",
@@ -12,10 +13,10 @@
   "pagina": {
     "descricao": "Case K2L: site institucional de uma empresa de carreira artística, desenhado via Catency em 2024, com 9 páginas, componentes e tokens de cor.",
     "titulo": {
-      "forte": "Um site para a K2L,",
-      "suave": "que há mais de 20 anos gerencia carreiras artísticas"
+      "forte": "K2L.",
+      "suave": "Mais de 20 anos fazendo carreira artística"
     },
-    "intro": "A K2L trabalha com carreira artística há mais de 20 anos e não tinha um site institucional próprio: a marca vivia no Instagram e em páginas de curso soltas. Desenhei o site via agência Catency, do kickoff em setembro de 2024 às últimas revisões no início de 2025.",
+    "intro": "A K2L gerencia carreiras de artistas há mais de 20 anos e vivia só no Instagram. Pela Catency, desenhei o primeiro site da marca: 9 páginas, componentes e tokens de cor. A vitrine foi pensada para 8 artistas e hoje segura cerca de 47 sem mudar o layout.",
     "escopo": [
       "Arquitetura de informação",
       "Web design",

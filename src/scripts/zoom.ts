@@ -1,8 +1,9 @@
 // Ampliar imagem ao toque ou clique: abre a prancha em tela cheia num <dialog>, com rolagem para explorar.
 const dlg = document.createElement('dialog');
 dlg.className = 'zoomd';
-dlg.setAttribute('aria-label', 'Imagem ampliada');
-dlg.innerHTML = '<div class="zin"><img alt="" /></div><button class="zx" type="button" aria-label="Fechar">×</button>';
+const en = document.documentElement.lang.startsWith('en');
+dlg.setAttribute('aria-label', en ? 'Enlarged image' : 'Imagem ampliada');
+dlg.innerHTML = '<div class="zin"><img alt="" /></div><button class="zx" type="button" aria-label="' + (en ? 'Close' : 'Fechar') + '">×</button>';
 document.body.append(dlg);
 const img = dlg.querySelector('img')!;
 dlg.querySelector('.zx')!.addEventListener('click', () => dlg.close());

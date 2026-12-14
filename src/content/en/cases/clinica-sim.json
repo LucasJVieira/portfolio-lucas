@@ -1,0 +1,196 @@
+{
+  "cliente": "Clínica SiM",
+  "periodo": "2023",
+  "titulo": "A full website for a network of clinics",
+  "tag": "Website",
+  "capaAlt": "Laptop and phone on a light desk, both showing the Clínica SiM home page",
+  "pagina": {
+    "descricao": "Clínica SiM case study: website for a network of clinics, from sitemap to handoff, with search by specialty, exam or symptom and the SiM+ membership.",
+    "titulo": {
+      "forte": "Clínica SiM.",
+      "suave": "Affordable care across Brazil's Northeast"
+    },
+    "intro": "A network of affordable clinics that has served over 2 million patients, with 250K+ members on its SiM+ plan. In 2023 I designed the whole website: 17 pages on desktop and mobile, from sitemap to handoff, with search by specialty, exam or symptom.",
+    "escopo": [
+      "Sitemap",
+      "Web design",
+      "Responsive",
+      "Color tokens",
+      "Handoff"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Year",
+        "valor": "2023"
+      },
+      {
+        "rotulo": "Client",
+        "valor": "Clínica SiM"
+      },
+      {
+        "rotulo": "Industry",
+        "valor": "Healthcare"
+      },
+      {
+        "rotulo": "Role",
+        "valor": "UX/UI Designer, end to end"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Challenge",
+          "titulo": {
+            "forte": "Affordable care only works",
+            "suave": "if people find what they need."
+          },
+          "texto": "The network offers low-cost consultations and exams, plus a membership, SiM+, that lowers the price even more. The site had to take each person from doubt to booking and show the membership's value without pushing it."
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Clínica SiM sitemap: the Home links search, specialties, locations, exams, symptoms, doctors, blog and SiM+",
+          "legenda": "17 pages in the sitemap, each designed for desktop and mobile."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Home",
+          "titulo": "Search comes first",
+          "texto": "The top of the Home is the main task: search by specialty, exam or symptom, pick a location and see the regular price next to the SiM+ price before booking.",
+          "alt": "Top of the Clínica SiM Home on a laptop, with search by specialty and the price with the SiM+ membership",
+          "etiquetas": [
+            "Specialty",
+            "Exam",
+            "Symptom",
+            "Location"
+          ]
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Full Home on desktop with the specialties menu open",
+          "legenda": "From top to footer, the Home repeats the same invitation: find care and book."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Three ways in",
+          "titulo": "Specialty, exam or symptom",
+          "texto": "Not everyone knows the name of the specialty they need. So search has three entry points, and each leads to a page with the same list and filter pattern.",
+          "alt": "Clínica SiM specialties, exams and locations pages side by side",
+          "etiquetas": [
+            "Specialties",
+            "Exams",
+            "Symptoms"
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Catalog",
+          "titulo": "Packages and doctors on the same pattern",
+          "texto": "Exam packages and the doctor list share the same list and detail structure. The detail page gathers what people need to decide before booking, and whoever learns one page already knows the others.",
+          "alt": "Clínica SiM packages page and the detail of the STD Check Up package",
+          "etiquetas": [
+            "Packages",
+            "Doctors",
+            "Detail"
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "SiM+",
+          "titulo": "The membership explains its value before asking for sign-up",
+          "texto": "The SiM+ page shows the plan's benefits and leads to two calls to subscribe. The membership line got its own color to be recognized across the site.",
+          "alt": "SiM+ page on a laptop and a phone",
+          "etiquetas": [
+            "Benefits",
+            "Membership"
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Companies",
+          "titulo": "A page for those hiring for their team",
+          "texto": "Besides patients, the network serves companies. The For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
+          "alt": "Clínica SiM For companies page on a laptop, with the contact form",
+          "etiquetas": [
+            "B2B"
+          ]
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "Clínica SiM blog post on a laptop"
+            }
+          ],
+          "legenda": "The blog post follows the same grid as the rest of the site."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "Clínica SiM membership cancellation page on a laptop"
+            }
+          ],
+          "legenda": "Membership cancellation was designed too: leaving is as clear as joining."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "Clínica SiM Home on a phone"
+            },
+            {
+              "alt": "Menu open and top of the Clínica SiM Home on two phones"
+            },
+            {
+              "alt": "Clínica SiM packages page on two phones"
+            }
+          ],
+          "legenda": "On mobile, search stays at the top and catalogs become lists."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "System",
+          "titulo": "Color tokens and documented components",
+          "texto": "I defined color tokens for the brand and the membership line, and documented components with states and properties for the development team.",
+          "alt": "Brand and SiM+ color scales and the button component with its states",
+          "etiquetas": [
+            "Tokens",
+            "States",
+            "Handoff"
+          ]
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Scope",
+          "numero": "17 pages",
+          "legenda": "designed for desktop and mobile, from sitemap to handoff."
+        }
+      }
+    ]
+  }
+}

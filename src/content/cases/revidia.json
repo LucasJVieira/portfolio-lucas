@@ -4,17 +4,18 @@
   "titulo": "Da planilha ao painel: discovery e design system",
   "tag": "Discovery · Design system",
   "formato": "narrativa",
+  "fundo": "escuro",
   "capa": "../../assets/cases/revidia/capa.webp",
   "logo": "../../assets/cases/revidia/logo.svg",
   "capaAlt": "Notebook e celular numa mesa escura com o dashboard da Revidia nas duas telas",
-  "publicada": false,
+  "publicada": true,
   "pagina": {
     "descricao": "Case Revidia: discovery e design system de um painel B2B de campanhas de anúncios, do wireframe aos temas claro e escuro.",
     "titulo": {
-      "forte": "Da planilha ao painel.",
-      "suave": "O começo de um produto de dados"
+      "forte": "Revidia.",
+      "suave": "Um painel de ROI para quem investe em anúncios"
     },
-    "intro": "Quem gerenciava campanhas decidia orçamento em planilhas, calculando ROI à mão. Entrei no início do produto para entender essa rotina, desenhar o painel e criar o sistema que sustenta as telas, nos temas claro e escuro. [confirmar quais telas abaixo foram suas]",
+    "intro": "Quem gerenciava campanhas decidia orçamento em planilha, com ROI calculado à mão. Fiz o discovery com quem decidia isso todo dia, desenhei todas as telas do painel e o design system que sustenta os temas claro e escuro.",
     "escopo": [
       "Discovery",
       "Wireframes",
@@ -24,10 +25,6 @@
       "Mobile"
     ],
     "ficha": [
-      {
-        "rotulo": "Ano",
-        "valor": "[confirmar]"
-      },
       {
         "rotulo": "Cliente",
         "valor": "Revidia"
@@ -70,7 +67,7 @@
             "forte": "Primeiro, ver a planilha sendo usada.",
             "suave": "Depois, desenhar."
           },
-          "texto": "Conversei com quem tomava decisão de orçamento todo dia [confirmar quantas pessoas e formato]. A pergunta de cada um era sempre a mesma: onde colocar mais dinheiro e onde cortar. [completar com o achado principal]",
+          "texto": "Conversei com quem tomava decisão de orçamento todo dia. A pergunta de cada um era sempre a mesma: onde colocar mais dinheiro e onde cortar. Essa pergunta virou a hierarquia do painel.",
           "metrica": {}
         }
       },
@@ -104,7 +101,7 @@
             {
               "rotulo": "Temas",
               "titulo": "Claro e escuro desde o primeiro componente.",
-              "texto": "[confirmar o motivo]"
+              "texto": "Cada componente nasceu com as duas versões, para nenhum tema virar adaptação do outro."
             }
           ]
         }

@@ -1,13 +1,19 @@
 {
   "retrato": "../../assets/sobre/retrato.jpg",
   "titulo": {
-    "forte": "Vim do código.",
-    "suave": "Desenho pensando em quem constrói."
+    "forte": "Eu transformo ideias em produtos digitais ",
+    "suave": "que engajam, convertem e impulsionam negócios."
   },
-  "texto": "Autodidata. Passei por agência, insurtech e um dos maiores portais de serviços do país.",
-  "fotos": [],
+  "texto": "Para mim, design é uma ferramenta estratégica, não apenas estética. Meu trabalho vai além da tela—busco entender o negócio, identificar oportunidades e criar soluções que realmente geram impacto.\n\nCom mais de três anos de experiência, já atuei em InsurTechs, HealthTechs e FinTechs, criando Design Systems, produtos digitais e interfaces escaláveis. Meu background como desenvolvedor me dá uma visão técnica que poucos designers possuem, garantindo que tudo que eu crio seja eficiente, funcional e entregue com qualidade.",
+  "fotos": [
+    {
+      "imagem": "../../assets/sobre/fotos/0/imagem.jpg"
+    }
+  ],
   "base": "Nova Santa Rita, RS",
   "modelo": "Remoto",
   "idiomas": "Português nativo · Inglês B1",
-  "email": "lucasjfvieira@gmail.com"
+  "email": "lucasjfvieira@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/lucasjfvieira/",
+  "curriculo": "/arquivos/curriculo.pdf"
 }
