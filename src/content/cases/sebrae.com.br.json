@@ -142,7 +142,7 @@
         "value": {
           "rotulo": "Estados",
           "titulo": "Cada estado escrito, não imaginado",
-          "texto": "A documentação de cada componente mostra todas as combinações de tamanho, variante e estado numa matriz. Quem desenvolve não precisa adivinhar o hover, o foco ou o desabilitado.",
+          "texto": "A documentação de cada componente mostra todas as combinações de tamanho, variante e estado numa matriz. Quem desenvolve não precisa adivinhar como fica o pressionado, o desabilitado ou o carregando.",
           "alt": "[IMAGEM: matriz de estados do botão em fundo liso, recortada para ler os rótulos de linha e coluna · foco: uma linha de estados (padrão, hover, foco, desabilitado) legível · fonte: New UI kit, página button 40000007:605, frame Component 9068:26637 com o component set 8342:13347 por cima]",
           "etiquetas": [
             "Variantes",
