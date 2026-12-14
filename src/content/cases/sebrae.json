@@ -62,7 +62,8 @@
           "rotulo": "Portal",
           "titulo": "Componentes que quem edita não consegue quebrar",
           "texto": "O portal é montado por editores das unidades estaduais, sem designer ao lado. Cada componente tinha dois usuários: quem visita e quem monta a página. Desenhei destaques de campanha com temas fechados, banners com uma regra simples de qual usar, títulos que se ajustam ao celular e uma barra que tirou os elementos flutuantes de cima do botão principal.",
-          "alt": "[IMAGEM: documentação do Hero Takeover em fundo liso, com os temas lado a lado · foco: os temas fechados que o editor escolhe · sem tela do portal · fonte: FKABxKZpnWG5pz9w3pSmd2, nó 12037:1782]",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp",
+          "alt": "Hero Takeover do portal em três temas fechados, escuro, azul e claro, lado a lado, com textos de exemplo",
           "etiquetas": [
             "Componentes",
             "Regras de uso",
