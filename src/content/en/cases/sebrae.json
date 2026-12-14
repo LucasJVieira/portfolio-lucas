@@ -92,14 +92,6 @@
         }
       },
       {
-        "discriminant": "destaque",
-        "value": {
-          "rotulo": "Catalog",
-          "numero": "109",
-          "legenda": "components cataloged, each with a destination: update, unify, keep, retire or create."
-        }
-      },
-      {
         "discriminant": "texto",
         "value": {
           "rotulo": "Diagnosis",
@@ -108,7 +100,10 @@
             "suave": "count."
           },
           "texto": "I cross-checked Figma against the Storybook (84 components, 13 with versions side by side), 195 recorded screens of the app in production and a code analysis the developer ran from a prompt I wrote. Figma was the target, not what was live. The code used a custom header on 117 screens, and the newest one appeared on none. Figma had 7 kinds of overlay; the app used only the bottom sheet, on 74 screens. In the developer's measurement, only 1.7% of style values in recent code used tokens, against 18.9% in older code. The 109 components went into 8 destinations and 21 unification groups.",
-          "metrica": {}
+          "metrica": {
+            "numero": "109",
+            "legenda": "components cataloged, each with a destination: update, unify, keep, retire or create."
+          }
         }
       },
       {
@@ -135,7 +130,7 @@
             {
               "rotulo": "Tokens",
               "titulo": "The same token names.",
-              "texto": "Switching doesn't break screens. A plugin relinks components, variables and styles to the new library."
+              "texto": "The app's same names, aligned with Céu in properties, sizes and states. A plugin relinks components, variables and styles to the new library."
             },
             {
               "rotulo": "Templates",
@@ -143,18 +138,6 @@
               "texto": "Of the 72 screens analyzed, 66 (92%) shared the same structure."
             }
           ]
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Foundation",
-          "titulo": {
-            "forte": "The same names,",
-            "suave": "aligned with Céu."
-          },
-          "texto": "The new kit keeps the app's token names and aligns with Céu in names, properties, size scale, hierarchy, state and role. The toggle got Céu's look with the app's tokens; the chip was rebuilt from Céu's chip.",
-          "metrica": {}
         }
       },
       {
@@ -202,33 +185,6 @@
         }
       },
       {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "Handoff",
-          "titulo": "A spec next to every component",
-          "texto": "On the portal, a handoff guide with accessibility in every delivery. On the app, 6 journeys in Markdown, the format the team uses to write user stories.",
-          "alt": "Sebrae flow handoff kit",
-          "etiquetas": [
-            "Flows",
-            "Rules",
-            "Markdown"
-          ],
-          "lado": "esquerda"
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Deprecation",
-          "titulo": {
-            "forte": "Deprecate",
-            "suave": "until it can be deleted."
-          },
-          "texto": "Both libraries coexist. The old one stays published only to maintain old flows, the way IBM's Carbon keeps the previous version in maintenance when a new one ships. All new work uses the new library, each screen migrates when it's redesigned, and an old component goes away once nothing uses it.",
-          "metrica": {}
-        }
-      },
-      {
         "discriminant": "ia",
         "value": {
           "titulo": "AI did the legwork. The decisions were mine.",
@@ -249,14 +205,29 @@
         }
       },
       {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Handoff",
+          "titulo": "A spec next to every component",
+          "texto": "On the portal, a handoff guide with accessibility in every delivery. On the app, 6 journeys in Markdown, the format the team uses to write user stories.",
+          "alt": "Sebrae flow handoff kit",
+          "etiquetas": [
+            "Flows",
+            "Rules",
+            "Markdown"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
         "discriminant": "texto",
         "value": {
-          "rotulo": "Where it stands",
+          "rotulo": "What's next",
           "titulo": {
-            "forte": "In implementation,",
-            "suave": "one request at a time."
+            "forte": "Deprecate",
+            "suave": "until it can be deleted."
           },
-          "texto": "The modular Feed Card was approved, the developers prioritized the first component of the new kit and the templates are already on 7 real screens. The next step is for each new request to swap a piece of the old kit, until it can leave the file.",
+          "texto": "Both libraries coexist. The old one stays only to maintain old flows, the way IBM's Carbon keeps the previous version in maintenance when a new one ships. The modular Feed Card was approved, developers prioritized the first component of the new kit and the templates are already on 7 real screens. Each new request swaps a piece of the old kit, until it can leave the file.",
           "metrica": {}
         }
       }

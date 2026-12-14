@@ -149,14 +149,6 @@
         }
       },
       {
-        "discriminant": "destaque",
-        "value": {
-          "rotulo": "Scope",
-          "numero": "9 pages",
-          "legenda": "on desktop, the main ones on mobile too, from kickoff in September 2024 to the final revisions in early 2025."
-        }
-      },
-      {
         "discriminant": "texto",
         "value": {
           "rotulo": "Outcome",
@@ -165,7 +157,10 @@
             "suave": "with the structure shipped as designed."
           },
           "texto": "The dev team built the site from Figma. The artist showcase, planned for 8 names, now has about 47 live and the layout holds up.",
-          "metrica": {}
+          "metrica": {
+            "numero": "9 pages",
+            "legenda": "on desktop, the main ones on mobile too, from kickoff in September 2024 to the final revisions in early 2025."
+          }
         }
       }
     ]

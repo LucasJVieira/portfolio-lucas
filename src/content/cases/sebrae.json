@@ -99,14 +99,6 @@
         }
       },
       {
-        "discriminant": "destaque",
-        "value": {
-          "rotulo": "Catálogo",
-          "numero": "109",
-          "legenda": "componentes catalogados, cada um com um destino: atualizar, unificar, manter, descontinuar ou criar."
-        }
-      },
-      {
         "discriminant": "texto",
         "value": {
           "rotulo": "Diagnóstico",
@@ -115,7 +107,10 @@
             "suave": "contar."
           },
           "texto": "Cruzei o Figma com o Storybook (84 componentes, 13 com versões convivendo), com 195 telas gravadas do app em produção e com uma análise do código que o dev fez a partir de um prompt meu. O Figma era o alvo, não o que estava no ar. O código usava um cabeçalho próprio em 117 telas, e a versão mais nova não aparecia em nenhuma. O Figma tinha 7 tipos de sobreposição; o app usava só a folha inferior, em 74 telas. Na medição do dev, só 1,7% dos valores de estilo do código recente usavam token, contra 18,9% no código antigo. Os 109 componentes viraram 8 destinos e 21 grupos de unificação.",
-          "metrica": {}
+          "metrica": {
+            "numero": "109",
+            "legenda": "componentes catalogados, cada um com um destino: atualizar, unificar, manter, descontinuar ou criar."
+          }
         }
       },
       {
@@ -142,7 +137,7 @@
             {
               "rotulo": "Tokens",
               "titulo": "Os mesmos nomes de token.",
-              "texto": "A troca não quebra telas. Um plugin religa componentes, variáveis e estilos à biblioteca nova."
+              "texto": "Os mesmos nomes do app, alinhados ao Céu em propriedades, tamanhos e estados. Um plugin religa componentes, variáveis e estilos à biblioteca nova."
             },
             {
               "rotulo": "Templates",
@@ -153,24 +148,12 @@
         }
       },
       {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Fundação",
-          "titulo": {
-            "forte": "Os mesmos nomes,",
-            "suave": "alinhados ao Céu."
-          },
-          "texto": "O kit novo mantém os nomes de token do app e se alinha ao Céu em nomes, propriedades, escala de tamanho, hierarquia, estado e papel. O toggle ganhou o visual do Céu com os tokens do app; o chip foi refeito a partir do chip do Céu.",
-          "metrica": {}
-        }
-      },
-      {
         "discriminant": "feature",
         "value": {
           "rotulo": "Componentes",
           "titulo": "Cerca de 50 componentes, cada um com o que o dev precisa",
           "texto": "Matriz de estados, anatomia, medidas, tokens, regra de uso e teste em 360 px. Os estados seguem o Céu, e uma spec ao lado diz ao dev o que mudou e o que aposentar.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
           "alt": "Matriz de estados do botão no design system: papel, tamanho e estado nas linhas, hierarquia e versão só com ícone nas colunas, com padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
             "Estados",
@@ -201,41 +184,13 @@
           "rotulo": "Feed Card",
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "Os devs estimavam 6 meses para um card genérico com slots e propunham templates fechados. Desenhei o card modular, em cabeçalho, corpo e rodapé, para 12 categorias, e ele foi aprovado.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
             "Slots",
             "Composição"
           ],
           "lado": "direita"
-        }
-      },
-      {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "Handoff",
-          "titulo": "Uma spec ao lado de cada componente",
-          "texto": "No portal, um guia de handoff com acessibilidade em cada entrega. No app, 6 jornadas em Markdown, no formato que o time usa para escrever as histórias.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/13/value/imagem.webp",
-          "alt": "Kit de handoff de fluxos do Sebrae",
-          "etiquetas": [
-            "Fluxos",
-            "Regras",
-            "Markdown"
-          ],
-          "lado": "esquerda"
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Depreciação",
-          "titulo": {
-            "forte": "Deprecar",
-            "suave": "até poder apagar."
-          },
-          "texto": "As duas bibliotecas convivem. A antiga segue publicada só para manter fluxos antigos, como o Carbon, da IBM, faz com a versão anterior quando lança uma nova. Toda demanda nova usa a biblioteca nova, cada tela migra quando é redesenhada, e o componente antigo sai quando ninguém mais o usa.",
-          "metrica": {}
         }
       },
       {
@@ -259,14 +214,30 @@
         }
       },
       {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Handoff",
+          "titulo": "Uma spec ao lado de cada componente",
+          "texto": "No portal, um guia de handoff com acessibilidade em cada entrega. No app, 6 jornadas em Markdown, no formato que o time usa para escrever as histórias.",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
+          "alt": "Kit de handoff de fluxos do Sebrae",
+          "etiquetas": [
+            "Fluxos",
+            "Regras",
+            "Markdown"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
         "discriminant": "texto",
         "value": {
-          "rotulo": "Onde está hoje",
+          "rotulo": "O que vem",
           "titulo": {
-            "forte": "Em implementação,",
-            "suave": "uma demanda por vez."
+            "forte": "Deprecar",
+            "suave": "até poder apagar."
           },
-          "texto": "O Feed Card modular foi aprovado, os devs priorizaram o primeiro componente do kit novo e os templates já estão em 7 telas reais. O próximo passo é cada demanda nova trocar um pedaço do kit antigo, até ele poder sair do arquivo.",
+          "texto": "As duas bibliotecas convivem. A antiga segue só para manter fluxos antigos, como o Carbon, da IBM, faz com a versão anterior quando lança uma nova. O Feed Card modular foi aprovado, os devs priorizaram o primeiro componente do kit novo e os templates já estão em 7 telas reais. Cada demanda nova troca um pedaço do kit antigo, até ele poder sair do arquivo.",
           "metrica": {}
         }
       }
