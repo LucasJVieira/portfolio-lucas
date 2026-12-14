@@ -116,11 +116,12 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Página Sobre nós completa no desktop · Figma Iterações 435:184181]"
+              "imagem": "../../assets/cases/k2l/10-sobre-nos-pagina.webp",
+              "alt": "Página Sobre nós da K2L em duas partes de rolagem: trajetória e cultura, depois missão, visão, valores, chamada para contato e rodapé"
             },
             {
               "imagem": "../../assets/cases/k2l/07-blog.webp",
-              "alt": "Página do blog e um artigo do site da K2L no desktop"
+              "alt": "Página do blog da K2L, com o convite para receber conteúdo, e um artigo aberto com título, foto e texto"
             }
           ],
           "legenda": "Sobre nós conta a trajetória da empresa. O blog ficou pronto para receber conteúdo."
@@ -132,11 +133,11 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/08-404.webp",
-              "alt": "Página 404 do site da K2L em um notebook"
+              "alt": "Página 404 da K2L, com o título Página não encontrada, mas sua jornada continua!"
             },
             {
               "imagem": "../../assets/cases/k2l/09-programa-mobile.webp",
-              "alt": "Página do Programa K2L em três celulares"
+              "alt": "Página do Programa K2L no celular, em três trechos de rolagem"
             }
           ],
           "legenda": "Até o erro tem a cara da marca, e o Programa K2L também foi pensado para o celular."
@@ -147,7 +148,8 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home inteira no celular · Figma Iterações 435:186517]"
+              "imagem": "../../assets/cases/k2l/11-home-mobile.webp",
+              "alt": "Home da K2L no celular, em quatro trechos de rolagem, do topo ao rodapé"
             }
           ],
           "legenda": "A Home inteira no celular, na mesma ordem do desktop."
