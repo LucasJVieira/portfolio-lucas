@@ -134,3 +134,4 @@ a.btn.az{transition:background-color var(--dur-fast),color var(--dur-fast)}a.btn
 @media (max-width:520px){.lg-sug{border-radius:16px;padding:12px;gap:8px}.lg-sug>span{flex:1 1 calc(100% - 32px);text-align:left}.lg-sug a,.lg-sug button{flex:1 1 0;justify-content:center;padding:0 10px;white-space:nowrap}}
 @media (prefers-reduced-motion:no-preference){.lg-sug:not([hidden]){animation:sobe var(--dur-reveal) var(--ease-out) both}}
 @media (max-width:640px){.pillw .lg-sel{display:none}}
+.escuro .cs-idx a{color:#878787}.escuro .cs-idx a:hover,.escuro .cs-idx a[aria-current="true"]{color:#ffffff}

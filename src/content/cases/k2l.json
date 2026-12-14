@@ -4,6 +4,7 @@
   "titulo": "O site de uma empresa que gerencia carreiras artísticas",
   "tag": "Website",
   "formato": "galeria",
+  "fundo": "escuro",
   "capa": "../../assets/cases/k2l/capa.webp",
   "logo": "../../assets/cases/k2l/logo.svg",
   "capaAlt": "Notebook e celular num palco com a home do site da K2L nas duas telas",

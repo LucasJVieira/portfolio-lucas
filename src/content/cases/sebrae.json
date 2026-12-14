@@ -4,6 +4,7 @@
   "titulo": "Design system que chega ao código",
   "tag": "Design system",
   "formato": "sistema",
+  "fundo": "claro",
   "capa": "../../assets/cases/sebrae/capa.webp",
   "logo": "../../assets/cases/sebrae/logo.svg",
   "capaAlt": "Capa do case Sebrae: componentes do design system",

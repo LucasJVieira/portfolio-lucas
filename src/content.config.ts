@@ -15,6 +15,7 @@ const cases = defineCollection({
       titulo: z.string(),
       tag: texto,
       formato: z.enum(['sistema', 'narrativa', 'galeria']).default('sistema'),
+      fundo: z.enum(['claro', 'escuro']).default('claro'),
       capa: image().optional(),
       logo: image().optional(),
       capaAlt: texto,
