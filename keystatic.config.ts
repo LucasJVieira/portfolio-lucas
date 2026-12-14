@@ -56,7 +56,7 @@ const cases = (en: boolean) =>
       ...soPt(en, {
         formato: fields.select({
           label: 'Formato da página',
-          description: 'Sistema: peças, regras e handoff (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, feature por feature (ex.: K2L). A cor da página fica no campo Fundo.',
+          description: 'Sistema: peças, regras e handoff, com índice ao lado e capa 16:9 (ex.: Sebrae). Narrativa: história do problema à solução, com índice ao lado (ex.: Revidia). Galeria: as telas contam a história, feature por feature (ex.: K2L). A cor da página fica no campo Fundo.',
           options: [
             { label: 'Sistema', value: 'sistema' },
             { label: 'Narrativa', value: 'narrativa' },

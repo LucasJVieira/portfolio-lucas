@@ -2,7 +2,7 @@
 // Modelo único das páginas de case, nas duas línguas (src/pages/cases/[slug].astro e src/pages/en/cases/[slug].astro).
 // Só existe página para case com "Página do case publicada" ligado; em inglês, só se a página também estiver traduzida.
 // O topo é igual em todos: rótulo, título, intro, ficha e capa. Muda só o corpo, pelo "Formato da página":
-//   sistema   texto em duas colunas e blocos largos (peças, regras, handoff), capa 16:9
+//   sistema   capa 16:9 e índice lateral fixo, as peças do sistema (fundação, componentes, templates, handoff)
 //   narrativa capa panorâmica e índice lateral fixo com as seções que têm rótulo
 //   galeria   capa panorâmica, as telas contam a história feature por feature, com mais respiro
 // A cor vem do campo "Fundo" (claro ou escuro), escolhido case a case.
@@ -29,7 +29,9 @@ const formato = c.formato;
 const escuro = c.fundo === 'escuro';
 const rotuloTopo = [t('case.rotulo'), c.cliente, c.periodo].filter(Boolean).join(' · ');
 const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boolean).join(' ') || c.titulo} · Lucas Vieira`;
-const nav = formato === 'narrativa' ? indice(p.secoes as never) : [];
+// Sistema e Narrativa têm índice lateral; Galeria deixa as telas ocuparem a largura toda.
+const comIndice = formato !== 'galeria';
+const nav = comIndice ? indice(p.secoes as never) : [];
 const capa = c.capa
   ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, sizes: '(max-width: 1520px) 89vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
   : undefined;
@@ -56,7 +58,7 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
     <main id="conteudo">
       {p.secoes.length > 0 && (
       <section class="sec" style="padding-top: 48px">
-        {formato === 'narrativa' ? (
+        {comIndice ? (
           <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px)">
             {nav.length > 0 && (
               <aside class="cs-aside" style="flex: 1 1 200px; min-width: 0">
@@ -85,7 +87,7 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
   <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>{t('rodape.local')}</span></div><div class="wrap wm" aria-hidden="true" data-t={site.nome} style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8"></div></footer>
   <script>
     import '../scripts/zoom';
-    // Índice lateral da Narrativa: marca a seção que está na tela.
+    // Índice lateral (Sistema e Narrativa): marca a seção que está na tela.
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-idx a')];
     if (links.length) {
       const alvos = links.map((a) => document.getElementById(a.hash.slice(1))).filter((x): x is HTMLElement => !!x);
