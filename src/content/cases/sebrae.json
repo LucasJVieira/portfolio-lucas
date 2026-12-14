@@ -72,6 +72,7 @@
           "titulo": "Componentes que garantem o padrão em qualquer página",
           "texto": "Com temas fechados, regras simples de uso e tokens do Céu, o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemCelular.webp",
           "alt": "Hero Takeover do portal em três temas, escuro, institucional e neutro, lado a lado, com textos de exemplo e a barra de atalhos embaixo",
           "etiquetas": [
             "Componentes",
