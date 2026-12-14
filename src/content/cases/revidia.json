@@ -159,7 +159,7 @@
           "titulo": "Notificações que a pessoa mesma configura",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
           "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
-          "alt": "Dashboard da Revidia com a janela Criar uma notificação aberta: remetentes, título e mensagem preenchidos",
+          "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: remetentes, título e mensagem preenchidos",
           "etiquetas": [
             "Criar alerta",
             "Métricas"
