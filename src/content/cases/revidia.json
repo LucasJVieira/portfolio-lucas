@@ -75,6 +75,7 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/revidia/02-wireframe.webp",
+          "imagemCelular": "../../assets/cases/revidia/02-wireframe-celular.webp",
           "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }
@@ -174,6 +175,7 @@
           "titulo": "Uma visão para o cliente, outra para quem administra",
           "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
           "imagem": "../../assets/cases/revidia/07-visoes.webp",
+          "imagemCelular": "../../assets/cases/revidia/07-visoes-celular.webp",
           "alt": "Estado vazio da visão do cliente, com o botão Vincular contas, ao lado da gaveta de gerenciamento de sites de uma conta",
           "etiquetas": [
             "Cliente",

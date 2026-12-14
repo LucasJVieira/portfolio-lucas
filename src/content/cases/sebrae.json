@@ -61,7 +61,8 @@
         "value": {
           "alt": "Página inicial do portal Sebrae no ar, em desktop e em celular: menu superior, busca, destaque azul com os atalhos Emitir boleto DAS MEI, Emitir Nota Fiscal, Reforma Tributária e Planejadora Financeira",
           "legenda": "O portal nacional, montado por editores de cada estado.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp"
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/1/value/imagemCelular.webp"
         }
       },
       {
@@ -71,7 +72,8 @@
           "titulo": "Componentes que garantem o padrão em qualquer página",
           "texto": "Com temas fechados, regras simples de uso e tokens do Céu, o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
-          "alt": "Hero Takeover do portal em três temas, escuro, institucional e neutro, lado a lado, com textos de exemplo e a barra de atalhos embaixo",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemCelular.webp",
+          "alt": "Hero Takeover do portal: o tema institucional em primeiro plano, com texto de exemplo e a barra de atalhos, e os temas escuro e neutro empilhados atrás",
           "etiquetas": [
             "Componentes",
             "Regras de uso",
@@ -97,7 +99,8 @@
         "value": {
           "alt": "Início e Explorar do app Sebrae em produção: atalhos, publicação do feed, busca, vídeos curtos e anúncio",
           "legenda": "O app do Sebrae, com 743 mil usuários ativos.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/4/value/imagem.webp"
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/4/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/4/value/imagemCelular.webp"
         }
       },
       {

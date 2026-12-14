@@ -99,6 +99,7 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/04-mobile.webp",
+              "imagemCelular": "../../assets/cases/k2l/04-mobile-celular.webp",
               "alt": "Três telas da home da K2L no celular: topo, menu aberto e header ao rolar"
             },
             {

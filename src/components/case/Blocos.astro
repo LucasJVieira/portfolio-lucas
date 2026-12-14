@@ -2,6 +2,7 @@
 // Seções da página de case, na ordem do painel. Os três formatos usam os mesmos blocos:
 // muda o tema (claro ou escuro) e o modo (largo: texto em duas colunas; coluna: tudo empilhado, ao lado do índice).
 import { Image } from 'astro:assets';
+import Midia from './Midia.astro';
 import type { CollectionEntry } from 'astro:content';
 import { ancoras } from '../../data/case';
 import { linguaDe, traduz } from '../../i18n/ui';
@@ -46,7 +47,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     const v = s.value;
     return v.imagem ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-        <Image class="cs-fig zoom" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400, 2880, 3840]} quality={95} sizes={larg} data-full={v.imagem.src} />
+        <Midia src={v.imagem} celular={v.imagemCelular} alt={v.alt} sizes={larg} />
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
     ) : null;
@@ -57,7 +58,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     return imgs.length ? (
       <figure id={id} data-entra style="margin: 0; display: flex; flex-direction: column; gap: 12px">
         <div style={`display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, ${imgs.length > 1 ? '400px' : '100%'}), 1fr)); gap: 16px`}>
-          {imgs.map((x) => <Image class="cs-fig zoom" src={x.imagem!} alt={x.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400, 2880, 3840]} quality={95} sizes={imgs.length > 1 ? '(max-width: 900px) 89vw, 45vw' : larg} data-full={x.imagem!.src} />)}
+          {imgs.map((x) => <Midia src={x.imagem!} celular={x.imagemCelular} alt={x.alt} sizes={imgs.length > 1 ? '(max-width: 900px) 89vw, 45vw' : larg} />)}
         </div>
         {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
       </figure>
@@ -74,9 +75,26 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
           {v.texto && <p class="t-sm cs-feat-p" style={`color: ${cor.texto}`}>{v.texto}</p>}
           {v.etiquetas.length > 0 && <div class="cs-feat-tags">{v.etiquetas.map((x) => <span class="cs-chip t-cap">{x}</span>)}</div>}
         </div>
-        {v.imagem && <Image class="cs-fig zoom cs-feat-img" src={v.imagem} alt={v.alt} widths={[480, 720, 960, 1280, 1600, 2000, 2400, 2880, 3840]} quality={95} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} data-full={v.imagem.src} />}
+        {v.imagem && <Midia classe="cs-feat-img" src={v.imagem} celular={v.imagemCelular} alt={v.alt} sizes={coluna ? '(max-width: 900px) 89vw, 1000px' : '(max-width: 1520px) 89vw, 1360px'} />}
       </section>
     );
+  }
+  if (s.discriminant === 'pagina') {
+    // Tira completa (escolha do Lucas): a página inteira no desktop e no celular, lado a lado, cortada na altura
+    // de uma tela; "Mostrar página inteira" abre tudo. No celular aparece só a página do celular.
+    const v = s.value;
+    return v.desktop || v.celular ? (
+      <figure id={id} class="cs-alvo cs-pg" data-entra data-aberto="false" style="margin: 0">
+        <div class="cs-pg-tira" id={`${id}-tira`}>
+          {v.desktop && <div class="cs-pg-col cs-pg-desk"><span class="t-cap" style={`color: ${cor.rot}`}>{t('case.pagina.desktop')}</span><Image src={v.desktop} alt={v.alt} widths={[720, 1080, 1440, 2160]} quality={90} sizes="(max-width: 780px) 1px, (max-width: 1520px) 66vw, 1000px" loading="lazy" /></div>}
+          {v.celular && <div class="cs-pg-col cs-pg-cel"><span class="t-cap" style={`color: ${cor.rot}`}>{t('case.pagina.celular')}</span><Image src={v.celular} alt={v.desktop ? '' : v.alt} widths={[390, 585, 780, 1170]} quality={90} sizes="(max-width: 780px) 89vw, 360px" loading="lazy" /></div>}
+        </div>
+        <div class="cs-pg-pe">
+          <button type="button" class="btn cs-pg-btn" aria-controls={`${id}-tira`} aria-expanded="false" data-ver={t('case.pagina.ver')} data-fechar={t('case.pagina.fechar')} style={escuro ? 'background: rgba(255,255,255,.1); color: #ffffff' : 'background: #ffffff; color: #0e0e0e'}>{t('case.pagina.ver')}</button>
+          {v.legenda && <figcaption class="t-sm" style={`color: ${cor.texto}`}>{v.legenda}</figcaption>}
+        </div>
+      </figure>
+    ) : null;
   }
   if (s.discriminant === 'destaque') {
     const v = s.value;
@@ -117,3 +135,24 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
     </section>
   );
 })}
+
+<script>
+  // Página inteira: abre e recolhe a tira medindo a altura real (transição suave de max-height).
+  for (const fig of document.querySelectorAll<HTMLElement>('.cs-pg')) {
+    const tira = fig.querySelector<HTMLElement>('.cs-pg-tira')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.cs-pg-btn')!;
+    btn.addEventListener('click', () => {
+      const abrir = fig.dataset.aberto !== 'true';
+      tira.style.maxHeight = `${tira.getBoundingClientRect().height}px`;
+      requestAnimationFrame(() => {
+        fig.dataset.aberto = String(abrir);
+        tira.style.maxHeight = abrir ? `${tira.scrollHeight}px` : '';
+        btn.setAttribute('aria-expanded', String(abrir));
+        btn.textContent = abrir ? btn.dataset.fechar! : btn.dataset.ver!;
+        if (!abrir) fig.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        (window as any).__lenis?.resize?.();
+      });
+      tira.addEventListener('transitionend', () => { if (fig.dataset.aberto === 'true') tira.style.maxHeight = 'none'; (window as any).__lenis?.resize?.(); }, { once: true });
+    });
+  }
+</script>
