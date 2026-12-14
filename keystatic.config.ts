@@ -411,10 +411,10 @@ function sobre(en: boolean) {
             alt: fields.text({ label: 'Descrição da foto (acessibilidade)', description: 'Até 125 caracteres.', validation: { length: { max: 125 } } }),
           }),
           {
-            label: 'Foto pessoal',
-            description: 'Uma foto, mostrada larga (16:9) ao lado do bloco de base e idiomas. Horizontal, de preferência.',
+            label: 'Fotos pessoais',
+            description: 'Até 5. Não criam blocos novos: entram no quadro do retrato, que vira um carrossel (o retrato é sempre a primeira). Vertical (4:5), de preferência.',
             itemLabel: (p) => p.fields.alt.value || 'Foto',
-            validation: { length: { max: 1 } },
+            validation: { length: { max: 5 } },
           },
         ),
         base: fields.text({ label: 'Base', description: 'Até 36 caracteres.', validation: { length: { max: 36 } } }),
