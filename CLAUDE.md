@@ -20,6 +20,7 @@ npm run check    # astro check
 - `src/data/conteudo.ts`: leitura e ordem dos cases da home. `src/pages/cases/[slug].astro`: modelo único das páginas de case.
 - `src/styles/global.css`: tipografia, botões, hover e as regras de mobile e toque.
 - `src/styles/fonts.css`: fontes do site, só os recortes latin e latin-ext. Fonte ou peso novo entra aqui.
+- Botão pill com ícone usa `btn btn-ic` + `ic-fim` (ícone no fim) ou `ic-ini` (no início), em `global.css`: alinhamento óptico por `--py`/`--px`/`--edge`. Não ponha `padding` inline nele; o SVG ocupa 1lh.
 - Imagem de conteúdo sempre com `<Image>` do Astro, com `widths` e um `sizes` que diga a largura real na tela (a seção tem 5,5vw de margem de cada lado). `<img src={x.src}>` manda o arquivo original inteiro.
 - `public/og.jpg` e `public/og-en.jpg`: imagem padrão de compartilhamento em cada língua (1200 x 630, print do topo da home). Página de case usa a própria capa. Mudou o título do topo, refaça o print.
 

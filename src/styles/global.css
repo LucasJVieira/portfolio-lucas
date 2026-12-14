@@ -16,6 +16,18 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
 .sec{padding:clamp(56px,9vw,128px) clamp(20px,5.5vw,80px);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1360px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 32px;border-radius:999px;font-size:.875rem;line-height:1.45;font-weight:500;transition:background-color var(--dur-fast),color var(--dur-fast)}
+/* Botão pill com ícone: alinhamento óptico (técnica de Diego Haz / Ariakit).
+   --py: respiro vertical em volta da linha de texto; --px: respiro horizontal.
+   O ícone ocupa 1lh e fica a --py da ponta, concêntrico com a curva da pílula.
+   No lado do texto o respiro cai em --edge, porque a curva tira área da ponta.
+   --k = raio / metade da altura (1 na pílula cheia). */
+.btn-ic{padding:0 24px}
+@supports (width:calc(1cap)){
+.btn-ic{--h:48px;--px:24px;--py:calc((var(--h) - 1lh)/2);--pill:calc(var(--h)/2);--r:min(999px,var(--pill));--k:1;--edge:calc(var(--r)*(1 - pi/4)*var(--k));gap:max(var(--py),calc(var(--px) - (1lh - 1cap)/2))}
+.btn-ic>svg{flex:none;width:1lh;height:1lh}
+.btn-ic.ic-fim{padding-inline:calc(var(--px) - var(--edge)) var(--px)}.btn-ic.ic-fim>svg{margin-inline-end:calc(var(--py) - var(--px))}
+.btn-ic.ic-ini{padding-inline:var(--px) calc(var(--px) - var(--edge))}.btn-ic.ic-ini>svg{margin-inline-start:calc(var(--py) - var(--px))}
+}
 .lg{display:block;flex:none;background:currentColor;opacity:.5;transition:opacity var(--dur-fast);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}.lg:hover{opacity:1}
 .mqw{overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
 .mq{display:flex;align-items:center;gap:64px;padding-right:64px;width:max-content;animation:mq 38s linear infinite}.mq.rev{animation-direction:reverse}.mqw:hover .mq{animation-play-state:paused}

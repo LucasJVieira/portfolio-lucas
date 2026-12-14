@@ -15,8 +15,8 @@ const foto = (await getSobre()).retrato;
   <a href={rota(lingua, '/')} style="display: flex; align-items: center; gap: 12px; font-weight: 500" class="t-body"><Image src={foto} width={80} height={80} fit="cover" alt="" loading="eager" data-avatar style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a>
   <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
   <SeletorLingua escuro={escuro} temOutra={temOutra} />
-  <a class={escuro ? 'btn bs' : 'btn'} href={rota(lingua, '/#projetos')} style={escuro ? 'background: rgba(255,255,255,.1); padding: 0 24px' : 'background: #ffffff; color: #0e0e0e; padding: 0 24px'}>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" /></svg>
+  <a class={escuro ? 'btn btn-ic ic-ini bs' : 'btn btn-ic ic-ini'} href={rota(lingua, '/#projetos')} style={escuro ? 'background: rgba(255,255,255,.1)' : 'background: #ffffff; color: #0e0e0e'}>
+    <svg aria-hidden="true" width="16" height="16" viewBox="-2 -2 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" /></svg>
     {t('case.voltar')}
   </a>
   </div>
