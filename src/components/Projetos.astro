@@ -4,21 +4,24 @@
 // No mobile a imagem vem antes do texto (global.css).
 import CapaCase from './CapaCase.astro';
 import { getCasesHome, getHome } from '../data/conteudo';
-const { projetos } = await getHome();
-const visiveis = await getCasesHome();
+import { linguaDe, traduz, rota } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const { projetos } = await getHome(lingua);
+const visiveis = await getCasesHome(lingua);
 ---
 
 <section id="projetos" class="sec" style="background: #f2f2f2; color: #0e0e0e; padding-top: 0">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
       <h2 class="t-display">{projetos.titulo.forte} {projetos.titulo.suave && <span style="color: #6b6b6b">{projetos.titulo.suave}</span>}</h2>
-      <p class="t-cap" style="color: #5e5e5e">{visiveis.length} cases{projetos.periodo && ` · ${projetos.periodo}`}</p>
+      <p class="t-cap" style="color: #5e5e5e">{visiveis.length} {t('projetos.cases')}{projetos.periodo && ` · ${projetos.periodo}`}</p>
     </div>
     <div class="pilha" style="display: flex; flex-direction: column; gap: 16px">
       {visiveis.map((c, i) => {
         const Tag = c.publicada ? 'a' : 'article';
         return (
-          <Tag class={c.publicada ? 'pj capa-hover' : 'pj pj-sem'} href={c.publicada ? `/cases/${c.slug}` : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
+          <Tag class={c.publicada ? 'pj capa-hover' : 'pj pj-sem'} href={c.publicada ? rota(lingua, `/cases/${c.slug}`) : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
             <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 16px">
               <div style="display: flex; flex-direction: column; gap: 12px">
                 <span class="t-cap" style="color: #5e5e5e">{c.periodo ? `${c.cliente} · ${c.periodo}` : c.cliente}</span>
@@ -28,7 +31,7 @@ const visiveis = await getCasesHome();
                 <span class="t-cap" style="display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: rgba(0,0,0,.05)">{c.tag}</span>
                 {c.publicada && (
                   <span class="btn az" style="background: #0e0e0e; color: #ffffff; padding: 0 24px">
-                    Ver case
+                    {t('projetos.verCase')}
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8" /></svg>
                   </span>
                 )}

@@ -1,0 +1,140 @@
+---
+// Abertura e troca de páginas (escolhas do Lucas, dez/2026):
+//   Abertura (P2): na primeira página da visita, foto e nome no centro; a foto encolhe e voa até o avatar
+//   do topo, onde ela já mora, enquanto o fundo some. ~1,3 s, um toque ou tecla pula.
+//   Troca de página (P1): ao clicar num link interno, a cortina grafite com foto e nome sobe do rodapé e cobre a tela;
+//   na página nova ela continua subindo e sai pelo topo, puxando o conteúdo de baixo para cima.
+// A página é desenhada normalmente por baixo (não fica invisível), então o LCP não espera a animação.
+// Sem JavaScript: a cortina nem aparece (as classes vêm do script de Abertura.astro).
+// Se o script falhar, a própria CSS tira a cortina depois de 2,4 s.
+import { Image } from 'astro:assets';
+import { getSobre } from '../data/conteudo';
+const foto = (await getSobre()).retrato;
+const nome = 'Lucas Vieira';
+---
+
+<div class="lv-ov" aria-hidden="true">
+  <Image class="lv-ov-foto" src={foto} width={80} height={80} fit="cover" alt="" loading="eager" />
+  <p class="lv-ov-nome">{[...nome].map((c, i) => <span style={`--i: ${i}`}>{c === ' ' ? ' ' : c}</span>)}</p>
+</div>
+
+<style is:global>
+  .lv-ov { display: none; }
+  .lv-abre .lv-ov, .lv-cortina .lv-ov, .lv-ov.sai {
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 20px;
+    background: #0e0e0e; color: #ffffff;
+  }
+  .lv-ov-foto { width: 112px; height: 112px; border-radius: 999px; object-fit: cover; }
+  .lv-ov-nome { display: flex; overflow: hidden; font-family: var(--f-title); font-weight: 500; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; letter-spacing: -.03em; }
+  .lv-ov-nome span { display: inline-block; }
+  /* Entrada da abertura: só CSS, começa antes do JavaScript carregar. */
+  .lv-abre .lv-ov-foto { animation: lv-foto 520ms var(--ease-out) both; }
+  .lv-abre .lv-ov-nome span { animation: lv-letra 560ms var(--ease-out) both; animation-delay: calc(140ms + var(--i) * 28ms); }
+  @keyframes lv-foto { from { opacity: 0; transform: scale(.86); } }
+  @keyframes lv-letra { from { transform: translateY(110%); } }
+  /* Rede de segurança: se o script não rodar, a cortina sai sozinha. */
+  .lv-abre .lv-ov, .lv-cortina .lv-ov { animation: lv-some 300ms linear 2.4s forwards; }
+  @keyframes lv-some { to { opacity: 0; visibility: hidden; } }
+  /* Animações do topo (linhas e textos que sobem) esperam a cortina começar a sair (lv-solta).
+     A cortina só some no fim da própria animação: tirar a classe antes cortava a animação no meio (o "pulo"). */
+  .lv-abre:not(.lv-solta) .sobe, .lv-abre:not(.lv-solta) .ln, .lv-cortina:not(.lv-solta) .sobe, .lv-cortina:not(.lv-solta) .ln { animation-play-state: paused; }
+</style>
+
+<script>
+  const h = document.documentElement;
+  const ov = document.querySelector<HTMLElement>('.lv-ov')!;
+  const foto = ov.querySelector<HTMLElement>('.lv-ov-foto')!;
+  const nome = ov.querySelector<HTMLElement>('.lv-ov-nome')!;
+  const EASE = 'cubic-bezier(.65, 0, .35, 1)';
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Some com a cortina e devolve a página ao normal.
+  function fim() {
+    h.classList.remove('lv-abre', 'lv-cortina', 'lv-solta');
+    ov.classList.remove('sai');
+    ov.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    ov.style.cssText = '';
+  }
+
+  // Conteúdo do primeiro quadro sobe atrás da cortina, com um pequeno atraso entre os blocos.
+  function puxa(atraso: number) {
+    const alt = innerHeight;
+    const itens = [...document.querySelectorAll<HTMLElement>('body > :not(.lv-ov):not(script) .wrap > *')]
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < alt && r.bottom > 0; })
+      .slice(0, 8);
+    itens.forEach((el, i) => el.animate(
+      [{ transform: 'translateY(48px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 900, delay: atraso + i * 60, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' },
+    ));
+  }
+
+  // Abertura: foto voa para o avatar visível do topo.
+  function abre() {
+    let pulou = false;
+    const pular = () => { if (!pulou) { pulou = true; fim(); } };
+    addEventListener('pointerdown', pular, { once: true });
+    addEventListener('keydown', pular, { once: true });
+    ov.style.animation = 'none';
+    setTimeout(() => {
+      if (pulou) return;
+      const alvo = [...document.querySelectorAll<HTMLElement>('[data-avatar]')].find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.top >= 0 && r.top < innerHeight;
+      });
+      const a = foto.getBoundingClientRect();
+      let voo: Keyframe = { opacity: 0, transform: 'scale(.6)' };
+      if (alvo) {
+        const z = alvo.getBoundingClientRect();
+        const dx = z.left + z.width / 2 - (a.left + a.width / 2);
+        const dy = z.top + z.height / 2 - (a.top + a.height / 2);
+        voo = { transform: `translate(${dx}px, ${dy}px) scale(${z.width / a.width})` };
+      }
+      const voa = foto.animate([{ transform: 'none' }, voo], { duration: 760, easing: EASE, fill: 'forwards' });
+      nome.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 280, easing: EASE, fill: 'forwards' });
+      ov.animate([{ backgroundColor: '#0e0e0e' }, { backgroundColor: 'rgba(14,14,14,0)' }], { duration: 560, delay: 160, easing: 'cubic-bezier(.33, 0, .2, 1)', fill: 'forwards' });
+      setTimeout(() => h.classList.add('lv-solta'), 240);
+      // Fim: a foto já está em cima do avatar de verdade; some num fade curto em vez de sumir de uma vez.
+      voa.finished.then(() => foto.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).finished).then(pular, pular);
+    }, 820);
+  }
+
+  // Chegada por link interno: a cortina sai pelo topo e puxa o conteúdo.
+  function chega() {
+    ov.style.animation = 'none';
+    requestAnimationFrame(() => {
+      const sobe = ov.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 760, delay: 120, easing: 'cubic-bezier(.76, 0, .24, 1)', fill: 'forwards' });
+      // Foto e nome sobem um pouco mais devagar que a cortina (profundidade) e somem antes dela sair.
+      ov.querySelectorAll<HTMLElement>('.lv-ov-foto, .lv-ov-nome').forEach((el) =>
+        el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(40vh)', opacity: 0 }], { duration: 640, delay: 120, easing: 'cubic-bezier(.76, 0, .24, 1)', fill: 'forwards' }));
+      setTimeout(() => h.classList.add('lv-solta'), 320);
+      puxa(300);
+      sobe.finished.then(fim, fim);
+    });
+  }
+
+  // Saída: link interno cobre a tela com a cortina vinda de baixo e só então troca de página.
+  function sai(url: string) {
+    try { sessionStorage.setItem('lv-cortina', '1'); } catch { location.href = url; return; }
+    ov.classList.add('sai');
+    ov.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 480, easing: EASE, fill: 'forwards' })
+      .finished.then(() => location.assign(url), () => location.assign(url));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (reduz || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || a.target || a.hasAttribute('download') || a.dataset.semCortina !== undefined) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname.startsWith('/keystatic') || url.pathname.startsWith('/arquivos/')) return;
+    if (/\.[a-z0-9]{2,4}$/i.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // âncora na mesma página
+    e.preventDefault();
+    sai(url.href);
+  });
+
+  // Voltar pelo histórico (página restaurada do cache): nada de cortina parada na tela.
+  addEventListener('pageshow', (e) => { if (e.persisted) { fim(); try { sessionStorage.removeItem('lv-cortina'); } catch {} } });
+
+  if (h.classList.contains('lv-abre')) abre();
+  else if (h.classList.contains('lv-cortina')) chega();
+</script>

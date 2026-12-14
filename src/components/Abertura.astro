@@ -1,0 +1,18 @@
+---
+// Decide, antes da primeira pintura, se a página abre com cortina (src/components/Cortina.astro):
+//   lv-abre    primeira página da visita: foto e nome no centro, a foto voa para o avatar do topo.
+//   lv-cortina chegada por um link interno: a cortina que cobriu a página anterior sobe e puxa o conteúdo.
+// Recarregar, voltar ou abrir outra aba depois da primeira página não repete a abertura (sessionStorage).
+// Com movimento reduzido ou sem sessionStorage: nada, a página aparece direto.
+---
+
+<script is:inline>
+  (function () {
+    var h = document.documentElement, s;
+    try { s = sessionStorage; s.getItem('x'); } catch (e) { return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (s.getItem('lv-cortina')) { s.removeItem('lv-cortina'); h.classList.add('lv-cortina'); }
+    else if (!s.getItem('lv-visto')) h.classList.add('lv-abre');
+    s.setItem('lv-visto', '1');
+  })();
+</script>

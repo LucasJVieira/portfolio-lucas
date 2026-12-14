@@ -1,0 +1,135 @@
+{
+  "cliente": "Sebrae",
+  "periodo": "2026",
+  "titulo": "A design system that makes it into the code",
+  "tag": "Design system",
+  "capaAlt": "Cover of the Sebrae case study: design system components",
+  "pagina": {
+    "descricao": "Sebrae case study: design system governance for the portal and app, from measuring the code to handoff.",
+    "titulo": {
+      "forte": "Sebrae.",
+      "suave": "A design system that makes it into the code"
+    },
+    "intro": "I joined the portal team in April 2026 and took over the app in September. The system already existed. My job is to get it into the code.",
+    "escopo": [
+      "Design system",
+      "Components",
+      "Handoff",
+      "Accessibility",
+      "AI"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Year",
+        "valor": "2026"
+      },
+      {
+        "rotulo": "Client",
+        "valor": "Sebrae, via Publicis"
+      },
+      {
+        "rotulo": "Industry",
+        "valor": "Public sector, small-business support"
+      },
+      {
+        "rotulo": "Role",
+        "valor": "Senior Product Designer"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Challenge",
+          "titulo": {
+            "forte": "The design system lived in Figma.",
+            "suave": "In the code, it barely showed up."
+          },
+          "texto": "The portal and the app grow every month. Before proposing any change, I measured how the code used the system: the library was imported, but its tokens almost never were.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "My role",
+          "titulo": {
+            "forte": "Governance, components and handoff,",
+            "suave": "across the portal and the app."
+          },
+          "texto": "I look after the design system in both products: the component catalog, usage rules and the bridge to development.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Sebrae design system components and their variants",
+          "legenda": "109 components cataloged into 21 groups to unify, each with its states documented."
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Baseline",
+          "numero": "1.7%",
+          "legenda": "of new code used system tokens in November 2026. The next measurement will show the after."
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Sebrae flow handoff kit",
+          "legenda": "Handoff kit: flow, rules, states and accessibility for every screen. It also ships as Markdown, because the dev team had no Dev Mode."
+        }
+      },
+      {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisions",
+          "titulo": {
+            "forte": "Three choices",
+            "suave": "that shape the work."
+          },
+          "itens": [
+            {
+              "rotulo": "Migration",
+              "titulo": "Unify on demand, not in one big push.",
+              "texto": "Stopping the team to migrate 109 components would cost months. Every screen we touch ships with the unified component."
+            },
+            {
+              "rotulo": "Component",
+              "titulo": "One base card with slots instead of rigid templates.",
+              "texto": "The templates were estimated at 6 months of development. One component with header, body and footer covers 12 content categories."
+            },
+            {
+              "rotulo": "Accessibility",
+              "titulo": "Get the plugin off the main button.",
+              "texto": "On the portal's mobile view, floating elements hid the primary action. Everything moved to a utility bar, and accessibility became part of the handoff guide."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "ia",
+        "value": {
+          "titulo": "AI measured and cataloged. The decisions were mine.",
+          "itens": [
+            {
+              "rotulo": "Diagnosis",
+              "texto": "I wrote the prompts for the analysis that measured token usage in the code."
+            },
+            {
+              "rotulo": "Catalog",
+              "texto": "AI grouped similar components. I decided what to unify."
+            },
+            {
+              "rotulo": "Handoff",
+              "texto": "The documentation draft comes from the file. I review it before delivery."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

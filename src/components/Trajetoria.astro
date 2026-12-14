@@ -1,6 +1,8 @@
 ---
 import { getHome } from '../data/conteudo';
-const { trajetoria: traj } = await getHome();
+import { linguaDe } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const { trajetoria: traj } = await getHome(lingua);
 // Linha do tempo vertical. Com ponteiro, o detalhe abre no hover ou no foco; no toque já vem aberto.
 ---
 

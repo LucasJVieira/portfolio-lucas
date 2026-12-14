@@ -1,0 +1,12 @@
+---
+// Bandeira em SVG (emoji de bandeira não aparece no Windows: vira as letras "BR").
+interface Props { lingua: 'pt' | 'en'; tamanho?: number }
+const { lingua, tamanho = 18 } = Astro.props;
+const h = Math.round((tamanho * 14) / 20);
+---
+
+{lingua === 'pt' ? (
+  <svg class="bandeira" aria-hidden="true" width={tamanho} height={h} viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#009c3b" /><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00" /><circle cx="10" cy="7" r="3.2" fill="#002776" /><path d="M6.9 6.4c2-.4 4.3-.1 6.2.9" stroke="#fff" stroke-width=".6" fill="none" /></svg>
+) : (
+  <svg class="bandeira" aria-hidden="true" width={tamanho} height={h} viewBox="0 0 20 14"><g><rect width="20" height="14" fill="#fff" /><g fill="#b22234"><rect width="20" height="1.08" /><rect y="2.15" width="20" height="1.08" /><rect y="4.3" width="20" height="1.08" /><rect y="6.46" width="20" height="1.08" /><rect y="8.6" width="20" height="1.08" /><rect y="10.77" width="20" height="1.08" /><rect y="12.92" width="20" height="1.08" /></g><rect width="8.4" height="7.54" fill="#3c3b6e" /></g></svg>
+)}
