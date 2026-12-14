@@ -137,7 +137,7 @@
           "rotulo": "States",
           "titulo": "Every state written down, not guessed",
           "texto": "Each component's documentation shows every combination of size, variant and state in a matrix. Developers don't have to guess what pressed, disabled or loading look like.",
-          "alt": "Button state matrix from the Sebrae design system",
+          "alt": "Button state matrix in the design system: role, size and state in the rows, hierarchy and icon-only version in the columns, with default, pressed, disabled and loading",
           "etiquetas": [
             "Variants",
             "States",
