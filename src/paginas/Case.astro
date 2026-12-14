@@ -63,10 +63,9 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
           <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px)">
             {nav.length > 0 && (
               <aside class="cs-aside" style="flex: 1 1 200px; min-width: 0">
-                <nav class="cs-idx" data-idx="b" aria-label={t('case.indice')}>
+                <nav class="cs-idx" aria-label={t('case.indice')}>
                   <p class="t-cap" style="color: #5e5e5e; padding-bottom: 12px">{t('case.indice')}</p>
                   <div class="idx-lista">
-                    <span class="idx-trilho" aria-hidden="true"><i class="idx-fio"></i></span>
                     <span class="idx-mk" aria-hidden="true"></span>
                     {nav.map((n, i) => <a class="t-sm" href={`#${n.id}`} aria-current={i === 0 ? 'true' : 'false'}>{n.rotulo}</a>)}
                   </div>
@@ -93,65 +92,30 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
   <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>{t('rodape.local')}</span></div><div class="wrap wm" aria-hidden="true" data-t={site.nome} style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8"></div></footer>
   <script>
     import '../scripts/zoom';
-    // Índice lateral (Sistema e Narrativa): marca a seção que está na tela e move o marcador.
-    // Versões (?lab): a = quadrado desliza, b = traço no trilho que estica e encolhe (padrão), c = trilho de progresso contínuo.
+    // Índice lateral (Sistema e Narrativa): marca a seção que está na tela; o quadrado azul desliza até o item
+    // (escolha do Lucas, versão A). A seção ativa é a última cujo topo já passou de 35% da tela.
     const nav = document.querySelector<HTMLElement>('.cs-idx');
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-idx a')];
     if (nav && links.length) {
       const lista = nav.querySelector<HTMLElement>('.idx-lista')!;
       const alvos = links.map((a) => document.getElementById(a.hash.slice(1)));
-      let atual = 0;
-      const marcar = (i: number) => {
-        const a = links[i];
-        const desce = i >= atual;
-        // Ponta da frente anda primeiro, a de trás vem depois: o traço estica e encolhe.
-        lista.style.setProperty('--d-top', desce ? '90ms' : '0ms');
-        lista.style.setProperty('--d-bot', desce ? '0ms' : '90ms');
-        lista.style.setProperty('--y', `${a.offsetTop}px`);
-        lista.style.setProperty('--h', `${a.offsetHeight}px`);
-        atual = i;
-        links.forEach((l, j) => {
-          l.setAttribute('aria-current', j === i ? 'true' : 'false');
-          l.classList.toggle('lido', j < i);
-        });
-      };
-      // Seção ativa = a última cujo topo já passou de 35% da tela.
-      const centro = (a: HTMLAnchorElement) => a.offsetTop + a.offsetHeight / 2;
+      let atual = -1;
       let pedido = 0;
       const ler = () => {
         pedido = 0;
         const linha = innerHeight * 0.35;
         let i = 0;
         alvos.forEach((t, j) => { if (t && t.getBoundingClientRect().top <= linha) i = j; });
-        if (i !== atual || !lista.style.getPropertyValue('--y')) marcar(i);
-        // Versão c: o fio enche de forma contínua entre um item e o próximo.
-        const t0 = alvos[i]?.getBoundingClientRect().top ?? 0;
-        const t1 = alvos[i + 1]?.getBoundingClientRect().top;
-        const f = t1 === undefined ? 0 : Math.min(1, Math.max(0, (linha - t0) / (t1 - t0)));
-        const c0 = centro(links[i]);
-        const c1 = links[i + 1] ? centro(links[i + 1]) : c0;
-        lista.style.setProperty('--fio', `${c0 + (c1 - c0) * f}px`);
+        if (i === atual) return;
+        atual = i;
+        lista.style.setProperty('--y', `${links[i].offsetTop + links[i].offsetHeight / 2}px`);
+        links.forEach((l, j) => l.setAttribute('aria-current', j === i ? 'true' : 'false'));
       };
       const pedir = () => { if (!pedido) pedido = requestAnimationFrame(ler); };
       addEventListener('scroll', pedir, { passive: true });
-      addEventListener('resize', pedir);
+      addEventListener('resize', () => { atual = -1; pedir(); });
       ler();
       requestAnimationFrame(() => nav.classList.add('pronto'));
-
-      // Laboratório: ?lab mostra a chave das três versões.
-      if (new URLSearchParams(location.search).has('lab')) {
-        const caixa = document.createElement('div');
-        caixa.className = 'idx-lab';
-        caixa.innerHTML = '<span>Índice</span>' + ['a', 'b', 'c'].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join('');
-        const usar = (v: string) => {
-          nav.dataset.idx = v;
-          caixa.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
-          localStorage.setItem('lv-lab-idx', v);
-        };
-        caixa.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) usar(b.dataset.v!); });
-        document.body.append(caixa);
-        usar(localStorage.getItem('lv-lab-idx') || 'b');
-      }
     }
   </script>
 </Base>

@@ -17,7 +17,7 @@ const to = traduz(outra);
 
 {compacto ? (
   <a
-    class="lg-um"
+    class={`lg-um${escuro ? '' : ' claro'}`}
     href={rota(outra, temOutra ? base : '/')}
     hreflang={to('html.lang')}
     data-lingua={outra}

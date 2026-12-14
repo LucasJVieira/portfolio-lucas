@@ -1,5 +1,6 @@
 ---
 // Barra do topo da página de case: avatar com link para a home e botão de voltar.
+// No celular cabe numa linha: seletor vira só a bandeira e o voltar vira só a seta (44 px, texto para leitor de tela).
 import { Image } from 'astro:assets';
 import { getSobre } from '../../data/conteudo';
 import SeletorLingua from '../SeletorLingua.astro';
@@ -13,11 +14,12 @@ const foto = (await getSobre()).retrato;
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: clamp(48px, 7vw, 104px)">
   <a href={rota(lingua, '/')} style="display: flex; align-items: center; gap: 12px; font-weight: 500" class="t-body"><Image src={foto} width={80} height={80} fit="cover" alt="" loading="eager" data-avatar style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a>
-  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-  <SeletorLingua escuro={escuro} temOutra={temOutra} />
-  <a class={escuro ? 'btn btn-ic ic-ini bs' : 'btn btn-ic ic-ini'} href={rota(lingua, '/#projetos')} style={escuro ? 'background: rgba(255,255,255,.1)' : 'background: #ffffff; color: #0e0e0e'}>
+  <div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 8px">
+  <span class="tp-lg"><SeletorLingua escuro={escuro} temOutra={temOutra} /></span>
+  <span class="tp-lg-mini"><SeletorLingua compacto escuro={escuro} temOutra={temOutra} /></span>
+  <a class={escuro ? 'btn btn-ic ic-ini bs tp-voltar' : 'btn btn-ic ic-ini tp-voltar'} href={rota(lingua, '/#projetos')} style={escuro ? 'background: rgba(255,255,255,.1)' : 'background: #ffffff; color: #0e0e0e'}>
     <svg aria-hidden="true" width="16" height="16" viewBox="-2 -2 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" /></svg>
-    {t('case.voltar')}
+    <span class="tp-voltar-txt">{t('case.voltar')}</span>
   </a>
   </div>
 </header>
