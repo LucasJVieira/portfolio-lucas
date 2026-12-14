@@ -8,7 +8,7 @@
     "descricao": "Sebrae case study: portal components and the app's new design system, from a 109-component catalog to handoff.",
     "titulo": {
       "forte": "Sebrae.",
-      "suave": "Brazil's largest small-business support network"
+      "suave": "Brazil's largest small-business support"
     },
     "intro": "58 million service interactions by October 2025, across a national portal and an app with 743K active users. At Publicis, I designed portal components on top of Céu, Sebrae's design system, and rebuilt the app library: 109 components cataloged, a new library and 6 screen templates.",
     "escopo": [

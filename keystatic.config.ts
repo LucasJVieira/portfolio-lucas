@@ -93,7 +93,7 @@ const cases = (en: boolean) =>
       pagina: fields.object(
         {
           descricao: fields.text({ label: 'Descrição para Google e redes', multiline: true }),
-          titulo: titulo('Título da página', en ? 'Sem o título, a página em inglês não é publicada (só o card).' : undefined),
+          titulo: titulo('Título da página', `${en ? 'Sem o título, a página em inglês não é publicada (só o card). ' : ''}Os limites deixam o título em 2 linhas no desktop, como na Verde Campo.`, { forte: 14, suave: 40 }),
           intro: fields.text({ label: 'Introdução', description: 'Duas ou três frases logo abaixo do título.', multiline: true }),
           escopo: fields.array(fields.text({ label: 'Etiqueta' }), {
             label: 'Escopo',
