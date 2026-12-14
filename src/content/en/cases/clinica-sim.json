@@ -124,7 +124,7 @@
           "rotulo": "Companies",
           "titulo": "A page for those hiring for their team",
           "texto": "Besides patients, the network serves companies. The For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
-          "alt": "Clínica SiM For companies page on a laptop, with the contact form",
+          "alt": "Clínica SiM For companies page: the headline with the pitch for companies and the two-step contact form",
           "etiquetas": [
             "B2B"
           ]
@@ -146,7 +146,7 @@
         "value": {
           "imagens": [
             {
-              "alt": "Clínica SiM membership cancellation page on a laptop"
+              "alt": "Clínica SiM membership cancellation page, with the steps, the deadline and the button to request cancellation"
             }
           ],
           "legenda": "Membership cancellation was designed too: leaving is as clear as joining."
@@ -163,7 +163,7 @@
               "alt": "Menu open and top of the Clínica SiM Home on two phones"
             },
             {
-              "alt": "Clínica SiM packages page on two phones"
+              "alt": "Clínica SiM packages list on a phone, single column, with the Learn more and Request a quote buttons"
             }
           ],
           "legenda": "On mobile, search stays at the top and catalogs become lists."
