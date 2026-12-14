@@ -103,10 +103,10 @@
         "value": {
           "imagens": [
             {
-              "alt": ""
+              "alt": "K2L About us page in two scroll sections: story and culture, then mission, vision, values, contact call to action and footer"
             },
             {
-              "alt": ""
+              "alt": "K2L blog page, with the invitation to receive content, and an open article with title, photo and text"
             }
           ],
           "legenda": "About us tells the company's story. The blog is ready for content."
@@ -117,10 +117,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "K2L 404 page on a laptop"
+              "alt": "K2L 404 page, with the title Page not found, but your journey continues!"
             },
             {
-              "alt": "K2L Program page on three phones"
+              "alt": "K2L Program page on a phone, in three scroll sections"
             }
           ],
           "legenda": "Even the error page carries the brand, and the K2L Program was designed for mobile too."
@@ -131,7 +131,7 @@
         "value": {
           "imagens": [
             {
-              "alt": ""
+              "alt": "K2L home page on a phone, in four scroll sections, from top to footer"
             }
           ],
           "legenda": "The full home page on mobile, in the same order as desktop."
