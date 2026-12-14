@@ -12,6 +12,7 @@ import Topo from '../components/case/Topo.astro';
 import Ficha from '../components/case/Ficha.astro';
 import Blocos from '../components/case/Blocos.astro';
 import Proximos from '../components/case/Proximos.astro';
+import Leitura from '../components/case/Leitura.astro';
 import { indice } from '../data/case';
 import { site } from '../data/site';
 import { getImage } from 'astro:assets';
@@ -42,7 +43,7 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
 
 <Base title={tituloSeo} description={p.descricao || undefined} imagem={og} temOutra={temOutra}>
   <div class={escuro ? 'escuro' : undefined} style={escuro ? 'background: #0e0e0e; color: #ffffff' : 'background: #f2f2f2; color: #0e0e0e'}>
-    <section class="sec" style="padding-top: 24px; padding-bottom: 48px">
+    <section class="sec" data-hero-case style="padding-top: 24px; padding-bottom: 48px">
       <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
         <Topo escuro={escuro} temOutra={temOutra} />
         <div style="display: flex; flex-direction: column; gap: 24px">
@@ -82,6 +83,7 @@ const og = c.capa ? (await getImage({ src: c.capa, width: 1200, height: 630, fit
     </main>
   </div>
 
+  <Leitura escuro={escuro} />
   <Proximos atual={slug} escuro={escuro} />
 
   <footer class="sec" style="overflow: hidden; padding-top: 40px; padding-bottom: 0; color: #5e5e5e; background: #ffffff"><div class="wrap t-cap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>© 2026 Lucas Vieira</span><span>{t('rodape.local')}</span></div><div class="wrap wm" aria-hidden="true" data-t={site.nome} style="margin-top: 24px; height: clamp(60px, 13vw, 180px); overflow: hidden; font-size: clamp(64px, 17.5vw, 260px); line-height: .78; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: #e8e8e8"></div></footer>

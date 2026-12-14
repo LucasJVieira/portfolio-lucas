@@ -1,0 +1,93 @@
+---
+// Páginas de case: barra de progresso de leitura (azul, fixa no topo) e botão "voltar ao topo"
+// (canto inferior direito, entra de baixo para cima depois que a pessoa passa do topo do case).
+// Três versões em teste com ?lab (html[data-leitura] a, b, c); depois da escolha, apagar as outras e o painel.
+import { linguaDe, traduz } from '../../i18n/ui';
+interface Props { escuro?: boolean }
+const { escuro = false } = Astro.props;
+const t = traduz(linguaDe(Astro.currentLocale));
+---
+
+<div class="lt-barra" role="progressbar" aria-label={t('case.progresso')} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<button type="button" class={`lt-topo${escuro ? ' esc' : ''}`} aria-label={t('case.topo')} tabindex="-1">
+  <svg class="lt-anel" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1" /></svg>
+  <svg class="lt-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  <span class="lt-txt t-sm">{t('case.topoCurto')}</span>
+</button>
+
+<style is:global>
+  .lt-barra{position:fixed;top:0;left:0;right:0;z-index:60;height:3px;pointer-events:none}
+  .lt-barra i{display:block;height:100%;background:#0066ff;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+  .lt-topo{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:25;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:999px;background:#0e0e0e;color:#ffffff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.16);opacity:0;transform:translateY(32px);pointer-events:none;transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),background-color .2s}
+  .lt-topo.esc{background:#ffffff;color:#0e0e0e}
+  .lt-topo.on{opacity:1;transform:none;pointer-events:auto}
+  .lt-topo:hover{background:#0066ff;color:#ffffff}
+  .lt-topo:focus-visible{outline:2px solid #0066ff;outline-offset:3px}
+  .lt-topo svg{grid-area:1/1}
+  .lt-seta{width:20px;height:20px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .lt-topo:hover .lt-seta{transform:translateY(-2px)}
+  .lt-anel,.lt-txt{display:none}
+  /* B: barra fina + anel de progresso em volta da seta */
+  html[data-leitura=b] .lt-barra{height:2px}
+  html[data-leitura=b] .lt-topo{background:#ffffff;color:#0e0e0e}
+  html[data-leitura=b] .lt-topo.esc{background:#161616;color:#ffffff}
+  html[data-leitura=b] .lt-anel{display:block;width:52px;height:52px;transform:rotate(-90deg)}
+  html[data-leitura=b] .lt-anel circle{fill:none;stroke:#0066ff;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+  html[data-leitura=b] .lt-topo:hover{background:#0066ff;color:#ffffff}
+  html[data-leitura=b] .lt-topo:hover .lt-anel circle{stroke:#ffffff}
+  /* C: barra mais grossa com ponta arredondada + pílula com texto */
+  html[data-leitura=c] .lt-barra{height:4px}
+  html[data-leitura=c] .lt-barra i{border-radius:0 4px 4px 0;transform:none;width:calc(var(--p,0) * 100%)}
+  html[data-leitura=c] .lt-topo{grid-auto-flow:column;gap:8px;width:auto;height:48px;padding:0 20px 0 16px}
+  html[data-leitura=c] .lt-topo svg{grid-area:auto}
+  html[data-leitura=c] .lt-txt{display:block;font-weight:500}
+  .lt-lab{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;background:#0e0e0e;color:#ffffff;font:500 12px/1 'JetBrains Mono Variable',monospace}
+  .lt-lab button{width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#ffffff;font:inherit;cursor:pointer}
+  .lt-lab button[aria-pressed=true]{background:#0066ff}
+  @media (prefers-reduced-motion:reduce){.lt-topo{transition:opacity .2s linear;transform:none}}
+</style>
+
+<script>
+  const h = document.documentElement;
+  const barra = document.querySelector<HTMLElement>('.lt-barra');
+  const topo = document.querySelector<HTMLButtonElement>('.lt-topo');
+  const hero = document.querySelector<HTMLElement>('[data-hero-case]');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pedido = false;
+
+  const mede = () => {
+    pedido = false;
+    const max = h.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    h.style.setProperty('--p', p.toFixed(4));
+    barra?.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    const passou = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > innerHeight;
+    if (topo && topo.classList.contains('on') !== passou) {
+      topo.classList.toggle('on', passou);
+      topo.tabIndex = passou ? 0 : -1;
+    }
+  };
+  const agenda = () => { if (!pedido) { pedido = true; requestAnimationFrame(mede); } };
+  addEventListener('scroll', agenda, { passive: true });
+  addEventListener('resize', agenda);
+  mede();
+
+  topo?.addEventListener('click', () => {
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('[data-hero-case] a')?.focus({ preventScroll: true });
+  });
+
+  // Painel de teste: ?lab troca a versão (a, b, c). Some depois da escolha.
+  if (new URLSearchParams(location.search).has('lab')) {
+    h.dataset.leitura = h.dataset.leitura || 'a';
+    const p = document.createElement('div');
+    p.className = 'lt-lab';
+    p.innerHTML = '<span>Leitura</span>' + ['a', 'b', 'c'].map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join('');
+    document.body.append(p);
+    const marca = () => p.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === h.dataset.leitura)));
+    p.addEventListener('click', (e) => { const v = (e.target as HTMLElement).dataset.v; if (v) { h.dataset.leitura = v; marca(); } });
+    marca();
+  }
+</script>

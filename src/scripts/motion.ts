@@ -13,7 +13,8 @@ const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // 1. Scroll suave
-if (fino && !reduz) new Lenis({ autoRaf: true, anchors: { offset: -16 }, lerp: 0.1, stopInertiaOnNavigate: true });
+// Fica em window.__lenis para quem precisa rolar por código (ex.: voltar ao topo dos cases).
+if (fino && !reduz) (window as unknown as { __lenis?: Lenis }).__lenis = new Lenis({ autoRaf: true, anchors: { offset: -16 }, lerp: 0.1, stopInertiaOnNavigate: true });
 
 // 2. Entradas
 if (!reduz && 'IntersectionObserver' in window) {
