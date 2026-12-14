@@ -143,7 +143,7 @@
           "rotulo": "Alerts",
           "titulo": "Notifications people set up themselves",
           "texto": "Instead of opening the dashboard to check, investors create alerts for the metrics that matter and get notified when something changes.",
-          "alt": "Revidia dashboard with the Create a notification window open: senders, title and message filled in",
+          "alt": "Create a notification window open over the dimmed Revidia dashboard: senders, title and message filled in",
           "etiquetas": [
             "Create alert",
             "Metrics"
