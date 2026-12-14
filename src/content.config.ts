@@ -122,4 +122,11 @@ const sobre = defineCollection({
     }),
 });
 
-export const collections = { cases, home, sobre };
+// Versões em inglês (pasta src/content/en): só texto, no mesmo formato do português.
+// O que não tem em inglês (imagens, ordem, links) vem do português; ver juntar() em src/data/conteudo.ts.
+const soTexto = z.record(z.string(), z.any());
+const casesEn = defineCollection({ loader: glob({ pattern: '*.json', base: './src/content/en/cases' }), schema: soTexto });
+const homeEn = defineCollection({ loader: glob({ pattern: 'index.json', base: './src/content/en/home' }), schema: soTexto });
+const sobreEn = defineCollection({ loader: glob({ pattern: 'index.json', base: './src/content/en/sobre' }), schema: soTexto });
+
+export const collections = { cases, home, sobre, casesEn, homeEn, sobreEn };

@@ -1,0 +1,34 @@
+---
+// Faixa discreta para quem chega com o navegador na outra língua: sugere a versão traduzida, nunca redireciona
+// (o Google pede para não forçar, e o robô dele lê em inglês). Aparece uma vez; "continuar" ou escolher no seletor encerra.
+// O texto vem na língua sugerida, que é a que a pessoa lê.
+import Bandeira from './Bandeira.astro';
+import { linguaDe, rota, semLingua, traduz } from '../i18n/ui';
+const atual = linguaDe(Astro.currentLocale);
+const outra = atual === 'pt' ? 'en' : 'pt';
+const t = traduz(outra);
+const destino = rota(outra, semLingua(Astro.url.pathname));
+---
+
+<div class="lg-sug" data-outra={outra} hidden lang={t('html.lang')} role="region" aria-label={t('lingua.rotulo')}>
+  <Bandeira lingua={outra} />
+  <span class="t-sm">{t('sugestao.texto')}</span>
+  <a class="lg-sug-ir t-sm" href={destino} data-lingua={outra}>{t('sugestao.ir')}</a>
+  <button class="lg-sug-x t-sm" type="button">{t('sugestao.ficar')}</button>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('.lg-sug');
+  if (el) {
+    const outra = el.dataset.outra!;
+    let escolhida: string | null = null;
+    try { escolhida = localStorage.getItem('lv-lingua'); } catch {}
+    const nav = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
+    if (!escolhida && nav.startsWith(outra)) {
+      setTimeout(() => { el.hidden = false; }, 1800);
+      const guarda = (l: string) => { try { localStorage.setItem('lv-lingua', l); } catch {} };
+      el.querySelector('.lg-sug-ir')!.addEventListener('click', () => guarda(outra));
+      el.querySelector('.lg-sug-x')!.addEventListener('click', () => { guarda(document.documentElement.lang.startsWith('en') ? 'en' : 'pt'); el.hidden = true; });
+    }
+  }
+</script>

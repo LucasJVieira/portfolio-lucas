@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { getSobre } from '../data/conteudo';
+import SeletorLingua from './SeletorLingua.astro';
+import { linguaDe, traduz } from '../i18n/ui';
+const t = traduz(linguaDe(Astro.currentLocale));
 const foto = (await getSobre()).retrato;
 // Menu em pílula que aparece depois de 24 px de scroll. No mobile só o nome e o botão de contato.
 ---
 
-<div class="pillw"><nav aria-label="Principal, fixo" style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: #161616; border: 1px solid rgba(255,255,255,.1); color: #ffffff; font-family: var(--f-body)"><a href="#topo" style="display: flex; align-items: center; gap: 10px; padding: 0 12px 0 4px; font-weight: 500" class="t-body"><Image src={foto} width={80} height={80} fit="cover" alt="" loading="eager" style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a><a class="nl" href="#projetos">Projetos</a><a class="nl" href="#como">Como trabalho</a><a class="nl" href="#sobre">Sobre</a><a class="nl" href="#trajetoria">Trajetória</a><a class="btn bp" href="#contato" style="background: #ffffff; color: #0e0e0e; padding: 0 24px">Falar comigo</a></nav></div>
+<div class="pillw"><nav aria-label={t('nav.fixo')} style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-radius: 999px; background: #161616; border: 1px solid rgba(255,255,255,.1); color: #ffffff; font-family: var(--f-body)"><a href="#topo" style="display: flex; align-items: center; gap: 10px; padding: 0 12px 0 4px; font-weight: 500" class="t-body"><Image src={foto} width={80} height={80} fit="cover" alt="" loading="eager" data-avatar style="width: 40px; height: 40px; border-radius: 999px; object-fit: cover" />Lucas Vieira</a><a class="nl" href="#projetos">{t('nav.projetos')}</a><a class="nl" href="#como">{t('nav.como')}</a><a class="nl" href="#sobre">{t('nav.sobre')}</a><a class="nl" href="#trajetoria">{t('nav.trajetoria')}</a><SeletorLingua /><a class="btn bp" href="#contato" style="background: #ffffff; color: #0e0e0e; padding: 0 24px">{t('nav.contato')}</a></nav></div>

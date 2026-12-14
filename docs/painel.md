@@ -21,6 +21,18 @@ O painel fica em `/keystatic`. Ele edita os arquivos de `src/content/` e as imag
 
 Campo vazio não aparece no site. Os logos das marcas continuam no código (`src/assets/logos`).
 
+## Inglês (grupo "English" no painel)
+
+O site em inglês fica em `/en/` (português continua em `/`). No painel, **Home (EN)**, **Sobre mim (EN)** e **Cases (EN)** têm só os campos de texto; imagens, ordem, links, formato e "publicada" vêm sempre do português.
+
+- **Listas casam pela posição.** Seções do case, depoimentos, hábitos e paradas da trajetória: o 3º item em inglês traduz o 3º item em português. Mudou a ordem ou incluiu um item no português? Faça o mesmo no (EN).
+- **Campo vazio no (EN)** mostra o texto em português naquele ponto. Use só enquanto traduz.
+- **Case novo em inglês:** em Cases (EN), crie com o MESMO endereço do case em português (ex.: `sebrae`). Só com o card preenchido, o case aparece na home em inglês sem link. Com o "Título da página" preenchido e o case publicado em português, a página `/en/cases/<endereço>` é gerada.
+- Case sem versão em inglês não aparece na home em inglês.
+- **Currículo em inglês:** Sobre mim (EN) > Currículo em PDF, em inglês. Vazio: usa o PDF em português.
+- Textos fixos do site (menu, botões, rótulos como "Ver case") ficam em `src/i18n/ui.ts`, nas duas línguas.
+
+
 ## Ligar o login no site no ar (uma vez só)
 
 O painel no ar precisa de um GitHub App que deixe o Keystatic commitar no repositório.

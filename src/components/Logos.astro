@@ -2,7 +2,9 @@
 // Mural parado das marcas. Cada logo é um SVG de uma cor usado como máscara (herda a cor e a opacidade).
 const arquivos = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, query: '?url', import: 'default' });
 import { getHome } from '../data/conteudo';
-const { logos: textos } = await getHome();
+import { linguaDe } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const { logos: textos } = await getHome(lingua);
 const logos: Record<string, string> = Object.fromEntries(Object.entries(arquivos).map(([k, v]) => [k.split('/').pop()!.replace('.svg', ''), v]));
 ---
 

@@ -4,10 +4,13 @@
 // Texto até 150 caracteres (limite no painel). Sem depoimentos no painel, a seção some.
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { getHome } from '../data/conteudo';
-const { depoimentos } = await getHome();
+import { getHome, slugsEn } from '../data/conteudo';
+import { linguaDe, traduz, rota } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const { depoimentos } = await getHome(lingua);
 const itens = depoimentos?.itens.filter((d) => d.texto && d.nome) ?? [];
-const publicadas = new Set((await getCollection('cases', (c) => c.data.publicada)).map((c) => c.id));
+const publicadas = lingua === 'en' ? await slugsEn() : new Set((await getCollection('cases', (c) => c.data.publicada)).map((c) => c.id));
 const nomes = new Map((await getCollection('cases')).map((c) => [c.id, c.data.cliente]));
 const iniciais = (n: string) => { const p = n.split(/\s+/).filter(Boolean); return ((p[0]?.[0] ?? '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
 const dois = (n: number) => String(n).padStart(2, '0');
@@ -35,7 +38,7 @@ const dois = (n: number) => String(n).padStart(2, '0');
                 </div>
               </div>
               {d.case && publicadas.has(d.case) && (
-                <a class="btn bs" href={`/cases/${d.case}`} style="background: rgba(255,255,255,.1); padding: 0 22px">Ver o case {nomes.get(d.case)}</a>
+                <a class="btn bs" href={rota(lingua, `/cases/${d.case}`)} style="background: rgba(255,255,255,.1); padding: 0 22px">{t('depo.verCase')} {nomes.get(d.case)}</a>
               )}
             </figcaption>
           </figure>
@@ -44,12 +47,12 @@ const dois = (n: number) => String(n).padStart(2, '0');
       {itens.length > 1 && (
         <div class="dp-ctrl">
           <div style="display: flex; gap: 6px">
-            {itens.map((d, i) => <button class="dp-pt" type="button" data-ir={i} aria-label={`Depoimento ${i + 1}: ${d.nome}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+            {itens.map((d, i) => <button class="dp-pt" type="button" data-ir={i} aria-label={`${t('depo.n')} ${i + 1}: ${d.nome}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
           </div>
           <span class="t-cap dp-cont" style="min-width: 7ch; color: #a8a8a8; font-variant-numeric: tabular-nums">01 / {dois(itens.length)}</span>
           <div style="display: flex; gap: 8px">
-            <button class="dp-nav" type="button" data-passo="-1" aria-label="Depoimento anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l-6 6 6 6" /></svg></button>
-            <button class="dp-nav" type="button" data-passo="1" aria-label="Próximo depoimento"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l6 6-6 6" /></svg></button>
+            <button class="dp-nav" type="button" data-passo="-1" aria-label={t('depo.anterior')}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l-6 6 6 6" /></svg></button>
+            <button class="dp-nav" type="button" data-passo="1" aria-label={t('depo.proximo')}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l6 6-6 6" /></svg></button>
           </div>
         </div>
       )}

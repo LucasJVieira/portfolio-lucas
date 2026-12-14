@@ -4,6 +4,8 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ancoras } from '../../data/case';
+import { linguaDe, traduz } from '../../i18n/ui';
+const t = traduz(linguaDe(Astro.currentLocale));
 
 type Secoes = CollectionEntry<'cases'>['data']['pagina']['secoes'];
 interface Props { secoes: Secoes; escuro?: boolean; coluna?: boolean }
@@ -109,7 +111,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
   const v = s.value;
   return (
     <section id={id} data-entra class="txs" style="display: flex; flex-direction: column; gap: 40px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #0066ff; color: #ffffff">
-      <div style="display: flex; flex-direction: column; gap: 16px"><p class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff; flex: none"></span>IA neste projeto</p><h2 class="t-statement" style="max-width: 720px">{v.titulo}</h2></div>
+      <div style="display: flex; flex-direction: column; gap: 16px"><p class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff; flex: none"></span>{t('case.ia')}</p><h2 class="t-statement" style="max-width: 720px">{v.titulo}</h2></div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">{v.itens.map((x) => (<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.4)"><span class="t-cap">{x.rotulo}</span><span class="t-body">{x.texto}</span></div>))}</div>
     </section>
   );

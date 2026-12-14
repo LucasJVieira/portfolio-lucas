@@ -6,6 +6,10 @@ import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2
 import '../styles/global.css';
 import '../styles/motion.css';
 import { site } from '../data/site';
+import { linguaDe, traduz, rota, semLingua } from '../i18n/ui';
+import Abertura from '../components/Abertura.astro';
+import SugestaoLingua from '../components/SugestaoLingua.astro';
+import Cortina from '../components/Cortina.astro';
 
 interface Props {
   title?: string;
@@ -14,8 +18,16 @@ interface Props {
   imagem?: string;
   /** Dados estruturados (schema.org) da página. */
   dados?: Record<string, unknown>;
+  /** A mesma página existe na outra língua? Sem ela, sai sem hreflang e sem sugestão de troca. Padrão: sim. */
+  temOutra?: boolean;
 }
-const { title = site.titulo, description = site.descricao, imagem = '/og.jpg', dados } = Astro.props;
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const { title = t('site.titulo'), description = t('site.descricao'), imagem = lingua === 'en' ? '/og-en.jpg' : '/og.jpg', dados, temOutra = true } = Astro.props;
+// Endereços desta página nas duas línguas (hreflang) e o da outra língua (seletor PT | EN).
+const base = semLingua(Astro.url.pathname);
+const enderecos = { pt: rota('pt', base), en: rota('en', base) };
+const outra = lingua === 'pt' ? 'en' : 'pt';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 // Imagem de compartilhamento precisa de endereço completo: só sai quando o site tem domínio.
 const og = Astro.site ? new URL(imagem, Astro.site) : undefined;
@@ -24,7 +36,7 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t('html.lang')} data-outra={temOutra ? enderecos[outra] : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,12 +44,20 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     <meta name="description" content={description} />
     {!indexavel && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && temOutra && (
+      <>
+        <link rel="alternate" hreflang="pt-BR" href={new URL(enderecos.pt, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enderecos.en, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enderecos.pt, Astro.site)} />
+      </>
+    )}
     <meta name="theme-color" content="#0e0e0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {[instrument, poppins400].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.nome} />
-    <meta property="og:locale" content={site.locale} />
+    <meta property="og:locale" content={t('og.locale')} />
+    {temOutra && <meta property="og:locale:alternate" content={lingua === 'pt' ? 'en_US' : 'pt_BR'} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -47,10 +67,13 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
     {dados && <script type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <Abertura />
   </head>
   <body>
-    <a class="skip t-sm" href="#conteudo">Pular para o conteúdo</a>
+    <Cortina />
+    <a class="skip t-sm" href="#conteudo">{t('pular')}</a>
     <slot />
+    {temOutra && <SugestaoLingua />}
     <script>
       import '../scripts/motion';
     </script>

@@ -1,0 +1,175 @@
+{
+  "cliente": "K2L",
+  "periodo": "2024",
+  "titulo": "A website for an artist management company",
+  "tag": "Website",
+  "capaAlt": "Laptop and phone on a stage, both showing the K2L home page",
+  "pagina": {
+    "descricao": "K2L case study: corporate website for an artist career management company, designed via Catency in 2024, with 9 pages, components and color tokens.",
+    "titulo": {
+      "forte": "A website for K2L,",
+      "suave": "managing artists' careers for over 20 years"
+    },
+    "intro": "K2L has managed artists' careers for over 20 years and had no website of its own: the brand lived on Instagram and on scattered course pages. I designed the site through the Catency agency, from kickoff in September 2024 to the final revisions in early 2025.",
+    "escopo": [
+      "Information architecture",
+      "Web design",
+      "Components",
+      "Color tokens"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Year",
+        "valor": "2024"
+      },
+      {
+        "rotulo": "Client",
+        "valor": "K2L"
+      },
+      {
+        "rotulo": "Agency",
+        "valor": "Catency"
+      },
+      {
+        "rotulo": "Industry",
+        "valor": "Music and entertainment"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Challenge",
+          "titulo": {
+            "forte": "Over 20 years in the business",
+            "suave": "and no website that looked like them."
+          },
+          "texto": "In 2024 K2L was launching a career management program and needed a home to say who they are and attract artists. Until then, their online presence was Instagram and standalone course pages.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Success stories section of the K2L home page, with two-tone artist cards",
+          "legenda": "Artist showcase on the home page. The card was designed so the list could grow without breaking the layout."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Home",
+          "titulo": "The home page tells the story in order",
+          "texto": "Proof in numbers, a showcase of success stories, a three-step method, services and a single invitation to talk. The order is there so visitors quickly understand who they're dealing with.",
+          "alt": "Method section of the K2L home page, with the cards Discover the potential and Design the plan and strategy",
+          "etiquetas": [
+            "Numbers",
+            "Cases",
+            "Method",
+            "Services",
+            "Contact"
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "K2L Program",
+          "titulo": "Career management got its own page",
+          "texto": "The K2L Program page opens with the promise, shows five areas where the company supports the artist and ends with the program's step by step.",
+          "alt": "K2L Program page, with the heading What we do for your growth and two service cards",
+          "etiquetas": [
+            "5 areas",
+            "3 stages"
+          ]
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "Three K2L home screens on a phone: top, open menu and header while scrolling"
+            },
+            {
+              "alt": "Mission, vision and values cards on the K2L About us page"
+            }
+          ],
+          "legenda": "The home page on mobile, with the open menu and the header while scrolling, plus the mission, vision and values cards from About us."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": ""
+            },
+            {
+              "alt": ""
+            }
+          ],
+          "legenda": "About us tells the company's story. The blog is ready for content."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": "K2L 404 page on a laptop"
+            },
+            {
+              "alt": "K2L Program page on three phones"
+            }
+          ],
+          "legenda": "Even the error page carries the brand, and the K2L Program was designed for mobile too."
+        }
+      },
+      {
+        "discriminant": "galeria",
+        "value": {
+          "imagens": [
+            {
+              "alt": ""
+            }
+          ],
+          "legenda": "The full home page on mobile, in the same order as desktop."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "System",
+          "titulo": "Colors as tokens, repeated pieces as components",
+          "texto": "The brand palette was organized into semantic tokens for content, background and border. Whatever repeats across pages became a component with variants, so developers could build without guessing.",
+          "alt": "K2L color tokens and the artist card in default and hover states",
+          "etiquetas": [
+            "13 components",
+            "6 token groups"
+          ]
+        }
+      },
+      {
+        "discriminant": "destaque",
+        "value": {
+          "rotulo": "Scope",
+          "numero": "9 pages",
+          "legenda": "on desktop, the main ones on mobile too, from kickoff in September 2024 to the final revisions in early 2025."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Outcome",
+          "titulo": {
+            "forte": "Live at k2l.com.br,",
+            "suave": "with the structure shipped as designed."
+          },
+          "texto": "The dev team built the site from Figma. The artist showcase, planned for 8 names, now has about 47 live and the layout holds up.",
+          "metrica": {}
+        }
+      }
+    ]
+  }
+}
