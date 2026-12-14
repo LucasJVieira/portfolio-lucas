@@ -40,32 +40,32 @@
       {
         "discriminant": "texto",
         "value": {
-          "rotulo": "Challenge",
+          "rotulo": "Context",
           "titulo": {
-            "forte": "The design system lived in Figma.",
-            "suave": "In the code, it barely showed up."
+            "forte": "A national portal and an app.",
+            "suave": "The same system behind both."
           },
-          "texto": "The portal and the app grow every month. Before proposing any change, I measured how the code used the system: the library was imported, but its tokens almost never were.",
-          "metrica": {}
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "My role",
-          "titulo": {
-            "forte": "Governance, components and handoff,",
-            "suave": "across the portal and the app."
-          },
-          "texto": "I look after the design system in both products: the component catalog, usage rules and the bridge to development.",
+          "texto": "I joined the portal team in April 2026 and took over the app in September. The design system already existed in Figma. My job is to get it into the code, without stopping two products that grow every month.",
           "metrica": {}
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Sebrae design system components and their variants",
-          "legenda": "109 components cataloged into 21 groups to unify, each with its states documented."
+          "alt": "Overview of the Sebrae design system, with component groups side by side",
+          "legenda": "The portal and the app start from the same library. The challenge was getting it into the code."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Diagnosis",
+          "titulo": {
+            "forte": "Measure before proposing.",
+            "suave": "Figma didn't tell the whole story."
+          },
+          "texto": "I measured how new code used the system. The library was imported, but tokens almost never: color, spacing and type were hand-written, screen by screen.",
+          "metrica": {}
         }
       },
       {
@@ -74,13 +74,6 @@
           "rotulo": "Baseline",
           "numero": "1.7%",
           "legenda": "of new code used system tokens in November 2026. The next measurement will show the after."
-        }
-      },
-      {
-        "discriminant": "imagem",
-        "value": {
-          "alt": "Sebrae flow handoff kit",
-          "legenda": "Handoff kit: flow, rules, states and accessibility for every screen. It also ships as Markdown, because the dev team had no Dev Mode."
         }
       },
       {
@@ -95,7 +88,7 @@
             {
               "rotulo": "Migration",
               "titulo": "Unify on demand, not in one big push.",
-              "texto": "Stopping the team to migrate 109 components would cost months. Every screen we touch ships with the unified component."
+              "texto": "Stopping the team to migrate 109 components would cost months. Every screen touched ships on the unified component."
             },
             {
               "rotulo": "Component",
@@ -105,9 +98,81 @@
             {
               "rotulo": "Accessibility",
               "titulo": "Get the plugin off the main button.",
-              "texto": "On the portal's mobile view, floating elements hid the primary action. Everything moved to a utility bar, and accessibility became part of the handoff guide."
+              "texto": "On the portal's mobile view, floating elements hid the main action. Everything moved to a utility bar, and accessibility went into the handoff guide."
             }
           ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Catalog",
+          "titulo": "109 components, 21 groups",
+          "texto": "I gathered components that did the same thing under different names and styles. AI grouped the similar ones; what becomes one, I decided, group by group.",
+          "alt": "Sebrae design system components and their variants",
+          "etiquetas": [
+            "Inventory",
+            "Unification"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Base card",
+          "titulo": "One card, 12 content categories",
+          "texto": "Instead of a closed template for each content type, one card with three slots: header, body and footer. Each category fills the slots its own way.",
+          "alt": "Anatomy of the base card with its header, body and footer slots, next to filled variations",
+          "etiquetas": [
+            "Slots",
+            "Composition"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "States",
+          "titulo": "Every state written down, not guessed",
+          "texto": "Each component's documentation shows every combination of size, variant and state in a matrix. Developers don't have to guess hover, focus or disabled.",
+          "alt": "Button state matrix from the Sebrae design system",
+          "etiquetas": [
+            "Variants",
+            "States",
+            "Sizes"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Accessibility",
+          "titulo": "One bar for what used to float",
+          "texto": "The accessibility plugin and other floating elements covered the main button on mobile. They moved to a utility bar, and the rule went into the handoff guide.",
+          "alt": "Utility bar component documentation with the items that used to float",
+          "etiquetas": [
+            "Mobile",
+            "Utility bar"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Handoff",
+          "titulo": "A kit for a team without Dev Mode",
+          "texto": "Every flow ships with the rules, states and accessibility of each screen. The dev team had no Dev Mode, so the kit also ships as Markdown.",
+          "alt": "Sebrae flow handoff kit",
+          "etiquetas": [
+            "Flows",
+            "Rules",
+            "Markdown"
+          ],
+          "lado": "direita"
         }
       },
       {
@@ -125,9 +190,21 @@
             },
             {
               "rotulo": "Handoff",
-              "texto": "The documentation draft comes from the file. I review it before delivery."
+              "texto": "The documentation draft comes out of the file. I review it before delivery."
             }
           ]
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "What's next",
+          "titulo": {
+            "forte": "A design system only exists",
+            "suave": "once it reaches the code."
+          },
+          "texto": "The 1.7% baseline became the yardstick for the work. The next measurement shows whether unifying on demand is working, and that is where this case continues.",
+          "metrica": {}
         }
       }
     ]
