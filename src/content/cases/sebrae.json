@@ -171,7 +171,8 @@
           "rotulo": "Feed Card",
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "O feed mistura cursos, eventos, notícias, áudios e vídeos. Os devs propunham um template fechado por tipo, porque um card genérico com slots parecia caro demais. Desenhei o card em cabeçalho, corpo e rodapé, e a proposta modular foi aprovada: quem usa o app reconhece qualquer conteúdo pelo mesmo desenho, e o time cria um tipo novo sem desenhar outro card.",
-          "alt": "[IMAGEM: anatomia do feedCard em fundo liso, com cabeçalho, corpo e rodapé numerados · foco: as três partes · versão com placeholders, sem jornada real · fonte: New UI kit (cópia rPGaZZcvKQicCP1eDv5QsQ), feedCard Hand-off 40000585:8944]",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
+          "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
             "Slots",
             "Composição"
