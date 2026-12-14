@@ -7,14 +7,14 @@
   "capa": "../../assets/cases/clinica-sim/capa.webp",
   "logo": "../../assets/cases/clinica-sim/logo.svg",
   "capaAlt": "Notebook e celular numa mesa clara com a home do site da Clínica SiM nas duas telas",
-  "publicada": false,
+  "publicada": true,
   "pagina": {
     "descricao": "Case Clínica SiM: site de uma rede de clínicas, do sitemap ao handoff, com busca por especialidade, exame ou sintoma e assinatura SiM+.",
     "titulo": {
       "forte": "Clínica SiM.",
-      "suave": "Um site de saúde que começa pela busca"
+      "suave": "Consulta e exame a preço justo no Nordeste"
     },
-    "intro": "A Clínica SiM é uma rede de clínicas com consultas e exames a preço acessível. Desenhei o site inteiro no Figma, do sitemap ao handoff para o desenvolvimento, em desktop e mobile.",
+    "intro": "Uma rede de clínicas populares que já atendeu mais de 2 milhões de pacientes e tem mais de 250 mil assinantes no SiM+. Em 2023 desenhei o site inteiro: 17 páginas em desktop e mobile, do sitemap ao handoff, com busca por especialidade, exame ou sintoma.",
     "escopo": [
       "Sitemap",
       "Web design",

@@ -7,14 +7,14 @@
   "capa": "../../assets/cases/revidia/capa.webp",
   "logo": "../../assets/cases/revidia/logo.svg",
   "capaAlt": "Notebook e celular numa mesa escura com o dashboard da Revidia nas duas telas",
-  "publicada": false,
+  "publicada": true,
   "pagina": {
     "descricao": "Case Revidia: discovery e design system de um painel B2B de campanhas de anúncios, do wireframe aos temas claro e escuro.",
     "titulo": {
-      "forte": "Da planilha ao painel.",
-      "suave": "O começo de um produto de dados"
+      "forte": "Revidia.",
+      "suave": "Um painel de ROI para quem investe em anúncios"
     },
-    "intro": "Quem gerenciava campanhas decidia orçamento em planilhas, calculando ROI à mão. Entrei no início do produto para entender essa rotina, desenhar o painel e criar o sistema que sustenta as telas, nos temas claro e escuro.",
+    "intro": "Quem gerenciava campanhas decidia orçamento em planilha, com ROI calculado à mão. Fiz o discovery com quem decidia isso todo dia, desenhei todas as telas do painel e o design system que sustenta os temas claro e escuro.",
     "escopo": [
       "Discovery",
       "Wireframes",
