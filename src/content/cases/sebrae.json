@@ -123,8 +123,7 @@
         "value": {
           "alt": "Folha com componentes da biblioteca nova: busca, campo de texto, seleção, área de texto, alerta, cartão de escolha, abas, alternador, ações do rodapé, caixa de seleção, opção, interruptor, chips, etiquetas, avatar, ícones e progresso",
           "legenda": "Cada componente recebeu um destino, e os que tinham a mesma função foram unificados.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp",
-          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/6/value/imagemCelular.webp"
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp"
         }
       },
       {
@@ -193,7 +192,6 @@
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "Em vez de um template por tipo de conteúdo, criei um card modular. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
-          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/10/value/imagemCelular.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, status, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
             "Slots",
@@ -229,7 +227,6 @@
           "titulo": "Handoff que vira história de usuário",
           "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, as jornadas vão em Markdown, no formato que o time já usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
-          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/12/value/imagemCelular.webp",
           "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
           "etiquetas": [
             "Fluxos",
