@@ -75,6 +75,7 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/revidia/02-wireframe.webp",
+          "imagemCelular": "../../assets/cases/revidia/02-wireframe-celular.webp",
           "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }

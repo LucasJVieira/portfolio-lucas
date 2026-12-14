@@ -129,7 +129,7 @@ const cases = (en: boolean) =>
                 label: 'Imagem',
                 itemLabel: (p) => `Imagem: ${p.fields.alt.value}`,
                 schema: fields.object({
-                  ...soPt(en, { imagem: imagemCase('Imagem') }),
+                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
                   alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                   legenda: fields.text({ label: 'Legenda', description: 'Opcional. Uma linha embaixo da imagem.' }),
                 }),
@@ -140,7 +140,7 @@ const cases = (en: boolean) =>
                 schema: fields.object({
                   imagens: fields.array(
                     fields.object({
-                      ...soPt(en, { imagem: imagemCase('Imagem') }),
+                      ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
                       alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                     }),
                     { label: 'Imagens', description: en ? 'Uma descrição por imagem, na mesma ordem do português.' : 'Duas por linha; uma sozinha ocupa a largura toda.', itemLabel: (p) => p.fields.alt.value || 'Imagem' },
@@ -155,7 +155,7 @@ const cases = (en: boolean) =>
                   rotulo: fields.text({ label: 'Rótulo', description: 'Ex.: Feature, Responsivo. Também entra no índice da Narrativa.' }),
                   titulo: fields.text({ label: 'Título', description: 'Até 60 caracteres.', validation: { length: { max: 60 } } }),
                   texto: fields.text({ label: 'Texto', description: 'Até 220 caracteres. Fica embaixo da imagem, ao lado do título.', multiline: true, validation: { length: { max: 220 } } }),
-                  ...soPt(en, { imagem: imagemCase('Imagem') }),
+                  ...soPt(en, { imagem: imagemCase('Imagem'), imagemCelular: imagemCase('Imagem no celular (opcional)', 'Versão vertical para telas pequenas: 4:5 (1600 x 2000) ou 3:4 (1500 x 2000), com as telas empilhadas e o texto grande. Vazio usa a imagem de cima.') }),
                   alt: fields.text({ label: 'Descrição da imagem (acessibilidade)' }),
                   etiquetas: fields.array(fields.text({ label: 'Etiqueta' }), { label: 'Etiquetas (opcional)', description: 'Até 3. Ex.: 1920, 1440, 390.', itemLabel: (p) => p.value, validation: { length: { max: 3 } } }),
                   ...soPt(en, {
