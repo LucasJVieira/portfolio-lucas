@@ -365,7 +365,7 @@ function home(en: boolean) {
         contato: fields.object(
           {
             titulo: titulo('Título'),
-            botao: fields.text({ label: 'Texto do botão' }),
+            botao: fields.text({ label: 'Texto do botão', description: 'Verbo no infinitivo + complemento. Ex.: Escrever para o Lucas' }),
             whatsapp: fields.object(
               {
                 ...soPt(en, {
@@ -374,7 +374,7 @@ function home(en: boolean) {
                     description: 'Com DDI e DDD, só números. Ex.: 5548936189187. Vazio esconde o botão (nas duas línguas).',
                   }),
                 }),
-                botao: fields.text({ label: 'Texto do botão', description: 'Ex.: Chamar no WhatsApp' }),
+                botao: fields.text({ label: 'Texto do botão', description: 'Verbo no infinitivo + complemento. Ex.: Chamar no WhatsApp' }),
                 mensagem: fields.text({
                   label: 'Mensagem que já abre escrita',
                   description: 'A pessoa pode apagar antes de enviar. Vazio abre a conversa em branco.',
