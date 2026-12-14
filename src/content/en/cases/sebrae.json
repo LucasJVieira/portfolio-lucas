@@ -56,7 +56,7 @@
           "rotulo": "Portal",
           "titulo": "Components editors can't break",
           "texto": "The portal is built by editors in the state offices, with no designer at their side. Every component had two users: the visitor and the person building the page. I designed campaign highlights with fixed themes, banners with a simple rule for which to use, headings that adapt to mobile and a bar that moved floating elements off the main button.",
-          "alt": "Hero Takeover documentation, with its fixed themes side by side",
+          "alt": "Portal Hero Takeover in three fixed themes, dark, blue and light, side by side, with sample text",
           "etiquetas": [
             "Components",
             "Usage rules",
