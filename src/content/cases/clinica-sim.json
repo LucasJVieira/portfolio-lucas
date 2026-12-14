@@ -50,7 +50,7 @@
             "forte": "Consulta acessível só funciona",
             "suave": "se a pessoa acha o que precisa."
           },
-          "texto": "A rede oferece consultas e exames com preço baixo e uma assinatura, o SiM+, que reduz ainda mais o valor. O site precisava levar cada pessoa da dúvida ao agendamento e mostrar a vantagem da assinatura sem empurrar.",
+          "texto": "A rede oferece consultas e exames com preço baixo e uma assinatura, o SiM+, que reduz ainda mais o valor. O site precisava levar cada pessoa da dúvida ao agendamento e mostrar a vantagem da assinatura sem pressionar a venda.",
           "metrica": {}
         }
       },
@@ -67,7 +67,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "A busca vem antes de tudo",
-          "texto": "O topo da Home é a tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e ver o preço normal ao lado do preço SiM+ antes de agendar.",
+          "texto": "O topo da Home é dedicado à tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e comparar o preço normal com o preço SiM+ antes de agendar.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem.webp",
           "alt": "Topo da Home da Clínica SiM em um notebook, com a busca por especialidade e o preço com a assinatura SiM+",
           "etiquetas": [
@@ -88,9 +88,9 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Três portas",
+          "rotulo": "Busca",
           "titulo": "Especialidade, exame ou sintoma",
-          "texto": "Nem todo mundo sabe o nome da especialidade de que precisa. Por isso a busca tem três entradas, e cada uma leva a uma página com o mesmo molde de lista e filtros.",
+          "texto": "Nem todo mundo sabe o nome da especialidade de que precisa, por isso a busca tem três entradas. Cada uma leva a uma página com o mesmo modelo de lista e filtros.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem.webp",
           "alt": "Páginas de especialidades, exames e unidades da Clínica SiM lado a lado",
           "etiquetas": [
@@ -105,8 +105,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Catálogo",
-          "titulo": "Pacotes e médicos no mesmo molde",
-          "texto": "Pacotes de exames e a lista de médicos usam a mesma estrutura de lista e detalhe. O detalhe junta o que a pessoa precisa para decidir antes de agendar, e quem aprende a usar uma página já sabe usar as outras.",
+          "titulo": "Pacotes e médicos na mesma estrutura",
+          "texto": "Pacotes de exames e médicos seguem a mesma estrutura de lista e detalhe, que reúne o que a pessoa precisa para decidir antes de agendar. Quem aprende a usar uma página já sabe usar as outras.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem.webp",
           "alt": "Página de pacotes da Clínica SiM e o detalhe do Pacote Check Up DST",
           "etiquetas": [
@@ -122,7 +122,7 @@
         "value": {
           "rotulo": "SiM+",
           "titulo": "A assinatura explica a vantagem antes de pedir o cadastro",
-          "texto": "A página do SiM+ mostra os benefícios do plano e leva a duas chamadas para assinar. A linha de assinatura ganhou cor própria para ser reconhecida em todo o site.",
+          "texto": "A página do SiM+ mostra os benefícios do plano antes das duas chamadas para assinar, e a linha de assinatura ganhou cor própria para ser reconhecida em todo o site.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem.webp",
           "alt": "Página do SiM+ em um notebook e em um celular",
           "etiquetas": [
@@ -137,7 +137,7 @@
         "value": {
           "rotulo": "Empresas",
           "titulo": "Uma página para quem contrata para o time",
-          "texto": "Além de pacientes, a rede atende empresas. A página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
+          "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem.webp",
           "alt": "Página Para empresas da Clínica SiM: o título com o argumento para empresas e o formulário de contato em duas etapas",
           "etiquetas": [

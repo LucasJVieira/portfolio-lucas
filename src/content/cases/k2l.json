@@ -16,7 +16,7 @@
       "forte": "K2L.",
       "suave": "Mais de 20 anos fazendo carreira artística"
     },
-    "intro": "A K2L gerencia carreiras de artistas há mais de 20 anos e vivia só no Instagram. Pela Catency, desenhei o primeiro site da marca: 9 páginas, componentes e tokens de cor. A vitrine foi pensada para 8 artistas e hoje segura cerca de 47 sem mudar o layout.",
+    "intro": "A K2L gerencia carreiras de artistas há mais de 20 anos e tinha presença digital só no Instagram. Pela Catency, desenhei o primeiro site da marca: 9 páginas, componentes e tokens de cor. A vitrine foi pensada para 8 artistas e hoje exibe cerca de 47 sem mudanças no layout.",
     "escopo": [
       "Arquitetura de informação",
       "Web design",
@@ -48,9 +48,9 @@
           "rotulo": "Desafio",
           "titulo": {
             "forte": "Mais de 20 anos de mercado",
-            "suave": "e nenhum site com a cara da empresa."
+            "suave": "e nenhum site próprio."
           },
-          "texto": "Em 2024 a K2L lançava um programa de gestão de carreira e precisava de uma casa para contar quem é e captar artistas. Até ali, a presença digital era o Instagram e páginas de curso avulsas.",
+          "texto": "Em 2024, a K2L lançava um programa de gestão de carreira e precisava de um site para apresentar a empresa e captar artistas. Até então, a presença digital se resumia ao Instagram e a páginas de curso avulsas.",
           "metrica": {}
         }
       },
@@ -59,7 +59,7 @@
         "value": {
           "imagem": "../../assets/cases/k2l/01-vitrine.webp",
           "alt": "Seção Cases de Sucesso da home da K2L, com cards de artistas em duas cores",
-          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem quebrar o layout."
+          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem alterar o layout."
         }
       },
       {
@@ -67,7 +67,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "A Home conta a história em ordem",
-          "texto": "Prova em números, vitrine de cases, método em três passos, serviços e um único convite para conversar. A ordem existe para quem chega entender logo com quem está falando.",
+          "texto": "Prova em números, vitrine de cases, método em três passos e serviços levam a um único convite para conversar, para que quem chega entenda logo com quem está falando.",
           "imagem": "../../assets/cases/k2l/02-metodo.webp",
           "alt": "Seção do método na home da K2L, com os cards Descubra o Potencial e Desenhar o plano e estratégia",
           "etiquetas": [
@@ -138,7 +138,7 @@
               "alt": "Página do Programa K2L no celular, em três trechos de rolagem"
             }
           ],
-          "legenda": "Até o erro tem a cara da marca, e o Programa K2L também foi pensado para o celular."
+          "legenda": "A página de erro segue a identidade da marca, e o Programa K2L também foi pensado para o celular."
         }
       },
       {
@@ -176,7 +176,7 @@
             "forte": "No ar em k2l.com.br,",
             "suave": "com a estrutura publicada como foi desenhada."
           },
-          "texto": "O time de desenvolvimento implementou o site a partir do Figma. A vitrine de artistas, prevista para 8 nomes, tem hoje cerca de 47 no ar e o layout segura.",
+          "texto": "O time de desenvolvimento implementou o site a partir do Figma, e a vitrine de artistas, prevista para 8 nomes, hoje exibe cerca de 47 sem mudanças no layout.",
           "metrica": {
             "numero": "9 páginas",
             "legenda": "no desktop, as principais também no mobile, do kickoff em setembro de 2024 às últimas revisões no início de 2025."

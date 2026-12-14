@@ -45,7 +45,7 @@
             "forte": "Affordable care only works",
             "suave": "if people find what they need."
           },
-          "texto": "The network offers low-cost consultations and exams, plus a membership, SiM+, that lowers the price even more. The site had to take each person from doubt to booking and show the membership's value without pushing it."
+          "texto": "The network offers low-cost consultations and exams, plus a membership, SiM+, that lowers the price even further. The site had to take each person from question to booking and show the membership's value without pushing the sale."
         }
       },
       {
@@ -60,7 +60,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "Search comes first",
-          "texto": "The top of the Home is the main task: search by specialty, exam or symptom, pick a location and see the regular price next to the SiM+ price before booking.",
+          "texto": "The top of the Home is dedicated to the main task: searching by specialty, exam or symptom, choosing a location and comparing the regular price with the SiM+ price before booking.",
           "alt": "Top of the Clínica SiM Home on a laptop, with search by specialty and the price with the SiM+ membership",
           "etiquetas": [
             "Specialty",
@@ -79,9 +79,9 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Three ways in",
+          "rotulo": "Search",
           "titulo": "Specialty, exam or symptom",
-          "texto": "Not everyone knows the name of the specialty they need. So search has three entry points, and each leads to a page with the same list and filter pattern.",
+          "texto": "Not everyone knows the name of the specialty they need, so search has three entry points. Each one leads to a page with the same list and filter model.",
           "alt": "Clínica SiM specialties, exams and locations pages side by side",
           "etiquetas": [
             "Specialties",
@@ -94,8 +94,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Catalog",
-          "titulo": "Packages and doctors on the same pattern",
-          "texto": "Exam packages and the doctor list share the same list and detail structure. The detail page gathers what people need to decide before booking, and whoever learns one page already knows the others.",
+          "titulo": "Packages and doctors in the same structure",
+          "texto": "Exam packages and doctors follow the same list and detail structure, which brings together what people need to decide before booking. Anyone who learns one page already knows how to use the others.",
           "alt": "Clínica SiM packages page and the detail of the STD Check Up package",
           "etiquetas": [
             "Packages",
@@ -109,7 +109,7 @@
         "value": {
           "rotulo": "SiM+",
           "titulo": "The membership explains its value before asking for sign-up",
-          "texto": "The SiM+ page shows the plan's benefits and leads to two calls to subscribe. The membership line got its own color to be recognized across the site.",
+          "texto": "The SiM+ page presents the plan's benefits before the two calls to subscribe, and the membership line got its own color so it is recognized across the site.",
           "alt": "SiM+ page on a laptop and a phone",
           "etiquetas": [
             "Benefits",
@@ -122,7 +122,7 @@
         "value": {
           "rotulo": "Companies",
           "titulo": "A page for those hiring for their team",
-          "texto": "Besides patients, the network serves companies. The For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
+          "texto": "Besides patients, the network serves companies. That is why the For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
           "alt": "Clínica SiM For companies page: the headline with the pitch for companies and the two-step contact form",
           "etiquetas": [
             "B2B"

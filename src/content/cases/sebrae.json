@@ -49,10 +49,10 @@
         "value": {
           "rotulo": "Contexto",
           "titulo": {
-            "forte": "Um sistema,",
-            "suave": "dois produtos em ritmos diferentes."
+            "forte": "Um design system",
+            "suave": "para dois produtos em ritmos diferentes."
           },
-          "texto": "O portal já consumia o Céu, o design system do Sebrae. O app tinha seguido por conta própria, com tokens e regras só dele. Entrei pela Publicis em abril de 2026, no portal, e em setembro assumi o app.",
+          "texto": "O portal já consumia o Céu, o design system do Sebrae, enquanto o app tinha seguido por conta própria, com tokens e regras só dele. Entrei pela Publicis em abril de 2026 para atuar no portal e, em setembro, assumi também o app.",
           "metrica": {}
         }
       },
@@ -68,8 +68,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Portal",
-          "titulo": "Componentes que quem publica não consegue quebrar",
-          "texto": "Temas fechados, regras simples de uso e tokens do Céu: o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
+          "titulo": "Componentes que mantêm o padrão em todos os estados",
+          "texto": "Com temas fechados, regras simples de uso e tokens do Céu, o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
           "alt": "Hero Takeover do portal em três temas, escuro, institucional e neutro, lado a lado, com textos de exemplo e a barra de atalhos embaixo",
           "etiquetas": [
@@ -85,10 +85,10 @@
         "value": {
           "rotulo": "App",
           "titulo": {
-            "forte": "Um app",
-            "suave": "com motivo para mudar."
+            "forte": "Um redesenho em andamento",
+            "suave": "e duas gerações de componentes."
           },
-          "texto": "Assumi o app no meio do redesenho que o Stephan tinha começado. Componentes antigos e novos conviviam na mesma tela, cada um com uma regra, e quem usa sentia a diferença de uma tela para outra.",
+          "texto": "Assumi o app no meio do redesenho iniciado pelo Stephan. Componentes antigos e novos conviviam na mesma tela, cada um com a própria regra, e quem usa percebia essa diferença a cada troca de tela.",
           "metrica": {}
         }
       },
@@ -108,7 +108,7 @@
             "forte": "Medir antes",
             "suave": "de redesenhar."
           },
-          "texto": "Cruzei o Figma com o código em produção, com o Storybook e com 195 telas gravadas. O Figma mostrava o alvo, não o que estava no ar: na medição do dev, só 1,7% dos estilos do código recente usavam token.",
+          "texto": "Cruzei o Figma com o código em produção, o Storybook e 195 telas gravadas. O resultado mostrou que o Figma representava o alvo, não o que estava no ar: na medição do dev, só 1,7% dos estilos do código recente usavam token.",
           "metrica": {
             "numero": "109",
             "legenda": "componentes catalogados, cada um com um destino: atualizar, unificar, manter, descontinuar ou criar."
@@ -119,7 +119,7 @@
         "discriminant": "imagem",
         "value": {
           "alt": "Folha com componentes da biblioteca nova: busca, campo de texto, seleção, área de texto, alerta, cartão de escolha, abas, alternador, ações do rodapé, caixa de seleção, opção, interruptor, chips, etiquetas, avatar, ícones e progresso",
-          "legenda": "Cada componente ganhou um destino. Os que faziam o mesmo papel viraram um só.",
+          "legenda": "Cada componente recebeu um destino, e os que tinham a mesma função foram unificados.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp"
         }
       },
@@ -134,18 +134,18 @@
           "itens": [
             {
               "rotulo": "Biblioteca",
-              "titulo": "Uma biblioteca nova, não um remendo.",
-              "texto": "Uma regra só por tela, alinhada ao Céu desde o primeiro componente."
+              "titulo": "Uma biblioteca nova em vez de ajustes na antiga.",
+              "texto": "Assim, cada tela segue uma regra só, alinhada ao Céu desde o primeiro componente."
             },
             {
               "rotulo": "Tokens",
-              "titulo": "Troca sem quebrar nada.",
-              "texto": "Os mesmos nomes de token, e um plugin que religa as telas à biblioteca nova."
+              "titulo": "Troca sem retrabalho nas telas.",
+              "texto": "Os tokens mantêm os mesmos nomes, e um plugin religa as telas existentes à biblioteca nova."
             },
             {
               "rotulo": "Templates",
               "titulo": "Estrutura antes de tela.",
-              "texto": "66 das 72 telas seguiam o mesmo esqueleto. Viraram 6 templates."
+              "texto": "Como 66 das 72 telas seguiam a mesma estrutura, elas viraram 6 templates."
             }
           ]
         }
@@ -155,7 +155,7 @@
         "value": {
           "rotulo": "Componentes",
           "titulo": "Componentes documentados para quem constrói",
-          "texto": "Cerca de 50 componentes com estados, anatomia, tokens e regra de uso. Cada um traz a spec que diz ao dev o que mudou e o que aposentar.",
+          "texto": "Documentei cerca de 50 componentes com estados, anatomia, tokens e regra de uso, cada um com a spec que mostra ao dev o que mudou e o que deve ser descontinuado.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
           "alt": "Matriz de estados do botão no design system: primário e tonal, grande e médio, versão com ícone, nos estados padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
@@ -171,7 +171,7 @@
         "value": {
           "rotulo": "Templates",
           "titulo": "Seis templates para 92% do app",
-          "texto": "Lista, formulário, detalhe, mensagem, vitrine e introdução, com as mesmas regiões no Figma e no código. Já estão em 7 telas reais.",
+          "texto": "Lista, formulário, detalhe, mensagem, vitrine e introdução seguem as mesmas regiões no Figma e no código, e já estão aplicados em 7 telas reais.",
           "alt": "Os seis templates de tela do app em versão vazia, lado a lado, com as regiões nomeadas: cabeçalho, filtros, conteúdo, rodapé, navegação",
           "etiquetas": [
             "Templates",
@@ -187,7 +187,7 @@
         "value": {
           "rotulo": "Feed Card",
           "titulo": "Um card para todo tipo de conteúdo",
-          "texto": "Um card modular no lugar de um template por tipo. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
+          "texto": "Em vez de um template por tipo de conteúdo, criei um card modular. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, status, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
@@ -200,7 +200,7 @@
       {
         "discriminant": "ia",
         "value": {
-          "titulo": "IA no levantamento. Decisão com o designer.",
+          "titulo": "IA no levantamento, decisão com o designer.",
           "itens": [
             {
               "rotulo": "Catálogo",
@@ -208,11 +208,11 @@
             },
             {
               "rotulo": "Código",
-              "texto": "O prompt da análise que mediu o uso de tokens."
+              "texto": "Escrevi o prompt da análise que mediu o uso de tokens."
             },
             {
               "rotulo": "Kit novo",
-              "texto": "Componentes e documentação com o Figma MCP."
+              "texto": "Componentes e documentação produzidos com o Figma MCP."
             }
           ]
         }
@@ -222,7 +222,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "Handoff que vira história de usuário",
-          "texto": "No portal, acessibilidade em cada entrega. No app, jornadas em Markdown, no formato que o time usa para escrever as histórias.",
+          "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, as jornadas vão em Markdown, no formato que o time já usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
           "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
           "etiquetas": [
@@ -238,10 +238,10 @@
         "value": {
           "rotulo": "O que vem",
           "titulo": {
-            "forte": "Deprecar",
-            "suave": "até poder apagar."
+            "forte": "Deprecar aos poucos",
+            "suave": "até a biblioteca antiga poder sair."
           },
-          "texto": "As duas bibliotecas convivem, como o Carbon, da IBM, faz entre versões: a antiga só mantém o que já existe, e tudo que é novo nasce na nova. Cada demanda troca um pedaço, até a antiga poder sair.",
+          "texto": "As duas bibliotecas convivem, como a IBM faz com o Carbon entre versões: a antiga só recebe manutenção, e tudo que é novo é criado na nova. A cada demanda, uma parte migra, até que a antiga possa ser retirada.",
           "metrica": {}
         }
       }

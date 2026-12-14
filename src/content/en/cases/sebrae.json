@@ -43,10 +43,10 @@
         "value": {
           "rotulo": "Context",
           "titulo": {
-            "forte": "One system,",
-            "suave": "two products at different speeds."
+            "forte": "One design system",
+            "suave": "for two products moving at different speeds."
           },
-          "texto": "The portal already consumed Céu, Sebrae's design system. The app had gone its own way, with its own tokens and rules. I joined Publicis in April 2026 on the portal, and took over the app in September.",
+          "texto": "The portal already used Céu, Sebrae's design system, while the app had gone its own way, with its own tokens and rules. I joined through Publicis in April 2026 to work on the portal and, in September, also took over the app.",
           "metrica": {}
         }
       },
@@ -61,8 +61,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Portal",
-          "titulo": "Components publishers can't break",
-          "texto": "Fixed themes, simple usage rules and Céu tokens: each state's editor builds the page alone, without losing contrast or consistency.",
+          "titulo": "Components that keep the standard in every state",
+          "texto": "With closed themes, simple usage rules and Céu tokens, editors in each state build their pages on their own, without losing contrast or consistency.",
           "alt": "Portal Hero Takeover in three themes, dark, institutional and neutral, side by side, with example copy and the shortcut bar at the bottom",
           "etiquetas": [
             "Components",
@@ -77,10 +77,10 @@
         "value": {
           "rotulo": "App",
           "titulo": {
-            "forte": "An app",
-            "suave": "with a reason to change."
+            "forte": "A redesign in progress",
+            "suave": "and two generations of components."
           },
-          "texto": "I took over the app halfway through the redesign Stephan had started. Old and new components lived on the same screen, each with its own rule, and people felt the difference from one screen to the next.",
+          "texto": "I took over the app in the middle of the redesign Stephan had started. Old and new components shared the same screens, each with its own rules, and users noticed the difference every time they moved between screens.",
           "metrica": {}
         }
       },
@@ -99,7 +99,7 @@
             "forte": "Measure before",
             "suave": "redesigning."
           },
-          "texto": "I cross-checked Figma against the production code, the Storybook and 195 recorded screens. Figma showed the target, not what was live: in the developer's measurement, only 1.7% of styles in recent code used tokens.",
+          "texto": "I cross-checked Figma against production code, Storybook and 195 recorded screens. The result showed that Figma represented the target, not what was live: in the developer's measurement, only 1.7% of styles in recent code used tokens.",
           "metrica": {
             "numero": "109",
             "legenda": "components cataloged, each with a destination: update, unify, keep, retire or create."
@@ -110,7 +110,7 @@
         "discriminant": "imagem",
         "value": {
           "alt": "Sheet of components from the new library: search, text field, select, text area, alert, choice card, tabs, switcher, footer actions, checkbox, radio, toggle, chips, tags, avatar, icons and progress",
-          "legenda": "Every component got a destination. Those playing the same role became one."
+          "legenda": "Each component got a destination, and those with the same function were merged."
         }
       },
       {
@@ -124,18 +124,18 @@
           "itens": [
             {
               "rotulo": "Library",
-              "titulo": "A new library, not a patch.",
-              "texto": "One rule per screen, aligned with Céu from the first component."
+              "titulo": "A new library instead of patching the old one.",
+              "texto": "This way every screen follows a single set of rules, aligned with Céu from the first component."
             },
             {
               "rotulo": "Tokens",
-              "titulo": "Switch without breaking anything.",
-              "texto": "The same token names, and a plugin that relinks screens to the new library."
+              "titulo": "A switch with no rework on screens.",
+              "texto": "Tokens keep the same names, and a plugin relinks existing screens to the new library."
             },
             {
               "rotulo": "Templates",
               "titulo": "Structure before screens.",
-              "texto": "66 of 72 screens shared the same skeleton. They became 6 templates."
+              "texto": "Since 66 of the 72 screens followed the same structure, they became 6 templates."
             }
           ]
         }
@@ -145,7 +145,7 @@
         "value": {
           "rotulo": "Components",
           "titulo": "Components documented for the people who build",
-          "texto": "About 50 components with states, anatomy, tokens and usage rules. Each carries the spec telling developers what changed and what to retire.",
+          "texto": "I documented about 50 components with states, anatomy, tokens and usage rules, each with a spec that shows developers what changed and what should be deprecated.",
           "alt": "Button state matrix in the design system: primary and tonal, large and medium, icon-only version, in default, pressed, disabled and loading states",
           "etiquetas": [
             "States",
@@ -160,7 +160,7 @@
         "value": {
           "rotulo": "Templates",
           "titulo": "Six templates for 92% of the app",
-          "texto": "List, form, detail, message, showcase and intro, with the same regions in Figma and in code. Already on 7 real screens.",
+          "texto": "List, form, detail, message, showcase and intro follow the same regions in Figma and in code, and are already applied to 7 live screens.",
           "alt": "The six app screen templates, empty and side by side, with named regions: header, filters, content, footer, navigation",
           "etiquetas": [
             "Templates",
@@ -175,7 +175,7 @@
         "value": {
           "rotulo": "Feed Card",
           "titulo": "One card for every kind of content",
-          "texto": "One modular card instead of a template per type. People recognize any content by the same design, and the team ships a new type without designing another card.",
+          "texto": "Instead of one template per content type, I created a modular card. Users recognize any content by the same design, and the team can launch a new type without designing another card.",
           "alt": "Feed card anatomy with example copy: numbered header, media, engagement, status, text, info, content and footer, with the header and the two actions broken out beside it",
           "etiquetas": [
             "Slots",
@@ -187,7 +187,7 @@
       {
         "discriminant": "ia",
         "value": {
-          "titulo": "AI for the legwork. Decisions by the designer.",
+          "titulo": "AI for the audit, decisions with the designer.",
           "itens": [
             {
               "rotulo": "Catalog",
@@ -195,11 +195,11 @@
             },
             {
               "rotulo": "Code",
-              "texto": "The prompt behind the analysis that measured token usage."
+              "texto": "I wrote the prompt for the analysis that measured token usage."
             },
             {
               "rotulo": "New kit",
-              "texto": "Components and docs built with the Figma MCP."
+              "texto": "Components and documentation produced with the Figma MCP."
             }
           ]
         }
@@ -209,7 +209,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "Handoff that becomes user stories",
-          "texto": "On the portal, accessibility in every delivery. On the app, journeys in Markdown, the format the team uses to write user stories.",
+          "texto": "On the portal, every delivery includes accessibility criteria. On the app, journeys are written in Markdown, in the format the team already uses to write stories.",
           "alt": "Pieces of the flow handoff kit: overview, CRUD and MISC headers, dev note, screen naming guide and labels",
           "etiquetas": [
             "Flows",
@@ -224,10 +224,10 @@
         "value": {
           "rotulo": "What's next",
           "titulo": {
-            "forte": "Deprecate",
-            "suave": "until it can be deleted."
+            "forte": "Deprecate gradually",
+            "suave": "until the old library can be removed."
           },
-          "texto": "Both libraries coexist, the way IBM's Carbon works across versions: the old one only maintains what exists, and everything new is born in the new one. Each request swaps a piece, until the old one can go.",
+          "texto": "Both libraries run side by side, the way IBM handles Carbon between versions: the old one only gets maintenance, and everything new is built in the new one. Each request migrates another part, until the old library can be retired.",
           "metrica": {}
         }
       }
