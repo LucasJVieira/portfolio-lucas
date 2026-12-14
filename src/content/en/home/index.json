@@ -123,6 +123,10 @@
       "forte": "Have a role or a project?",
       "suave": "Tell me about it in two lines."
     },
-    "botao": "Email Lucas"
+    "botao": "Email Lucas",
+    "whatsapp": {
+      "botao": "Message on WhatsApp",
+      "mensagem": "Hi Lucas! I saw your portfolio and I'd like to talk."
+    }
   }
 }

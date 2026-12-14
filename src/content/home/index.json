@@ -144,6 +144,11 @@
       "forte": "Tem uma vaga ou um projeto?",
       "suave": "Me conta em duas linhas."
     },
-    "botao": "Escrever para o Lucas"
+    "botao": "Escrever para o Lucas",
+    "whatsapp": {
+      "numero": "5548936189187",
+      "botao": "Chamar no WhatsApp",
+      "mensagem": "Oi, Lucas! Vi seu portfólio e queria conversar."
+    }
   }
 }

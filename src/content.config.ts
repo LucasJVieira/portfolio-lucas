@@ -101,7 +101,11 @@ const home = defineCollection({
       titulo: duasPartes,
       itens: z.array(z.object({ periodo: texto, empresa: texto, resumo: texto, detalhe: texto, atual: z.boolean().default(false) })),
     }),
-    contato: z.object({ titulo: duasPartes, botao: texto }),
+    contato: z.object({
+      titulo: duasPartes,
+      botao: texto,
+      whatsapp: z.object({ numero: texto, botao: texto, mensagem: texto }).default({ numero: '', botao: '', mensagem: '' }),
+    }),
   }),
 });
 
