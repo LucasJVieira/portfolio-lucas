@@ -169,14 +169,6 @@
         }
       },
       {
-        "discriminant": "destaque",
-        "value": {
-          "rotulo": "Escopo",
-          "numero": "9 páginas",
-          "legenda": "no desktop, as principais também no mobile, do kickoff em setembro de 2024 às últimas revisões no início de 2025."
-        }
-      },
-      {
         "discriminant": "texto",
         "value": {
           "rotulo": "Resultado",
@@ -185,7 +177,10 @@
             "suave": "com a estrutura publicada como foi desenhada."
           },
           "texto": "O time de desenvolvimento implementou o site a partir do Figma. A vitrine de artistas, prevista para 8 nomes, tem hoje cerca de 47 no ar e o layout segura.",
-          "metrica": {}
+          "metrica": {
+            "numero": "9 páginas",
+            "legenda": "no desktop, as principais também no mobile, do kickoff em setembro de 2024 às últimas revisões no início de 2025."
+          }
         }
       }
     ]
