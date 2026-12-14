@@ -69,8 +69,8 @@
 }
 
 /* ---------- Celular: o menu em pílula vai para baixo, em vidro escuro, e entra de baixo para cima ----------
-   Versões (?lab): a = pílula flutuante (padrão), b = barra encostada no rodapé, c = pílula sempre à mão
-   (não some ao descer: encolhe, esconde o nome, e volta a abrir ao subir). Desktop sem mudança. */
+   Escolha do Lucas (versão C, "sempre à mão"): ao descer não some, encolhe (esconde o nome); ao subir reabre.
+   Desktop sem mudança. */
 @media (max-width: 640px) {
   .pillw { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); }
   .pillw nav {
@@ -80,33 +80,19 @@
     backdrop-filter: blur(20px) saturate(180%);
     box-shadow: 0 12px 32px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .08);
   }
-  .pillw:not(.on),
-  .pillw.on.desce { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); }
+  .pillw:not(.on) { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); }
+  .pillw.on.desce { opacity: 1; transform: none; visibility: visible; transition-delay: 0s !important; }
+  .pillw .pn-nome { display: inline-block; max-width: 140px; overflow: hidden; transition: max-width var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
+  .pillw.desce .pn-nome { max-width: 0; opacity: 0; }
+  .pillw.desce nav > a:first-child { gap: 0 !important; padding: 0 !important; }
   /* A faixa "este site também está em inglês" ocupa o mesmo lugar: enquanto ela está aberta, o menu espera. */
   body:has(.lg-sug:not([hidden])) .pillw { opacity: 0 !important; visibility: hidden !important; transform: translateY(calc(100% + 24px)) !important; }
-
-  /* b: barra encostada, largura toda, cantos de cima arredondados */
-  .pillw[data-barra="b"] { bottom: 0; padding: 0; }
-  .pillw[data-barra="b"] nav {
-    width: 100%; justify-content: space-between !important;
-    border-radius: 24px 24px 0 0 !important; border-width: 1px 0 0 !important;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
-  }
-  .pillw[data-barra="b"] .lg-um { margin-left: auto; }
-
-  /* c: não some ao descer; encolhe (sem o nome) e reabre ao subir */
-  .pillw[data-barra="c"].on.desce { opacity: 1; transform: none; visibility: visible; transition-delay: 0s !important; }
-  .pillw[data-barra="c"] .pn-nome { display: inline-block; max-width: 140px; overflow: hidden; transition: max-width var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
-  .pillw[data-barra="c"].desce .pn-nome { max-width: 0; opacity: 0; }
-  .pillw[data-barra="c"].desce nav > a:first-child { gap: 0 !important; padding: 0 !important; }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .pillw:not(.on), .pillw.on.desce { transform: none; }
+  .pillw:not(.on) { transform: none; }
+  .pillw .pn-nome { transition: none; }
 }
 /* Sem desfoque (navegador antigo): vidro quase opaco, para o texto branco manter o contraste. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media (max-width: 640px) { .pillw nav { background: rgba(22, 22, 22, .95) !important; } }
 }
-.barra-lab { position: fixed; left: 50%; top: 12px; translate: -50% 0; z-index: 200; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: #0066ff; color: #fff; font: 500 12px/1 'JetBrains Mono Variable', monospace; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-.barra-lab button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: #fff; font: inherit; cursor: pointer; }
-.barra-lab button.on { background: #fff; color: #0066ff; }
