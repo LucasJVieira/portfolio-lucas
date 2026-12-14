@@ -53,7 +53,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Home page of the Sebrae portal",
+          "alt": "Sebrae portal home page, live, on desktop and mobile: top menu, search, blue hero with shortcuts to issue the MEI tax slip, issue an invoice, tax reform and the financial planner",
           "legenda": "The national portal, built by editors in each state."
         }
       },
@@ -63,7 +63,7 @@
           "rotulo": "Portal",
           "titulo": "Components publishers can't break",
           "texto": "Fixed themes, simple usage rules and Céu tokens: each state's editor builds the page alone, without losing contrast or consistency.",
-          "alt": "Portal Hero Takeover in three fixed themes, dark, blue and light, side by side, with sample text",
+          "alt": "Portal Hero Takeover in three themes, dark, institutional and neutral, side by side, with example copy and the shortcut bar at the bottom",
           "etiquetas": [
             "Components",
             "Usage rules",
@@ -87,7 +87,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Screens of the Sebrae app",
+          "alt": "Home and Explore screens of the Sebrae app in production: shortcuts, a feed post, search, short videos and an ad",
           "legenda": "The Sebrae app, with 743K active users."
         }
       },
@@ -109,7 +109,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Sheet of components from the new app kit",
+          "alt": "Sheet of components from the new library: search, text field, select, text area, alert, choice card, tabs, switcher, footer actions, checkbox, radio, toggle, chips, tags, avatar, icons and progress",
           "legenda": "Every component got a destination. Those playing the same role became one."
         }
       },
@@ -146,7 +146,7 @@
           "rotulo": "Components",
           "titulo": "Components documented for the people who build",
           "texto": "About 50 components with states, anatomy, tokens and usage rules. Each carries the spec telling developers what changed and what to retire.",
-          "alt": "Button state matrix in the design system: role, size and state in the rows, hierarchy and icon-only version in the columns, with default, pressed, disabled and loading",
+          "alt": "Button state matrix in the design system: primary and tonal, large and medium, icon-only version, in default, pressed, disabled and loading states",
           "etiquetas": [
             "States",
             "Variants",
@@ -161,7 +161,7 @@
           "rotulo": "Templates",
           "titulo": "Six templates for 92% of the app",
           "texto": "List, form, detail, message, showcase and intro, with the same regions in Figma and in code. Already on 7 real screens.",
-          "alt": "The six empty screen templates with their named regions",
+          "alt": "The six app screen templates, empty and side by side, with named regions: header, filters, content, footer, navigation",
           "etiquetas": [
             "Templates",
             "Regions",
@@ -176,7 +176,7 @@
           "rotulo": "Feed Card",
           "titulo": "One card for every kind of content",
           "texto": "One modular card instead of a template per type. People recognize any content by the same design, and the team ships a new type without designing another card.",
-          "alt": "Anatomy of the feed card, with header, body and footer numbered",
+          "alt": "Feed card anatomy with example copy: numbered header, media, engagement, status, text, info, content and footer, with the header and the two actions broken out beside it",
           "etiquetas": [
             "Slots",
             "Composition"
@@ -210,7 +210,7 @@
           "rotulo": "Handoff",
           "titulo": "Handoff that becomes user stories",
           "texto": "On the portal, accessibility in every delivery. On the app, journeys in Markdown, the format the team uses to write user stories.",
-          "alt": "Sebrae flow handoff kit",
+          "alt": "Pieces of the flow handoff kit: overview, CRUD and MISC headers, dev note, screen naming guide and labels",
           "etiquetas": [
             "Flows",
             "Rules",

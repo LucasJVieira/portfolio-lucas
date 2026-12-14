@@ -59,8 +59,9 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM GRANDE: home do portal Sebrae no ar, desktop, em fundo liso · foco: o topo da home e a primeira dobra · fonte: portal no ar ou Figma do portal, a indicar pelo Lucas]",
-          "legenda": "O portal nacional, montado por editores de cada estado."
+          "alt": "Página inicial do portal Sebrae no ar, em desktop e em celular: menu superior, busca, destaque azul com os atalhos Emitir boleto DAS MEI, Emitir Nota Fiscal, Reforma Tributária e Planejadora Financeira",
+          "legenda": "O portal nacional, montado por editores de cada estado.",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp"
         }
       },
       {
@@ -70,7 +71,7 @@
           "titulo": "Componentes que quem publica não consegue quebrar",
           "texto": "Temas fechados, regras simples de uso e tokens do Céu: o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
-          "alt": "Hero Takeover do portal em três temas fechados, escuro, azul e claro, lado a lado, com textos de exemplo",
+          "alt": "Hero Takeover do portal em três temas, escuro, institucional e neutro, lado a lado, com textos de exemplo e a barra de atalhos embaixo",
           "etiquetas": [
             "Componentes",
             "Regras de uso",
@@ -94,8 +95,9 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM GRANDE: 3 ou 4 telas do app já no ar, lado a lado, em fundo liso · foco: telas que mostram o kit em uso · fonte: a indicar pelo Lucas, só telas lançadas]",
-          "legenda": "O app do Sebrae, com 743 mil usuários ativos."
+          "alt": "Início e Explorar do app Sebrae em produção: atalhos, publicação do feed, busca, vídeos curtos e anúncio",
+          "legenda": "O app do Sebrae, com 743 mil usuários ativos.",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/4/value/imagem.webp"
         }
       },
       {
@@ -116,8 +118,9 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM GRANDE: folha com vários componentes do kit passando em diagonal, como na montagem do Canva da apresentação ao Sebrae · foco: a amplitude do kit · fonte: componentes do New UI kit; a montagem do Canva, a indicar pelo Lucas]",
-          "legenda": "Cada componente ganhou um destino. Os que faziam o mesmo papel viraram um só."
+          "alt": "Folha com componentes da biblioteca nova: busca, campo de texto, seleção, área de texto, alerta, cartão de escolha, abas, alternador, ações do rodapé, caixa de seleção, opção, interruptor, chips, etiquetas, avatar, ícones e progresso",
+          "legenda": "Cada componente ganhou um destino. Os que faziam o mesmo papel viraram um só.",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp"
         }
       },
       {
@@ -154,7 +157,7 @@
           "titulo": "Componentes documentados para quem constrói",
           "texto": "Cerca de 50 componentes com estados, anatomia, tokens e regra de uso. Cada um traz a spec que diz ao dev o que mudou e o que aposentar.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
-          "alt": "Matriz de estados do botão no design system: papel, tamanho e estado nas linhas, hierarquia e versão só com ícone nas colunas, com padrão, pressionado, desabilitado e carregando",
+          "alt": "Matriz de estados do botão no design system: primário e tonal, grande e médio, versão com ícone, nos estados padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
             "Estados",
             "Variantes",
@@ -169,13 +172,14 @@
           "rotulo": "Templates",
           "titulo": "Seis templates para 92% do app",
           "texto": "Lista, formulário, detalhe, mensagem, vitrine e introdução, com as mesmas regiões no Figma e no código. Já estão em 7 telas reais.",
-          "alt": "[IMAGEM: os seis templates em versão vazia, lado a lado, com as regiões nomeadas · foco: as regiões, sem conteúdo real · fonte: New UI kit, páginas de template, a indicar pelo Lucas]",
+          "alt": "Os seis templates de tela do app em versão vazia, lado a lado, com as regiões nomeadas: cabeçalho, filtros, conteúdo, rodapé, navegação",
           "etiquetas": [
             "Templates",
             "Regiões",
             "Código"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp"
         }
       },
       {
@@ -185,7 +189,7 @@
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "Um card modular no lugar de um template por tipo. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
-          "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
+          "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, status, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
             "Slots",
             "Composição"
@@ -220,7 +224,7 @@
           "titulo": "Handoff que vira história de usuário",
           "texto": "No portal, acessibilidade em cada entrega. No app, jornadas em Markdown, no formato que o time usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
-          "alt": "Kit de handoff de fluxos do Sebrae",
+          "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
           "etiquetas": [
             "Fluxos",
             "Regras",
