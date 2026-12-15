@@ -15,9 +15,9 @@
     "descricao": "Case LaudoPsi: consultoria de UX num SaaS B2B para psicólogos escreverem laudos com IA, feita com o stakeholder dentro do Base44, de 2025 a 2026.",
     "titulo": {
       "forte": "LaudoPsi.",
-      "suave": "Laudos psicológicos escritos com IA"
+      "suave": "Laudos com IA para psicólogos"
     },
-    "intro": "O LaudoPsi é um SaaS para psicólogos produzirem laudos, pareceres e prontuários psicológicos e neuropsicológicos com apoio de IA. Como consultor de UX, trabalhei com o stakeholder direto no Base44, onde o produto era construído, analisando e ajustando os fluxos até o cliente exportar o produto e seguir no código.",
+    "intro": "O LaudoPsi é um SaaS para psicólogos produzirem laudos, pareceres e prontuários com apoio de IA. Como consultor de UX, trabalhei com o stakeholder direto no Base44, onde o produto era construído, até o cliente exportar o produto e seguir no código.",
     "escopo": [
       "Consultoria de UX",
       "Arquitetura de páginas",
