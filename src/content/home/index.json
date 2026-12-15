@@ -22,10 +22,10 @@
     "ordem": [
       "sebrae",
       "revidia",
-      "clinica-sim",
-      "k2l",
+      "laudopsi",
       "verde-campo",
-      "laudopsi"
+      "clinica-sim",
+      "k2l"
     ]
   },
   "porQue": {
@@ -40,12 +40,6 @@
     "rotulo": "O que dizem de quem trabalhou comigo",
     "itens": [
       {
-        "texto": "Seu processo de handoff é preciso e bem estruturado: facilita a colaboração entre design e engenharia e reduz retrabalho.",
-        "nome": "Leo Martins",
-        "cargo": "Product Design Specialist & Technical Lead",
-        "case": null
-      },
-      {
         "texto": "Sempre ancorado no impacto no negócio, não só no acabamento. Pensa em sistemas, constrói para escalar e garante consistência.",
         "nome": "Stephan Oliveira",
         "cargo": "Senior Product Designer",
@@ -54,26 +48,27 @@
       {
         "texto": "Combina visão de produto, técnica e estratégia, e eleva o nível de qualquer equipe. Não cria só interfaces bonitas: resolve problemas reais.",
         "nome": "Felipe Guarneri",
-        "cargo": "Tech Manager",
-        "case": null
-      },
-      {
-        "texto": "Demonstrou sólida experiência em design de sistemas e profundo conhecimento em acessibilidade. Foi fundamental para o sucesso dos projetos.",
-        "nome": "Victor Lucas",
-        "cargo": "Engenheiro de Software Sênior",
-        "case": null
+        "cargo": "Tech Manager"
       },
       {
         "texto": "Entende a fundo os desafios do negócio e os traduz em interfaces intuitivas, centradas no usuário. Une estratégia, criatividade e visão técnica.",
         "nome": "Giulia Zelesco",
-        "cargo": "Marketing Manager",
-        "case": null
+        "cargo": "Marketing Manager"
       },
       {
         "texto": "Conhecimento técnico impressionante e resultados excepcionais. Um excelente colaborador, sempre disposto a ajudar e a compartilhar o que sabe.",
         "nome": "Arnon Cornette",
-        "cargo": "Product Designer",
-        "case": null
+        "cargo": "Product Designer"
+      },
+      {
+        "texto": "Seu processo de handoff é preciso e bem estruturado: facilita a colaboração entre design e engenharia e reduz retrabalho.",
+        "nome": "Leo Martins",
+        "cargo": "Product Design Specialist & Technical Lead"
+      },
+      {
+        "texto": "Demonstrou sólida experiência em design de sistemas e profundo conhecimento em acessibilidade. Foi fundamental para o sucesso dos projetos.",
+        "nome": "Victor Lucas",
+        "cargo": "Engenheiro de Software Sênior"
       }
     ]
   },
