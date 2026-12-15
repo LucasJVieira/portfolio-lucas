@@ -14,9 +14,9 @@
     "descricao": "Case LaudoPsi: consultoria de UX num SaaS B2B para psicólogos escreverem laudos com IA, feita com o stakeholder dentro do Base44, de 2025 a 2026.",
     "titulo": {
       "forte": "LaudoPsi.",
-      "suave": "UX feita dentro do produto, não no Figma"
+      "suave": "Laudos psicológicos escritos com IA"
     },
-    "intro": "O LaudoPsi é um SaaS para psicólogos produzirem laudos, pareceres e prontuários psicológicos e neuropsicológicos. Fui consultor de UX junto ao stakeholder: analisamos, validamos e melhoramos a experiência direto no Base44, onde o produto era construído. Depois o cliente exportou o produto e seguiu no código.",
+    "intro": "O LaudoPsi é um SaaS para psicólogos produzirem laudos, pareceres e prontuários psicológicos e neuropsicológicos com apoio de IA. Como consultor de UX, trabalhei com o stakeholder direto no Base44, onde o produto era construído, analisando e ajustando os fluxos até o cliente exportar o produto e seguir no código.",
     "escopo": [
       "Consultoria de UX",
       "Arquitetura de páginas",
@@ -54,10 +54,10 @@
         "value": {
           "rotulo": "Contexto",
           "titulo": {
-            "forte": "Um laudo leva horas para ser escrito.",
-            "suave": "E o texto tem peso clínico e legal."
+            "forte": "Um laudo leva horas para ser escrito",
+            "suave": "e tem peso clínico e legal."
           },
-          "texto": "O LaudoPsi promete cortar esse tempo de horas para minutos, com estrutura guiada, templates, IA especializada por seção e preview em tempo real. Os pilares do produto são segurança (CRP e LGPD), produtividade e excelência visual.",
+          "texto": "O LaudoPsi promete reduzir esse tempo para minutos, com estrutura guiada, templates, IA especializada por seção e preview em tempo real. Por isso, o produto precisava transmitir confiança desde o cadastro, com CRP validado e adequação à LGPD, e manter páginas e fluxos coerentes enquanto crescia.",
           "metrica": {}
         }
       },
@@ -66,19 +66,7 @@
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagem.webp",
           "alt": "Painel do LaudoPsi com a saudação, o atalho Continuar laudo, quatro cards de status e a lista Meus Laudos",
-          "legenda": "O painel abre com o status dos laudos, para o psicólogo saber onde parou."
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Desafio",
-          "titulo": {
-            "forte": "Escrever mais rápido com IA",
-            "suave": "sem tirar do psicólogo a autoria clínica."
-          },
-          "texto": "O produto precisava ganhar confiança desde o primeiro passo: cadastro, validação do CRP e pagamento. E, enquanto crescia, manter as páginas e os fluxos coerentes entre si.",
-          "metrica": {}
+          "legenda": "O painel abre com o status dos laudos, para o psicólogo retomar o trabalho de onde parou."
         }
       },
       {
@@ -86,11 +74,27 @@
         "value": {
           "rotulo": "Meu papel",
           "titulo": {
-            "forte": "Consultoria de UX, sem tela no Figma.",
-            "suave": "O produto foi melhorado onde era construído."
+            "forte": "Consultoria de UX dentro do Base44,",
+            "suave": "onde o produto era construído."
           },
-          "texto": "Não houve a etapa convencional de telas no Figma nem handoff. Trabalhei 100% junto ao stakeholder dentro do Base44: análise, validação e melhoria contínua da experiência. Dei feedbacks de consistência visual e propus uma arquitetura de páginas para padronizar os fluxos. Depois, o cliente exportou o produto e seguiu no código.",
+          "texto": "Trabalhei 100% junto ao stakeholder no próprio Base44, sem etapa de telas no Figma nem handoff. A partir da análise do produto, dei feedbacks de consistência visual e propus uma arquitetura de páginas para padronizar os fluxos, o que permitiu validar cada ajuste na interface real. Depois, o cliente exportou o produto e seguiu no código.",
           "metrica": {}
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Editor",
+          "titulo": "Seções à esquerda, documento ao centro",
+          "texto": "O laudo é montado seção por seção, da capa às Recomendações, com o documento atualizado ao lado. Cada seção mostra se está a fazer ou concluída, e Concluir laudo só é liberado quando todas estão prontas.",
+          "etiquetas": [
+            "Status por seção",
+            "Preview em tempo real",
+            "Templates"
+          ],
+          "lado": "direita",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagem.webp",
+          "alt": "Tela Novo Laudo com capa e oito seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita"
         }
       },
       {
@@ -105,55 +109,25 @@
             {
               "rotulo": "IA",
               "titulo": "A IA redige, o psicólogo assina.",
-              "texto": "A IA escreve cada seção a partir do que o profissional registrou. A autoria clínica continua dele."
+              "texto": "A IA escreve cada seção cruzando o que o profissional já registrou e entrega um rascunho para revisão, por isso a autoria clínica continua dele."
             },
             {
               "rotulo": "Entrada",
               "titulo": "Entrada híbrida, com tags e atalhos.",
-              "texto": "Registrar o caso precisa ser rápido. Tags e atalhos aceleram a entrada sem obrigar texto livre."
+              "texto": "Como registrar o caso precisa ser rápido, tags e atalhos aceleram a entrada sem obrigar o psicólogo a escrever texto livre."
             },
             {
               "rotulo": "Interface",
-              "titulo": "Sóbria, eficiente, orientada a painel.",
-              "texto": "Quem usa passa o dia escrevendo laudos, por isso a interface fica discreta e destaca o status do trabalho."
+              "titulo": "Interface sóbria, orientada a painel.",
+              "texto": "Quem usa passa o dia escrevendo laudos, por isso a interface fica discreta e dá destaque ao status do trabalho."
             }
           ]
         }
       },
       {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "Editor",
-          "titulo": "Seções à esquerda, documento ao centro",
-          "texto": "O laudo é montado seção por seção, de Informações do Paciente a Encaminhamentos, com o documento ao lado em tempo real. Personalizar e Template ficam no topo, e o laudo só pode ser concluído quando está completo.",
-          "etiquetas": [
-            "10 seções",
-            "Preview em tempo real",
-            "Templates"
-          ],
-          "lado": "direita",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagem.webp",
-          "alt": "Tela Novo Laudo com a lista de seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita"
-        }
-      },
-      {
-        "discriminant": "feature",
-        "value": {
-          "rotulo": "IA redatora",
-          "titulo": "A IA cruza o que já foi registrado",
-          "texto": "Enquanto uma seção é gerada, o editor mostra o que está acontecendo, como \"Cruzando informações relevantes\". O texto entra como rascunho, para o psicólogo revisar.",
-          "alt": "",
-          "etiquetas": [
-            "Rascunho",
-            "Revisão humana"
-          ],
-          "lado": "esquerda"
-        }
-      },
-      {
         "discriminant": "imagem",
         "value": {
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagem.webp",
           "alt": "Diálogo Customize o seu laudo com quinze temas de cor à esquerda e a pré-visualização do documento à direita",
           "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado."
         }
@@ -163,10 +137,10 @@
         "value": {
           "rotulo": "Onboarding",
           "titulo": {
-            "forte": "Confiança desde o cadastro.",
-            "suave": "O CRP é validado na entrada."
+            "forte": "Confiança desde o cadastro,",
+            "suave": "com o CRP validado na entrada."
           },
-          "texto": "Revisamos o cadastro com validação do CRP e seleção de especialidade, e o fluxo de autenticação, para reduzir atrito sem abrir mão da segurança que o produto promete.",
+          "texto": "Revisamos o cadastro, com validação do CRP e escolha da especialidade, e o fluxo de autenticação, para reduzir o atrito na entrada sem abrir mão da segurança que o produto promete.",
           "metrica": {}
         }
       },
@@ -174,20 +148,21 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Paciente",
-          "titulo": "Cadastro de paciente sem sair do laudo",
-          "texto": "O paciente é adicionado num modal a partir do próprio laudo. Só o nome é obrigatório; o resto pode ser preenchido depois.",
+          "titulo": "Paciente adicionado sem sair do laudo",
+          "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos: enviar um link para o próprio paciente preencher o cadastro ou inserir os dados manualmente.",
           "etiquetas": [
-            "1 campo obrigatório"
+            "Link de formulário",
+            "Cadastro manual"
           ],
           "lado": "direita",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
           "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente"
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/10/value/imagem.webp",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagem.webp",
           "alt": "Ficha de um paciente fictício com dados de contato, status do laudo e abas de Laudos, Anamnese, Formulários e Instrumentos",
           "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício."
         }
@@ -196,14 +171,14 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Planos",
-          "titulo": "Planos e cobrança sem surpresa",
-          "texto": "Revisamos as páginas de plano e cobrança: comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão.",
+          "titulo": "Assinatura e planos num só lugar",
+          "texto": "Revisamos as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
           "etiquetas": [
             "3 planos",
             "14 dias grátis"
           ],
           "lado": "esquerda",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/11/value/imagem.webp",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
           "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos"
         }
       },
@@ -212,22 +187,10 @@
         "value": {
           "rotulo": "Direção de produto",
           "titulo": {
-            "forte": "Do laudo ao consultório inteiro.",
-            "suave": "Uma direção discutida, não uma entrega."
+            "forte": "Do laudo ao consultório inteiro,",
+            "suave": "uma direção discutida com o cliente."
           },
-          "texto": "Discutimos sair do produto centrado no laudo para um back office neuropsicológico completo: painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, com foco em retenção. Também fiz a análise competitiva e o discovery da página de vendas. [confirmar com o Lucas o que já entrou no produto]",
-          "metrica": {}
-        }
-      },
-      {
-        "discriminant": "texto",
-        "value": {
-          "rotulo": "Resultado",
-          "titulo": {
-            "forte": "No ar em laudopsi.com.",
-            "suave": "Números de uso e de negócio a confirmar."
-          },
-          "texto": "[confirmar com o Lucas: métricas de uso ou resultado, e o que mudou no produto depois da consultoria]",
+          "texto": "Discutimos ampliar o produto, hoje centrado no laudo, para um back office neuropsicológico completo, com painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, para aumentar a retenção. Também conduzi a análise competitiva e o discovery da página de vendas. [confirmar com o Lucas: o que já entrou no produto e métricas de uso]",
           "metrica": {}
         }
       }
