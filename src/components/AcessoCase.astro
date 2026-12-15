@@ -6,6 +6,9 @@ import { getHome } from '../data/conteudo';
 import { linguaDe, traduz, rota } from '../i18n/ui';
 const lingua = linguaDe(Astro.currentLocale);
 const t = traduz(lingua);
+// Cadeado com a argola em um grupo próprio, para abrir no desbloqueio. Check desenhado por traço.
+const cadeado = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cad-arco"><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/></svg>';
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ck" pathLength="1" d="M5.5 12.5l4.2 4.2L18.5 7.5"/></svg>';
 const { contato } = await getHome(lingua);
 const numero = contato.whatsapp.numero.replace(/\D/g, '');
 const casos = (await getCollection('cases', (c) => c.data.protegida && c.data.publicada)).map((c) => ({
@@ -24,7 +27,9 @@ const casos = (await getCollection('cases', (c) => c.data.protegida && c.data.pu
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l10 10M15 5L5 15" /></svg>
       </button>
       <div class="ac-icone" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
+        <svg class="ac-anel" viewBox="0 0 56 56" fill="none"><circle class="ac-anel-fundo" cx="28" cy="28" r="26" /><circle class="ac-anel-prog" cx="28" cy="28" r="26" pathLength="1" /></svg>
+        <span class="ac-cad ac-cad-topo" set:html={cadeado} />
+        <span class="ac-ck ac-ck-topo" set:html={check} />
       </div>
       <p class="t-cap ac-rotulo"><span data-cliente></span> · {t('acesso.rotulo')}</p>
       <h2 id="acesso-titulo" class="t-statement">{t('acesso.titulo')}</h2>
@@ -39,8 +44,10 @@ const casos = (await getCollection('cases', (c) => c.data.protegida && c.data.pu
       <p id="acesso-estado" class="t-sm ac-estado" role="status" aria-live="polite" data-erro={t('acesso.erro')} data-falha={t('acesso.falha')} data-ok={t('acesso.ok')} data-carregando={t('acesso.verificando')}></p>
       <div class="ac-acoes">
         <button type="submit" class="btn bp ac-enviar" data-enviar style="background: #ffffff; color: #0e0e0e">
-          <span class="ac-spin" aria-hidden="true"></span>
-          <span data-enviar-texto data-padrao={t('acesso.liberar')}>{t('acesso.liberar')}</span>
+          <span class="ac-fill" aria-hidden="true"></span>
+          <span class="ac-cad ac-cad-btn" aria-hidden="true" set:html={cadeado} />
+          <span class="ac-ck ac-ck-btn" aria-hidden="true" set:html={check} />
+          <span class="ac-btn-texto" data-enviar-texto data-padrao={t('acesso.liberar')} data-liberado={t('acesso.liberado')}>{t('acesso.liberar')}</span>
         </button>
         {numero && (
           <a class="btn bs btn-ic ic-ini" data-pedir href={casos[0].zap} target="_blank" rel="noopener" data-sem-cortina style="background: rgba(255,255,255,.1); color: #ffffff">
@@ -81,16 +88,60 @@ const casos = (await getCollection('cases', (c) => c.data.protegida && c.data.pu
   .ac-box.erro .ac-estado, .ac-box.falha .ac-estado { color: #ff8a8a; }
   .ac-box.ok .ac-estado { color: #7be0a0; }
   .ac-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .ac-enviar { justify-content: center; }
-  .ac-enviar[disabled] { opacity: .7; cursor: progress; }
-  .ac-spin { display: none; width: 16px; height: 16px; border-radius: 999px; border: 2px solid rgba(14, 14, 14, .25); border-top-color: #0e0e0e; animation: ac-gira 700ms linear infinite; }
-  .ac-box.carregando .ac-spin { display: inline-block; }
-  .ac-box.ok .ac-enviar { background: #7be0a0 !important; }
+  /* Desbloqueio: progresso, cadeado que abre com um clique, verde e check. Versões trocáveis com ?lab=a|b|c (data-lab). */
+  .ac-icone { position: relative; }
+  .ac-icone .ac-cad, .ac-icone .ac-ck { position: absolute; inset: 0; display: grid; place-items: center; }
+  .ac-icone svg:not(.ac-anel) { width: 22px; height: 22px; overflow: visible; }
+  .ac-ck { opacity: 0; }
+  .ac-ck .ck { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .ac-anel { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); opacity: 0; transition: opacity 200ms; }
+  .ac-anel circle { stroke-width: 2; }
+  .ac-anel-fundo { stroke: rgba(255, 255, 255, .12); }
+  .ac-anel-prog { stroke: #0066ff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); transition: stroke-dashoffset var(--pd, 0ms) cubic-bezier(.2, .7, .2, 1), stroke 200ms; }
+  .ac-cad-btn, .ac-ck-btn { display: none; }
+  .ac-cad svg, .ac-ck svg { width: 1.25em; height: 1.25em; overflow: visible; }
+  .cad-arco { transform-box: view-box; transform-origin: 8px 10.5px; transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
+  .ac-enviar { position: relative; overflow: hidden; justify-content: center; isolation: isolate; transition: background-color 240ms, color 240ms; }
+  .ac-enviar[disabled] { cursor: progress; color: #0e0e0e; }
+  .ac-fill { position: absolute; inset: 0; z-index: -1; background: #cfe0ff; transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform var(--pd, 0ms) cubic-bezier(.2, .7, .2, 1), background-color 240ms; }
+  .ac-btn-texto { display: inline-block; }
+  /* Estados */
+  .ac-box.carregando .ac-anel, .ac-box.abrindo .ac-anel, .ac-box.ok .ac-anel { opacity: 1; }
+  .ac-box.abrindo .cad-arco, .ac-box.ok .cad-arco { transform: translateY(-3.5px) rotate(-32deg); }
+  .ac-box.abrindo .ac-icone .ac-cad, .ac-box.ok .ac-icone .ac-cad { color: #7be0a0; }
+  .ac-box.abrindo .ac-icone { animation: ac-clique 280ms cubic-bezier(.3, 1.6, .5, 1) both; }
+  .ac-box.abrindo .ac-anel-prog, .ac-box.ok .ac-anel-prog { stroke: #7be0a0; }
+  .ac-box.ok .ac-icone { background: rgba(123, 224, 160, .14); color: #7be0a0; }
+  .ac-box.ok .ac-icone .ac-cad { opacity: 0; transform: scale(.6); transition: opacity 200ms, transform 200ms; }
+  .ac-box.ok .ac-icone .ac-ck { opacity: 1; }
+  .ac-box.ok .ac-ck .ck { stroke-dashoffset: 0; transition: stroke-dashoffset 360ms cubic-bezier(.3, 0, .2, 1) 80ms; }
+  .ac-box.ok .ac-enviar { background: #7be0a0 !important; color: #0e0e0e !important; }
+  .ac-box.abrindo .ac-fill, .ac-box.ok .ac-fill { background: #7be0a0; }
+  .ac-box.ok .ac-estado { color: #7be0a0; }
+  /* A (padrão): progresso no botão, cadeado do topo abre. B: anel de progresso em volta do cadeado do topo, botão só com texto. C: cadeado dentro do botão, que abre e vira check. */
+  .acesso[data-lab='b'] .ac-fill { display: none; }
+  .acesso[data-lab='b'] .ac-anel { display: block; }
+  .acesso:not([data-lab='b']) .ac-anel { display: none; }
+  .acesso[data-lab='c'] .ac-cad-btn { display: grid; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-cad-btn { display: none; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-ck-btn { display: grid; opacity: 1; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-ck-btn .ck { stroke-dashoffset: 0; transition: stroke-dashoffset 360ms cubic-bezier(.3, 0, .2, 1) 80ms; }
+  .acesso[data-lab='c'] .ac-box.abrindo .ac-cad-btn, .acesso[data-lab='c'] .ac-box.ok .ac-cad-btn { color: #0e0e0e; }
+  .acesso[data-lab='c'] .ac-icone .ac-cad, .acesso[data-lab='c'] .ac-icone .ac-ck { transition: none; }
+  .acesso[data-lab='c'] .ac-box.abrindo .ac-icone, .acesso[data-lab='c'] .ac-box.ok .ac-icone { animation: none; background: rgba(255, 255, 255, .08); }
+  .acesso[data-lab='c'] .ac-box.abrindo .ac-icone .ac-cad { color: inherit; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-icone .ac-cad { opacity: 1; transform: none; color: inherit; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-icone .ac-ck { opacity: 0; }
+  .acesso[data-lab='c'] .ac-box.abrindo .cad-arco, .acesso[data-lab='c'] .ac-box.ok .cad-arco { transform: none; }
+  .acesso[data-lab='c'] .ac-box.abrindo .ac-cad-btn .cad-arco { transform: translateY(-3.5px) rotate(-32deg); }
+  .acesso[data-lab='c'] .ac-box.abrindo .ac-cad-btn { animation: ac-clique-btn 280ms cubic-bezier(.3, 1.6, .5, 1) both; }
+  .acesso[data-lab='c'] .ac-box.ok .ac-icone .ac-cad .cad-arco { transform: none; }
   .ac-x:focus-visible, .ac-olho:focus-visible, .ac-acoes .btn:focus-visible { outline: 2px solid #0066ff; outline-offset: 2px; }
   @keyframes ac-entra { from { opacity: 0; transform: translateY(16px) scale(.98); } }
   @keyframes ac-treme { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
-  @keyframes ac-gira { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .ac-box, .ac-box.erro { animation: none; } .ac-spin { animation-duration: 1.6s; } }
+  @keyframes ac-clique { 0% { transform: scale(1); } 45% { transform: scale(1.16) rotate(-4deg); } 100% { transform: scale(1); } }
+  @keyframes ac-clique-btn { 0% { transform: scale(1); } 45% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .ac-box, .ac-box.erro, .ac-box.abrindo .ac-icone { animation: none !important; } .cad-arco, .ac-fill, .ac-anel-prog, .ac-ck .ck { transition-duration: 0ms !important; } }
   @media (max-width: 520px) { .ac-box { padding: 32px 24px 24px; } .ac-acoes .btn { width: 100%; justify-content: center; } }
   /* Cadeado discreto nos cards e links dos cases protegidos. */
   .lk { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; margin-right: .4em; opacity: .75; }
