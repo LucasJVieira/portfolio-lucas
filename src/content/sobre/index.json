@@ -4,7 +4,7 @@
     "forte": "Transformo ideias em produtos digitais",
     "suave": "que funcionam no negócio e no código."
   },
-  "texto": "Trato design como ferramenta de estratégia, não só de estética. Antes de abrir a tela, entendo o negócio, identifico a oportunidade e desenho o que muda o resultado.\n\nEm 6 anos em insurtechs, healthtechs e fintechs, criei design systems e produtos digitais que escalam sem perder consistência. Como comecei no desenvolvimento, desenho sabendo como cada tela será construída.",
+  "texto": "Design, para mim, é estratégia. São 6 anos em insurtechs, healthtechs e fintechs criando design systems e produtos que crescem sem quebrar. Comecei no código, então desenho sabendo como cada tela será construída.",
   "fotos": [
     {
       "imagem": "../../assets/sobre/fotos/0/imagem.jpg",
@@ -17,6 +17,10 @@
     {
       "imagem": "../../assets/sobre/fotos/2/imagem.jpg",
       "alt": "Lucas raising his arms at a lookout; in front, a woman smiles holding a little girl, with the city below."
+    },
+    {
+      "imagem": "../../assets/sobre/fotos/3/imagem.jpg",
+      "alt": "Lucas de headset sorri na mesa do computador com uma bebê de blusa vermelha no colo, a mão no mouse e no teclado."
     }
   ],
   "base": "Nova Santa Rita, RS",
