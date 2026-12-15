@@ -70,6 +70,6 @@ Alternativa automática: no computador, rode `PUBLIC_KEYSTATIC_STORAGE=github np
 
 - No case, ligue **Case protegido por senha** (hoje só o Sebrae). O card ganha um cadeado e o clique abre o pedido de senha, com o botão de pedir acesso pelo WhatsApp (número e mensagem: o do bloco Contato da Home).
 - A senha é a variável **`CASE_SENHA`** na Vercel (Settings > Environment Variables, Production). Para trocar: mude o valor e faça **Redeploy**. Quem já tinha a senha antiga precisa da nova.
-- Como funciona: no build, `scripts/proteger-cases.mjs` cifra a página do case (AES-GCM, chave derivada da senha). Sem a senha, o texto do case não está no ar; o navegador só decifra com a senha certa e lembra dela neste aparelho.
+- Como funciona: no build, `scripts/proteger-cases.mjs` cifra a página do case (AES-GCM, chave derivada da senha). Sem a senha, o texto do case não está no ar; o navegador só decifra com a senha certa e não guarda nada: ao sair e voltar, pede de novo.
 - Sem `CASE_SENHA` definida, o case fica trancado para todos (nunca aberto). Para testar local: `CASE_SENHA=minha-senha npm run build`.
 - As imagens do case continuam em endereços públicos, mas com nome em hash que só aparece dentro da página cifrada. Não use este recurso para sigilo contratual forte.
