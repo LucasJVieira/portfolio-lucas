@@ -4,16 +4,23 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // Domínio do site: defina SITE_URL na Vercel (Settings > Environment Variables) quando o domínio existir.
 // Sem ele o build sai com noindex.
 // As páginas continuam estáticas; só o painel /keystatic e a API dele rodam como função na Vercel.
+// Cases com senha (campo "Case protegido por senha" no painel): ficam fora do sitemap.
+// Quem criptografa a página é scripts/proteger-cases.mjs, depois do build.
+const protegidos = readdirSync('./src/content/cases')
+  .filter((f) => f.endsWith('.json') && JSON.parse(readFileSync(`./src/content/cases/${f}`, 'utf8')).protegida)
+  .map((f) => f.replace('.json', ''));
+
 export default defineConfig({
   site: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined),
   output: 'static',
   adapter: vercel(),
   integrations: [react(), keystatic(), sitemap({
-    filter: (pagina) => !pagina.includes('/keystatic'),
+    filter: (pagina) => !pagina.includes('/keystatic') && !protegidos.some((p) => pagina.includes(`/cases/${p}`)),
     i18n: { defaultLocale: 'pt', locales: { pt: 'pt-BR', en: 'en' } },
   })],
   // O CSS do site é pequeno: vai dentro do HTML, e a primeira tela não espera um arquivo a mais.

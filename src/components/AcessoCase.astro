@@ -1,0 +1,97 @@
+---
+// Pedido de senha dos cases marcados como "Case protegido por senha" no painel (ver scripts/proteger-cases.mjs e src/scripts/acesso.ts).
+// <dialog> nativo: foco preso dentro, Esc fecha, foco volta ao link de onde veio.
+import { getCollection } from 'astro:content';
+import { getHome } from '../data/conteudo';
+import { linguaDe, traduz, rota } from '../i18n/ui';
+const lingua = linguaDe(Astro.currentLocale);
+const t = traduz(lingua);
+const { contato } = await getHome(lingua);
+const numero = contato.whatsapp.numero.replace(/\D/g, '');
+const casos = (await getCollection('cases', (c) => c.data.protegida && c.data.publicada)).map((c) => ({
+  slug: c.id,
+  cliente: c.data.cliente,
+  // Endereço do case e link do WhatsApp com a mensagem já pronta para este case.
+  href: rota(lingua, `/cases/${c.id}/`),
+  zap: numero ? `https://wa.me/${numero}?text=${encodeURIComponent(t('acesso.mensagem').replace('{cliente}', c.data.cliente))}` : '',
+}));
+---
+
+{casos.length > 0 && (
+  <dialog id="acesso" class="acesso" aria-labelledby="acesso-titulo" aria-describedby="acesso-texto" data-lenis-prevent data-casos={JSON.stringify(casos)}>
+    <form class="ac-box" method="post" novalidate>
+      <button type="button" class="ac-x" data-fechar aria-label={t('acesso.fechar')}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <div class="ac-icone" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
+      </div>
+      <p class="t-cap ac-rotulo"><span data-cliente></span> · {t('acesso.rotulo')}</p>
+      <h2 id="acesso-titulo" class="t-statement">{t('acesso.titulo')}</h2>
+      <p id="acesso-texto" class="t-body ac-texto">{t('acesso.texto')}</p>
+      <label class="t-sm ac-label" for="acesso-senha">{t('acesso.senha')}</label>
+      <div class="ac-campo">
+        <input id="acesso-senha" name="senha" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="acesso-estado" required />
+        <button type="button" class="ac-olho" data-olho aria-pressed="false" aria-label={t('acesso.mostrar')} data-mostrar={t('acesso.mostrar')} data-ocultar={t('acesso.ocultar')}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path class="ac-risco" d="M4 4l16 16" /></svg>
+        </button>
+      </div>
+      <p id="acesso-estado" class="t-sm ac-estado" role="status" aria-live="polite" data-erro={t('acesso.erro')} data-falha={t('acesso.falha')} data-ok={t('acesso.ok')} data-carregando={t('acesso.verificando')}></p>
+      <div class="ac-acoes">
+        <button type="submit" class="btn bp ac-enviar" data-enviar style="background: #ffffff; color: #0e0e0e">
+          <span class="ac-spin" aria-hidden="true"></span>
+          <span data-enviar-texto data-padrao={t('acesso.liberar')}>{t('acesso.liberar')}</span>
+        </button>
+        {numero && (
+          <a class="btn bs btn-ic ic-ini" data-pedir href={casos[0].zap} target="_blank" rel="noopener" data-sem-cortina style="background: rgba(255,255,255,.1); color: #ffffff">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            {t('acesso.pedir')}
+          </a>
+        )}
+      </div>
+    </form>
+  </dialog>
+)}
+
+<style is:global>
+  html:has(dialog.acesso[open]) { overflow: hidden; }
+  .acesso { box-sizing: border-box; font-family: var(--f-body); -webkit-font-smoothing: antialiased; border: 0; padding: 0; background: transparent; color: #ffffff; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; }
+  .acesso:not([open]) { display: none; }
+  .acesso[open] { display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+  .acesso::backdrop { background: rgba(14, 14, 14, .72); backdrop-filter: blur(6px); }
+  .acesso *, .acesso *::before, .acesso *::after { box-sizing: border-box; }
+  .ac-box { position: relative; width: min(100%, 520px); display: flex; flex-direction: column; gap: 12px; padding: 40px; border-radius: 24px; background: #0e0e0e; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 24px 80px rgba(0, 0, 0, .45); animation: ac-entra 320ms cubic-bezier(.16, 1, .3, 1) both; }
+  .ac-box.erro { animation: ac-treme 360ms cubic-bezier(.36, .07, .19, .97) both; }
+  .ac-x, .ac-olho { background: transparent; border: 0; cursor: pointer; }
+  .ac-x { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: #c4c4c4; transition: background-color var(--dur-fast), color var(--dur-fast); }
+  .ac-x:hover { background: rgba(255, 255, 255, .1); color: #ffffff; }
+  .ac-icone { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #ffffff; margin-bottom: 8px; }
+  .ac-rotulo { color: #a8a8a8; }
+  .ac-texto { color: #c4c4c4; margin-bottom: 8px; }
+  .ac-label { color: #c4c4c4; }
+  .ac-campo { position: relative; display: flex; }
+  .ac-campo input { width: 100%; height: 48px; padding: 0 52px 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #ffffff; font: inherit; font-size: 1rem; transition: border-color var(--dur-fast), background-color var(--dur-fast); }
+  .ac-campo input:focus-visible { outline: 2px solid #0066ff; outline-offset: 2px; border-color: #0066ff; }
+  .ac-box.erro .ac-campo input { border-color: #ff6b6b; }
+  .ac-olho { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: #c4c4c4; }
+  .ac-olho:hover { background: rgba(255, 255, 255, .1); color: #ffffff; }
+  .ac-olho .ac-risco { opacity: 0; }
+  .ac-olho[aria-pressed='true'] .ac-risco { opacity: 1; }
+  .ac-estado { min-height: 1.45em; color: #c4c4c4; }
+  .ac-box.erro .ac-estado, .ac-box.falha .ac-estado { color: #ff8a8a; }
+  .ac-box.ok .ac-estado { color: #7be0a0; }
+  .ac-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .ac-enviar { justify-content: center; }
+  .ac-enviar[disabled] { opacity: .7; cursor: progress; }
+  .ac-spin { display: none; width: 16px; height: 16px; border-radius: 999px; border: 2px solid rgba(14, 14, 14, .25); border-top-color: #0e0e0e; animation: ac-gira 700ms linear infinite; }
+  .ac-box.carregando .ac-spin { display: inline-block; }
+  .ac-box.ok .ac-enviar { background: #7be0a0 !important; }
+  .ac-x:focus-visible, .ac-olho:focus-visible, .ac-acoes .btn:focus-visible { outline: 2px solid #0066ff; outline-offset: 2px; }
+  @keyframes ac-entra { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  @keyframes ac-treme { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); } }
+  @keyframes ac-gira { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ac-box, .ac-box.erro { animation: none; } .ac-spin { animation-duration: 1.6s; } }
+  @media (max-width: 520px) { .ac-box { padding: 32px 24px 24px; } .ac-acoes .btn { width: 100%; justify-content: center; } }
+  /* Cadeado discreto nos cards e links dos cases protegidos. */
+  .lk { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; margin-right: .4em; opacity: .75; }
+</style>

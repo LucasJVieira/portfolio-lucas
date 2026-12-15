@@ -24,7 +24,7 @@ const visiveis = await getCasesHome(lingua);
           <Tag class={c.publicada ? 'pj capa-hover' : 'pj pj-sem'} href={c.publicada ? rota(lingua, `/cases/${c.slug}`) : undefined} style={`--i: ${i}; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 12px; background: #ffffff`}>
             <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 16px">
               <div style="display: flex; flex-direction: column; gap: 12px">
-                <span class="t-cap" style="color: #5e5e5e">{c.periodo ? `${c.cliente} · ${c.periodo}` : c.cliente}</span>
+                <span class="t-cap" style="color: #5e5e5e">{c.protegida && c.publicada && (<><svg class="lk" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="sr-only">{t('acesso.protegido')}. </span></>)}{c.periodo ? `${c.cliente} · ${c.periodo}` : c.cliente}</span>
                 <h3 class="t-statement">{c.titulo}</h3>
               </div>
               <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
@@ -32,7 +32,11 @@ const visiveis = await getCasesHome(lingua);
                 {c.publicada && (
                   <span class="btn btn-ic ic-fim az" style="background: #0e0e0e; color: #ffffff">
                     {t('projetos.verCase')}
-                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8" /></svg>
+                    {c.protegida ? (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
+                    ) : (
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 15L15 5M7 5h8v8" /></svg>
+                    )}
                   </span>
                 )}
               </div>

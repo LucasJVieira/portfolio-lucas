@@ -10,6 +10,7 @@ import { linguaDe, traduz, rota, semLingua } from '../i18n/ui';
 import Abertura from '../components/Abertura.astro';
 import SugestaoLingua from '../components/SugestaoLingua.astro';
 import Cortina from '../components/Cortina.astro';
+import AcessoCase from '../components/AcessoCase.astro';
 
 interface Props {
   title?: string;
@@ -75,8 +76,10 @@ const indexavel = Boolean(import.meta.env.SITE_URL || process.env.SITE_URL);
     <a class="skip t-sm" href="#conteudo">{t('pular')}</a>
     <slot />
     {temOutra && <SugestaoLingua />}
+    <AcessoCase />
     <script>
       import '../scripts/motion';
+      import '../scripts/acesso';
     </script>
   </body>
 </html>

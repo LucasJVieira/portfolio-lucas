@@ -23,7 +23,7 @@ const rot = escuro ? '#a8a8a8' : '#5e5e5e';
           <a class="capa-hover" href={rota(lingua, `/cases/${c.slug}`)} style="display: flex; flex-direction: column; gap: 16px">
             <CapaCase capa={c.capa!} alt={c.capaAlt} cliente={c.cliente} logo={c.logo} ratio="16 / 10" largura="clamp(72px, 9vw, 128px)" sizes="(max-width: 900px) 100vw, 50vw" />
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px">
-              <span class="t-title">{c.cliente}</span>
+              <span class="t-title">{c.protegida && (<><svg class="lk" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="sr-only">{t('acesso.protegido')}. </span></>)}{c.cliente}</span>
               <span class="t-cap" style={`color: ${rot}`}>{c.tag}</span>
             </div>
           </a>
