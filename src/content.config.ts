@@ -17,6 +17,7 @@ const cases = defineCollection({
       formato: z.enum(['sistema', 'narrativa', 'galeria']).default('sistema'),
       fundo: z.enum(['claro', 'escuro']).default('claro'),
       capa: image().optional(),
+      capaCelular: image().optional(),
       logo: image().optional(),
       capaAlt: texto,
       capaFoco: z.number().int().min(0).max(100).default(50),

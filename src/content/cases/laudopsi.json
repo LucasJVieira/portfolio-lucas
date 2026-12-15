@@ -5,7 +5,9 @@
   "tag": "Consultoria de UX · SaaS",
   "formato": "narrativa",
   "logo": "../../assets/cases/laudopsi/logo.svg",
-  "capaAlt": "[IMAGEM: capa · notebook com a tela Novo Laudo do LaudoPsi]",
+  "capa": "../../assets/cases/laudopsi/capa.webp",
+  "capaCelular": "../../assets/cases/laudopsi/capa-celular.webp",
+  "capaAlt": "Computador de mesa em um consultório com a tela de criação de laudo do LaudoPsi aberta",
   "site": "https://laudopsi.com",
   "publicada": false,
   "pagina": {

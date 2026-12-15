@@ -3,7 +3,7 @@
 // O hover (ampliar + desfocar, logo nítido) vem do elemento pai com a classe .capa-hover (global.css).
 // Sem logo no painel, aparece o nome do cliente.
 // sizes padrão = largura real da capa no card da home (a seção tem 5,5vw de margem de cada lado e o card, 16 px).
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -21,15 +21,27 @@ interface Props {
   limpa?: boolean;
   /** Com limpa: que parte da largura aparece no recorte 3:4 do celular (0 a 100). */
   foco?: number;
+  /** Com limpa: versão vertical da capa para o celular (3:4 ou mais alta). Troca sozinha, sem recorte. */
+  celular?: ImageMetadata;
 }
-const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 840px) calc(89vw - 32px), (max-width: 1520px) 55vw, 830px', eager = false, limpa = false, foco = 50 } = Astro.props;
+const { capa, alt, cliente, logo, largura = 'clamp(88px, 12vw, 168px)', ratio = '16 / 9', sizes = '(max-width: 840px) calc(89vw - 32px), (max-width: 1520px) 55vw, 830px', eager = false, limpa = false, foco = 50, celular } = Astro.props;
+const mob = limpa && celular
+  ? await getImage({ src: celular, widths: [480, 720, 960, 1280, 1600].filter((w) => w <= celular.width), sizes: '89vw', quality: 92, format: 'webp' })
+  : null;
 const proporcao = logo ? `${logo.width} / ${logo.height}` : '';
 // Logos mais quadrados ganham menos largura, para todos terem peso visual parecido sobre a capa.
 const fator = logo ? Math.min(1, Math.sqrt(logo.width / logo.height / 3.2)).toFixed(2) : '1';
 ---
 
 <div class:list={['capa', { 'capa-topo': limpa }]} style={`aspect-ratio: ${ratio}${limpa ? `; --foco: ${foco}%` : ''}`}>
-  <Image class="capa-img" src={capa} alt={alt} widths={[480, 640, 800, 1000, 1280, 1600, 2000, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  {mob ? (
+    <picture>
+      <source media="(max-width: 780px)" srcset={mob.srcSet.attribute} sizes="89vw" width={celular!.width} height={celular!.height} />
+      <Image class="capa-img" src={capa} alt={alt} widths={[480, 640, 800, 1000, 1280, 1600, 2000, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+    </picture>
+  ) : (
+    <Image class="capa-img" src={capa} alt={alt} widths={[480, 640, 800, 1000, 1280, 1600, 2000, 2400]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  )}
   {!limpa && <span class="capa-vl" aria-hidden="true"></span>}
   {!limpa && <div class="capa-lg">
     {logo ? (

@@ -34,7 +34,7 @@ const tituloSeo = `${c.cliente}: ${[p.titulo.forte, p.titulo.suave].filter(Boole
 const comIndice = formato !== 'galeria';
 const nav = comIndice ? indice(p.secoes as never) : [];
 const capa = c.capa
-  ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, limpa: true, foco: c.capaFoco, sizes: '(max-width: 1520px) 89vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
+  ? { capa: c.capa, alt: c.capaAlt, cliente: c.cliente, logo: c.logo, eager: true, limpa: true, foco: c.capaFoco, celular: c.capaCelular, sizes: '(max-width: 1520px) 89vw, 1360px', largura: 'clamp(120px, 16vw, 240px)' }
   : undefined;
 const h1Suave = escuro ? '#878787' : '#6b6b6b';
 // Imagem de compartilhamento do case: a própria capa, em 1200 x 630.

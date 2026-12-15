@@ -6,6 +6,7 @@
   "formato": "galeria",
   "fundo": "claro",
   "capa": "../../assets/cases/clinica-sim/capa.webp",
+  "capaCelular": "../../assets/cases/clinica-sim/capa-celular.webp",
   "logo": "../../assets/cases/clinica-sim/logo.svg",
   "capaAlt": "Notebook e celular numa mesa clara com a home do site da Clínica SiM nas duas telas",
   "publicada": true,
@@ -59,7 +60,8 @@
         "value": {
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem.webp",
           "alt": "Sitemap do site da Clínica SiM: a Home liga busca, especialidades, unidades, exames, sintomas, médicos, blog e SiM+",
-          "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile."
+          "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile.",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem-celular.webp"
         }
       },
       {
@@ -75,7 +77,8 @@
             "Exame",
             "Sintoma"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem-celular.webp"
         }
       },
       {
@@ -98,7 +101,8 @@
             "Exames",
             "Sintomas"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem-celular.webp"
         }
       },
       {
@@ -114,7 +118,8 @@
             "Médicos",
             "Detalhe"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem-celular.webp"
         }
       },
       {
@@ -129,7 +134,8 @@
             "Benefícios",
             "Assinatura"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem-celular.webp"
         }
       },
       {
@@ -143,7 +149,8 @@
           "etiquetas": [
             "B2B"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem-celular.webp"
         }
       },
       {
@@ -152,7 +159,8 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem.webp",
-              "alt": "Post do blog da Clínica SiM em um notebook"
+              "alt": "Post do blog da Clínica SiM em um notebook",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem-celular.webp"
             }
           ],
           "legenda": "O post do blog segue o mesmo grid do resto do site."
@@ -164,7 +172,8 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem.webp",
-              "alt": "Página de cancelamento de assinatura da Clínica SiM, com o passo a passo, o prazo e o botão para solicitar o cancelamento"
+              "alt": "Página de cancelamento de assinatura da Clínica SiM, com o passo a passo, o prazo e o botão para solicitar o cancelamento",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem-celular.webp"
             }
           ],
           "legenda": "O cancelamento da assinatura também foi desenhado: sair é tão claro quanto entrar."
@@ -179,11 +188,13 @@
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem.webp",
-              "alt": "Menu aberto e topo da Home da Clínica SiM em dois celulares"
+              "alt": "Menu aberto e topo da Home da Clínica SiM em dois celulares",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem-celular.webp"
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem.webp",
-              "alt": "Lista de pacotes da Clínica SiM no celular, em coluna única, com os botões Saiba mais e Solicitar orçamento"
+              "alt": "Lista de pacotes da Clínica SiM no celular, em coluna única, com os botões Saiba mais e Solicitar orçamento",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem-celular.webp"
             }
           ],
           "legenda": "No celular, a busca continua no topo e os catálogos viram lista."
@@ -202,7 +213,8 @@
             "Estados",
             "Handoff"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/11/value/imagem-celular.webp"
         }
       },
       {
