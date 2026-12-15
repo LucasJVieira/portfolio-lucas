@@ -42,17 +42,23 @@ const casca = (slug, lingua, cifra) => `<!doctype html>
 <script>
 (async () => {
   const volta = () => location.replace('${lingua === 'en' ? '/en/' : '/'}?acesso=${slug}');
+  // Limpa chaves guardadas por versões anteriores: a senha não fica mais salva no aparelho.
+  try { Object.keys(localStorage).filter((k) => k.startsWith('lv:')).forEach((k) => localStorage.removeItem(k)); } catch {}
+  // A chave chega só em memória, pelo window.name, entregue pelo modal de senha logo antes de navegar. Lida uma vez e apagada.
+  const entregue = window.name;
+  window.name = '';
   try {
     const d = JSON.parse(document.getElementById('lv-cifra').textContent);
     const a = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-    const guardada = localStorage.getItem('lv:${slug}');
-    if (!guardada) return volta();
-    const [sal, bruta] = guardada.split('.');
-    if (sal !== d.s) { localStorage.removeItem('lv:${slug}'); return volta(); }
+    if (!entregue.startsWith('lvk:')) return volta();
+    const [sal, bruta] = entregue.slice(4).split('.');
+    if (sal !== d.s) return volta();
     const chave = await crypto.subtle.importKey('raw', a(bruta), 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: a(d.i) }, chave, a(d.c)));
-    document.open(); document.write(html); document.close();
-  } catch { localStorage.removeItem('lv:${slug}'); volta(); }
+    // Voltar pelo histórico não pode reabrir o case salvo na memória do navegador: recarrega e pede a senha de novo.
+    const guarda = '<script>addEventListener("pageshow",function(e){if(e.persisted)location.reload()})<\\/script>';
+    document.open(); document.write(html.replace(/<head[^>]*>/, (m) => m + guarda)); document.close();
+  } catch { volta(); }
 })();
 </script>
 </body>

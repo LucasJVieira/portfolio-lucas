@@ -22,6 +22,10 @@ function iniciar(dlg: HTMLDialogElement) {
   const pedir = dlg.querySelector<HTMLAnchorElement>('[data-pedir]');
   const nome = dlg.querySelector<HTMLElement>('[data-cliente]')!;
   let atual: Caso = casos[0];
+  // Chaves guardadas por versões anteriores: a senha não fica mais salva no aparelho.
+  try { Object.keys(localStorage).filter((k) => k.startsWith('lv:')).forEach((k) => localStorage.removeItem(k)); } catch { /* sem acesso ao storage */ }
+  // Só vira true no instante de abrir o case recém-liberado, para o clique de navegação não reabrir o modal.
+  let liberado = false;
 
   const mostra = (tipo: '' | 'erro' | 'falha' | 'ok' | 'carregando' | 'abrindo', msg = '') => {
     box.classList.remove('erro', 'falha', 'ok', 'carregando', 'abrindo');
@@ -71,7 +75,7 @@ function iniciar(dlg: HTMLDialogElement) {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (!a || a.origin !== location.origin) return;
     const caso = porCaminho(caminhoDe(a));
-    if (!caso || localStorage.getItem(`lv:${caso.slug}`)) return;
+    if (!caso || liberado) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     abrir(caso);
@@ -114,7 +118,8 @@ function iniciar(dlg: HTMLDialogElement) {
         return;
       }
       const bruta = new Uint8Array(await crypto.subtle.exportKey('raw', chave));
-      localStorage.setItem(`lv:${atual.slug}`, `${d.s}.${b64(bruta)}`);
+      // A chave só viaja em memória até a página do case (window.name, lido e apagado lá). Nada fica salvo.
+      const entrega = `lvk:${d.s}.${b64(bruta)}`;
       // Mesmo com a resposta rápida, o progresso aparece por um instante antes de completar.
       await espera(Math.max(0, 1000 - (performance.now() - inicio)));
       box.style.setProperty('--pd', reduz ? '0ms' : '260ms');
@@ -132,12 +137,16 @@ function iniciar(dlg: HTMLDialogElement) {
       if (!reduz) await dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished.catch(() => {});
       dlg.close();
       dlg.getAnimations().forEach((an) => an.cancel());
+      window.name = entrega;
+      liberado = true;
       const a = document.createElement('a');
       a.href = atual.href;
       a.hidden = true;
       document.body.append(a);
       a.click();
     } catch {
+      window.name = '';
+      liberado = false;
       mostra('falha', estado.dataset.falha!);
     }
   });
