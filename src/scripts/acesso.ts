@@ -8,6 +8,10 @@ if (dlg) iniciar(dlg);
 
 function iniciar(dlg: HTMLDialogElement) {
   const casos: Caso[] = JSON.parse(dlg.dataset.casos || '[]');
+  // ?lab=a|b|c troca a versão da animação de desbloqueio (a escolhida fica, as outras saem).
+  dlg.dataset.lab = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('lab') || '') ? new URLSearchParams(location.search).get('lab')! : 'a';
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = (ms: number) => new Promise((r) => setTimeout(r, reduz ? Math.min(ms, 120) : ms));
   const form = dlg.querySelector<HTMLFormElement>('form')!;
   const box = form.classList.contains('ac-box') ? form : dlg.querySelector<HTMLElement>('.ac-box')!;
   const campo = dlg.querySelector<HTMLInputElement>('#acesso-senha')!;
@@ -19,15 +23,17 @@ function iniciar(dlg: HTMLDialogElement) {
   const nome = dlg.querySelector<HTMLElement>('[data-cliente]')!;
   let atual: Caso = casos[0];
 
-  const mostra = (tipo: '' | 'erro' | 'falha' | 'ok' | 'carregando', msg = '') => {
-    box.classList.remove('erro', 'falha', 'ok', 'carregando');
+  const mostra = (tipo: '' | 'erro' | 'falha' | 'ok' | 'carregando' | 'abrindo', msg = '') => {
+    box.classList.remove('erro', 'falha', 'ok', 'carregando', 'abrindo');
+    box.style.setProperty('--pd', '0ms');
+    box.style.setProperty('--p', '0');
     // Reinicia a animação de erro quando a senha errada se repete.
     void box.offsetWidth;
     if (tipo) box.classList.add(tipo);
     estado.textContent = msg;
     campo.setAttribute('aria-invalid', String(tipo === 'erro'));
-    botao.disabled = tipo === 'carregando' || tipo === 'ok';
-    botaoTexto.textContent = tipo === 'carregando' ? dlg.querySelector<HTMLElement>('#acesso-estado')!.dataset.carregando! : botaoTexto.dataset.padrao!;
+    botao.disabled = tipo === 'carregando' || tipo === 'abrindo' || tipo === 'ok';
+    botaoTexto.textContent = tipo === 'carregando' || tipo === 'abrindo' ? estado.dataset.carregando! : tipo === 'ok' ? botaoTexto.dataset.liberado! : botaoTexto.dataset.padrao!;
   };
 
   function abrir(caso: Caso) {
@@ -86,7 +92,11 @@ function iniciar(dlg: HTMLDialogElement) {
     e.preventDefault();
     const senha = campo.value;
     if (!senha) { mostra('erro', estado.dataset.erro!); campo.focus(); return; }
-    mostra('carregando', estado.dataset.carregando!);
+    mostra('carregando');
+    // Progresso do botão: sobe rápido até 85% e espera. A derivação da senha não informa andamento, então ele é só visual.
+    box.style.setProperty('--pd', reduz ? '0ms' : '1500ms');
+    box.style.setProperty('--p', '.85');
+    const inicio = performance.now();
     try {
       // A casca do case guarda o texto cifrado; a senha só serve se abrir esse texto.
       const r = await fetch(atual.href, { cache: 'no-store' });
@@ -105,8 +115,28 @@ function iniciar(dlg: HTMLDialogElement) {
       }
       const bruta = new Uint8Array(await crypto.subtle.exportKey('raw', chave));
       localStorage.setItem(`lv:${atual.slug}`, `${d.s}.${b64(bruta)}`);
-      mostra('ok', estado.dataset.ok!);
-      setTimeout(() => { location.href = atual.href; }, 700);
+      // Mesmo com a resposta rápida, o progresso aparece por um instante antes de completar.
+      await espera(Math.max(0, 1000 - (performance.now() - inicio)));
+      box.style.setProperty('--pd', reduz ? '0ms' : '260ms');
+      box.style.setProperty('--p', '1');
+      await espera(300);
+      // Cadeado abre com um clique e fica verde; depois vira check.
+      box.classList.add('abrindo');
+      await espera(520);
+      box.classList.remove('abrindo');
+      box.classList.add('ok');
+      estado.textContent = estado.dataset.ok!;
+      botaoTexto.textContent = botaoTexto.dataset.liberado!;
+      await espera(900);
+      // A transição de páginas do site assume daqui: o modal some e a cortina cobre a tela.
+      if (!reduz) await dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished.catch(() => {});
+      dlg.close();
+      dlg.getAnimations().forEach((an) => an.cancel());
+      const a = document.createElement('a');
+      a.href = atual.href;
+      a.hidden = true;
+      document.body.append(a);
+      a.click();
     } catch {
       mostra('falha', estado.dataset.falha!);
     }
