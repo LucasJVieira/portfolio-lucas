@@ -382,7 +382,7 @@ function home(en: boolean) {
         contato: fields.object(
           {
             titulo: titulo('Título'),
-            botao: fields.text({ label: 'Texto do botão', description: 'Verbo no infinitivo + complemento. Ex.: Escrever para o Lucas' }),
+            botao: fields.text({ label: 'Texto do botão por e-mail (reserva)', description: 'Só aparece se o número do WhatsApp estiver vazio. Verbo no infinitivo + complemento. Ex.: Escrever para o Lucas' }),
             whatsapp: fields.object(
               {
                 ...soPt(en, {

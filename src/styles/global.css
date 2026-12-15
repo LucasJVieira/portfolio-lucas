@@ -113,6 +113,8 @@ dialog.zoomd .zx{position:fixed;top:16px;right:16px;width:48px;height:48px;borde
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Página de case: três formatos (Sistema, Narrativa, Galeria) */
+/* <picture> (versão do celular) não vira item de grid: a imagem dentro dele é que ocupa o lugar da imagem. */
+picture{display:contents}
 .cs-fig{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px;background:#e0e0e0}
 .escuro .cs-fig{background:#161616}
 @media (max-width:780px){.cs-fig.cel34{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:var(--foco,50%) 50%}}
