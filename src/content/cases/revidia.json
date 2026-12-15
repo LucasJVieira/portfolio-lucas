@@ -6,6 +6,7 @@
   "formato": "narrativa",
   "fundo": "claro",
   "capa": "../../assets/cases/revidia/capa.webp",
+  "capaCelular": "../../assets/cases/revidia/capa-celular.webp",
   "logo": "../../assets/cases/revidia/logo.svg",
   "capaAlt": "Notebook e celular numa mesa escura com o dashboard da Revidia nas duas telas",
   "publicada": true,
@@ -56,7 +57,8 @@
         "value": {
           "imagem": "../../assets/cases/revidia/01-dashboard.webp",
           "alt": "Dashboard da Revidia no tema escuro em um notebook: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho",
-          "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno."
+          "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno.",
+          "imagemCelular": "../../assets/cases/revidia/01-dashboard-celular.webp"
         }
       },
       {
@@ -120,7 +122,8 @@
             "Período",
             "Mobile"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/revidia/03-filtros-celular.webp"
         }
       },
       {
@@ -135,7 +138,8 @@
             "Tabela expandida",
             "Relatório geral"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/revidia/04-relatorios-celular.webp"
         }
       },
       {
@@ -150,7 +154,8 @@
             "Seleção múltipla",
             "Ações em lote"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/revidia/05-acao-em-lote-celular.webp"
         }
       },
       {
@@ -165,7 +170,8 @@
             "Criar alerta",
             "Métricas"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/revidia/06-notificacoes-celular.webp"
         }
       },
       {
@@ -191,11 +197,13 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/08-login-cadastro.webp",
-              "alt": "Formulários de login e de cadastro da Revidia no tema escuro, com os campos e as regras de senha"
+              "alt": "Formulários de login e de cadastro da Revidia no tema escuro, com os campos e as regras de senha",
+              "imagemCelular": "../../assets/cases/revidia/08-login-cadastro-celular.webp"
             },
             {
               "imagem": "../../assets/cases/revidia/09-integracao.webp",
-              "alt": "Tela Meu perfil da Revidia com a janela Adicionar integração aberta, com o campo do código e os botões Cancelar e Adicionar"
+              "alt": "Tela Meu perfil da Revidia com a janela Adicionar integração aberta, com o campo do código e os botões Cancelar e Adicionar",
+              "imagemCelular": "../../assets/cases/revidia/09-integracao-celular.webp"
             }
           ],
           "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."
@@ -219,11 +227,13 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/10-design-system.webp",
-              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro"
+              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro",
+              "imagemCelular": "../../assets/cases/revidia/10-design-system-celular.webp"
             },
             {
               "imagem": "../../assets/cases/revidia/11-mobile-temas.webp",
-              "alt": "Topo do dashboard da Revidia no celular, nos temas escuro e claro, lado a lado"
+              "alt": "Topo do dashboard da Revidia no celular, nos temas escuro e claro, lado a lado",
+              "imagemCelular": "../../assets/cases/revidia/11-mobile-temas-celular.webp"
             }
           ],
           "legenda": "Os mesmos componentes nos dois temas, no desktop e no mobile."

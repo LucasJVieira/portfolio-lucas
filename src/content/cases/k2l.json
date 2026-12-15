@@ -6,6 +6,7 @@
   "formato": "galeria",
   "fundo": "escuro",
   "capa": "../../assets/cases/k2l/capa.webp",
+  "capaCelular": "../../assets/cases/k2l/capa-celular.webp",
   "logo": "../../assets/cases/k2l/logo.svg",
   "capaAlt": "Notebook e celular num palco com a home do site da K2L nas duas telas",
   "site": "https://k2l.com.br",
@@ -59,7 +60,8 @@
         "value": {
           "imagem": "../../assets/cases/k2l/01-vitrine.webp",
           "alt": "Seção Cases de Sucesso da home da K2L, com cards de artistas em duas cores",
-          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem alterar o layout."
+          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem alterar o layout.",
+          "imagemCelular": "../../assets/cases/k2l/01-vitrine-celular.webp"
         }
       },
       {
@@ -75,7 +77,8 @@
             "Método",
             "Serviços"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/k2l/02-metodo-celular.webp"
         }
       },
       {
@@ -90,7 +93,8 @@
             "5 frentes",
             "3 etapas"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/k2l/03-programa-k2l-celular.webp"
         }
       },
       {
@@ -104,7 +108,8 @@
             },
             {
               "imagem": "../../assets/cases/k2l/05-sobre-nos.webp",
-              "alt": "Cards de missão, visão e valores da página Sobre nós da K2L"
+              "alt": "Cards de missão, visão e valores da página Sobre nós da K2L",
+              "imagemCelular": "../../assets/cases/k2l/05-sobre-nos-celular.webp"
             }
           ],
           "legenda": "Home no celular, com menu aberto e header ao rolar, e os cards de missão, visão e valores da página Sobre nós."
@@ -116,11 +121,13 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/10-sobre-nos-pagina.webp",
-              "alt": "Página Sobre nós da K2L em duas partes de rolagem: trajetória e cultura, depois missão, visão, valores, chamada para contato e rodapé"
+              "alt": "Página Sobre nós da K2L em duas partes de rolagem: trajetória e cultura, depois missão, visão, valores, chamada para contato e rodapé",
+              "imagemCelular": "../../assets/cases/k2l/10-sobre-nos-pagina-celular.webp"
             },
             {
               "imagem": "../../assets/cases/k2l/07-blog.webp",
-              "alt": "Página do blog da K2L, com o convite para receber conteúdo, e um artigo aberto com título, foto e texto"
+              "alt": "Página do blog da K2L, com o convite para receber conteúdo, e um artigo aberto com título, foto e texto",
+              "imagemCelular": "../../assets/cases/k2l/07-blog-celular.webp"
             }
           ],
           "legenda": "Sobre nós conta a trajetória da empresa. O blog ficou pronto para receber conteúdo."
@@ -132,11 +139,13 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/08-404.webp",
-              "alt": "Página 404 da K2L, com o título Página não encontrada, mas sua jornada continua!"
+              "alt": "Página 404 da K2L, com o título Página não encontrada, mas sua jornada continua!",
+              "imagemCelular": "../../assets/cases/k2l/08-404-celular.webp"
             },
             {
               "imagem": "../../assets/cases/k2l/09-programa-mobile.webp",
-              "alt": "Página do Programa K2L no celular, em três trechos de rolagem"
+              "alt": "Página do Programa K2L no celular, em três trechos de rolagem",
+              "imagemCelular": "../../assets/cases/k2l/09-programa-mobile-celular.webp"
             }
           ],
           "legenda": "A página de erro segue a identidade da marca, e o Programa K2L também foi pensado para o celular."
@@ -148,7 +157,8 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/11-home-mobile.webp",
-              "alt": "Home da K2L no celular, em quatro trechos de rolagem, do topo ao rodapé"
+              "alt": "Home da K2L no celular, em quatro trechos de rolagem, do topo ao rodapé",
+              "imagemCelular": "../../assets/cases/k2l/11-home-mobile-celular.webp"
             }
           ],
           "legenda": "A Home inteira no celular, na mesma ordem do desktop."
@@ -166,7 +176,8 @@
             "13 componentes",
             "6 grupos de tokens"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/k2l/06-sistema-celular.webp"
         }
       },
       {
