@@ -76,6 +76,7 @@ const cases = (en: boolean) =>
           defaultValue: 'claro',
         }),
         capa: imagemCase('Capa', 'Sem capa o case não aparece na home. WebP 16:9, de preferência a cena gerada no Gemini.'),
+        capaCelular: imagemCase('Capa no celular (opcional)', 'Versão vertical para o topo da página no celular, em 3:4 ou mais alta (1500 x 2000), sem item cortado. Vazio usa a capa recortada em 3:4.'),
         logo: fields.image({
           label: 'Logo do cliente (SVG)',
           description: 'Aparece em branco por cima da capa. SVG de uma cor, com fundo transparente. Vazio: aparece o nome do cliente.',

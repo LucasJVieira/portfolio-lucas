@@ -6,6 +6,7 @@
   "formato": "sistema",
   "fundo": "claro",
   "capa": "../../assets/cases/sebrae/capa.jpg",
+  "capaCelular": "../../assets/cases/sebrae/capa-celular.jpg",
   "logo": "../../assets/cases/sebrae/logo.svg",
   "capaAlt": "Capa do case Sebrae: Celular com o app e notebook com website do Sebrae",
   "site": "https://sebrae.com.br",
@@ -70,10 +71,10 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Componentes que garantem o padrão em qualquer página",
-          "texto": "Com temas fechados, regras simples de uso e tokens do Céu, o editor de cada estado monta a página sozinho, sem perder contraste nem consistência.",
+          "texto": "O Hero Takeover foi feito para escalar: número de caracteres definido, contraste garantido em cada tema e elementos opcionais. O mesmo componente atende a vários casos e estados do portal sem perder a semântica.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemCelular.webp",
-          "alt": "Hero Takeover do portal: o tema institucional em primeiro plano, com texto de exemplo e a barra de atalhos, e os temas escuro e neutro empilhados atrás",
+          "alt": "Hero Takeover do portal em três aplicações, em desktop e em celular: Semana do MEI no tema institucional, Black Friday no escuro e Feira do Empreendedor no neutro, cada uma com título, chamadas e elementos opcionais diferentes",
           "etiquetas": [
             "Componentes",
             "Regras de uso",
@@ -123,7 +124,8 @@
         "value": {
           "alt": "Folha com componentes da biblioteca nova: busca, campo de texto, seleção, área de texto, alerta, cartão de escolha, abas, alternador, ações do rodapé, caixa de seleção, opção, interruptor, chips, etiquetas, avatar, ícones e progresso",
           "legenda": "Cada componente recebeu um destino, e os que tinham a mesma função foram unificados.",
-          "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp"
+          "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp",
+          "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/6/value/imagemCelular.webp"
         }
       },
       {

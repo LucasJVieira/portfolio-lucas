@@ -62,8 +62,8 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Components that keep the standard on any page",
-          "texto": "With closed themes, simple usage rules and Céu tokens, editors in each state build their pages on their own, without losing contrast or consistency.",
-          "alt": "Portal Hero Takeover: the institutional theme in front, with example copy and the shortcut bar, and the dark and neutral themes stacked behind it",
+          "texto": "The Hero Takeover was built to scale: a defined character count, contrast guaranteed in every theme and optional elements. The same component serves many use cases and portal states without losing its semantics.",
+          "alt": "Portal Hero Takeover in three uses, on desktop and mobile: MEI Week in the institutional theme, Black Friday in the dark theme and Entrepreneur Fair in the neutral theme, each with different headline, calls to action and optional elements",
           "etiquetas": [
             "Components",
             "Usage rules",
