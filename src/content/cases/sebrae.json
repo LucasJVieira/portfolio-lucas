@@ -11,6 +11,7 @@
   "capaAlt": "Capa do case Sebrae: Celular com o app e notebook com website do Sebrae",
   "site": "https://sebrae.com.br",
   "publicada": true,
+  "protegida": true,
   "pagina": {
     "descricao": "Case Sebrae: componentes do portal e o design system novo do app, do catálogo de 109 componentes ao handoff.",
     "titulo": {

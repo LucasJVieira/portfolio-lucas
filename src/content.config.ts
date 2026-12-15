@@ -23,6 +23,7 @@ const cases = defineCollection({
       capaFoco: z.number().int().min(0).max(100).default(50),
       site: texto,
       publicada: z.boolean().default(false),
+      protegida: z.boolean().default(false),
       pagina: z.object({
         descricao: texto,
         titulo: duasPartes,

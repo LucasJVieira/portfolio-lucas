@@ -93,6 +93,11 @@ const cases = (en: boolean) =>
           description: 'Ligado: o card vira link para a página do case. Desligado: o card aparece sem link.',
           defaultValue: false,
         }),
+        protegida: fields.checkbox({
+          label: 'Case protegido por senha',
+          description: 'Ligado: quem clicar no card vê um pedido de senha (com atalho para pedir acesso pelo WhatsApp) e a página só abre com a senha. A senha é a variável CASE_SENHA na Vercel, ver docs/painel.md.',
+          defaultValue: false,
+        }),
       }),
       pagina: fields.object(
         {

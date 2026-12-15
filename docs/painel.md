@@ -65,3 +65,11 @@ Alternativa automática: no computador, rode `PUBLIC_KEYSTATIC_STORAGE=github np
 - Capas e pranchas: WebP ou JPG em 16:9, de preferência 2400 x 1350, exportadas do Figma.
 - O painel guarda cada imagem em `src/assets/cases/<case>/` e o Astro gera as versões otimizadas no build.
 - Sempre preencha a descrição da imagem (acessibilidade).
+
+## Case com senha
+
+- No case, ligue **Case protegido por senha** (hoje só o Sebrae). O card ganha um cadeado e o clique abre o pedido de senha, com o botão de pedir acesso pelo WhatsApp (número e mensagem: o do bloco Contato da Home).
+- A senha é a variável **`CASE_SENHA`** na Vercel (Settings > Environment Variables, Production). Para trocar: mude o valor e faça **Redeploy**. Quem já tinha a senha antiga precisa da nova.
+- Como funciona: no build, `scripts/proteger-cases.mjs` cifra a página do case (AES-GCM, chave derivada da senha). Sem a senha, o texto do case não está no ar; o navegador só decifra com a senha certa e lembra dela neste aparelho.
+- Sem `CASE_SENHA` definida, o case fica trancado para todos (nunca aberto). Para testar local: `CASE_SENHA=minha-senha npm run build`.
+- As imagens do case continuam em endereços públicos, mas com nome em hash que só aparece dentro da página cifrada. Não use este recurso para sigilo contratual forte.
