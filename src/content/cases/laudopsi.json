@@ -1,12 +1,13 @@
 {
   "cliente": "LaudoPsi",
   "periodo": "2025 a 2026",
-  "titulo": "Consultoria de UX num SaaS de laudos com IA",
+  "titulo": "Consultoria de UX em um SaaS de laudos com IA",
   "tag": "Consultoria de UX · SaaS",
   "formato": "narrativa",
-  "logo": "../../assets/cases/laudopsi/logo.svg",
+  "fundo": "claro",
   "capa": "../../assets/cases/laudopsi/capa.webp",
-  "capaCelular": "../../assets/cases/laudopsi/capa-celular.webp",
+  "capaCelular": "../../assets/cases/laudopsi/capaCelular.webp",
+  "logo": "../../assets/cases/laudopsi/logo.svg",
   "capaAlt": "Computador de mesa em um consultório com a tela de criação de laudo do LaudoPsi aberta",
   "site": "https://laudopsi.com",
   "publicada": true,
@@ -20,11 +21,7 @@
     "escopo": [
       "Consultoria de UX",
       "Arquitetura de páginas",
-      "Consistência visual",
-      "Onboarding",
-      "Planos e cobrança",
-      "Análise competitiva",
-      "Estratégia de produto"
+      "Consistência visual"
     ],
     "ficha": [
       {
@@ -83,14 +80,14 @@
           "rotulo": "Editor",
           "titulo": "Seções à esquerda, documento ao centro",
           "texto": "O laudo é montado seção por seção, da capa às Recomendações, com o documento atualizado ao lado. Cada seção mostra se está a fazer ou concluída, e Concluir laudo só é liberado quando todas estão prontas.",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagem.webp",
+          "alt": "Tela Novo Laudo com capa e oito seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita",
           "etiquetas": [
             "Status por seção",
             "Preview em tempo real",
             "Templates"
           ],
-          "lado": "direita",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagem.webp",
-          "alt": "Tela Novo Laudo com capa e oito seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita"
+          "lado": "direita"
         }
       },
       {
@@ -146,13 +143,13 @@
           "rotulo": "Paciente",
           "titulo": "Paciente adicionado sem sair do laudo",
           "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos: enviar um link para o próprio paciente preencher o cadastro ou inserir os dados manualmente.",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
+          "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente",
           "etiquetas": [
             "Link de formulário",
             "Cadastro manual"
           ],
-          "lado": "direita",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
-          "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente"
+          "lado": "direita"
         }
       },
       {
@@ -169,13 +166,13 @@
           "rotulo": "Planos",
           "titulo": "Assinatura e planos num só lugar",
           "texto": "Revisamos as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
+          "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
+          "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos",
           "etiquetas": [
             "3 planos",
             "14 dias grátis"
           ],
-          "lado": "esquerda",
-          "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
-          "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos"
+          "lado": "esquerda"
         }
       },
       {
