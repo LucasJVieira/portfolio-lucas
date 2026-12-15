@@ -9,7 +9,7 @@
   "capaCelular": "../../assets/cases/laudopsi/capa-celular.webp",
   "capaAlt": "Computador de mesa em um consultório com a tela de criação de laudo do LaudoPsi aberta",
   "site": "https://laudopsi.com",
-  "publicada": false,
+  "publicada": true,
   "pagina": {
     "descricao": "Case LaudoPsi: consultoria de UX num SaaS B2B para psicólogos escreverem laudos com IA, feita com o stakeholder dentro do Base44, de 2025 a 2026.",
     "titulo": {
@@ -30,10 +30,6 @@
       {
         "rotulo": "Ano",
         "valor": "2025 a 2026"
-      },
-      {
-        "rotulo": "Cliente",
-        "valor": "[confirmar com o Lucas: pode citar o nome?]"
       },
       {
         "rotulo": "Indústria",
@@ -188,9 +184,9 @@
           "rotulo": "Direção de produto",
           "titulo": {
             "forte": "Do laudo ao consultório inteiro,",
-            "suave": "uma direção discutida com o cliente."
+            "suave": "hoje no ar com usuários ativos."
           },
-          "texto": "Discutimos ampliar o produto, hoje centrado no laudo, para um back office neuropsicológico completo, com painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, para aumentar a retenção. Também conduzi a análise competitiva e o discovery da página de vendas. [confirmar com o Lucas: o que já entrou no produto e métricas de uso]",
+          "texto": "Com o cliente, conduzi a ampliação do produto, antes centrado no laudo, para um back office neuropsicológico completo, com painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, pensando em retenção. Também fiz a análise competitiva e o discovery da página de vendas, e tudo isso entrou no produto, que está no ar com usuários ativos.",
           "metrica": {}
         }
       }
