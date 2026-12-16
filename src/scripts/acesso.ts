@@ -8,8 +8,6 @@ if (dlg) iniciar(dlg);
 
 function iniciar(dlg: HTMLDialogElement) {
   const casos: Caso[] = JSON.parse(dlg.dataset.casos || '[]');
-  // ?lab=a|b|c troca a versão da animação de desbloqueio (a escolhida fica, as outras saem).
-  dlg.dataset.lab = ['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('lab') || '') ? new URLSearchParams(location.search).get('lab')! : 'a';
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const espera = (ms: number) => new Promise((r) => setTimeout(r, reduz ? Math.min(ms, 120) : ms));
   const form = dlg.querySelector<HTMLFormElement>('form')!;
