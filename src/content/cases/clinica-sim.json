@@ -16,7 +16,7 @@
       "forte": "Clínica SiM.",
       "suave": "Saúde a preço justo no Nordeste"
     },
-    "intro": "Uma rede de clínicas populares que já atendeu mais de 2 milhões de pacientes e tem mais de 250 mil assinantes no SiM+. Em 2023 desenhei o site inteiro: 17 páginas em desktop e mobile, do sitemap ao handoff, com busca por especialidade, exame ou sintoma.",
+    "intro": "Nem todo paciente sabe o nome da especialidade de que precisa. A Clínica SiM, rede popular com mais de 2 milhões de pacientes atendidos e mais de 250 mil assinantes no SiM+, precisava de um site com busca por especialidade, exame ou sintoma. Em 2023 desenhei as 17 páginas, em desktop e mobile, do sitemap ao handoff.",
     "escopo": [
       "Sitemap",
       "Web design",
@@ -69,7 +69,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "A busca vem antes de tudo",
-          "texto": "O topo da Home é dedicado à tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e comparar o preço normal com o preço SiM+ antes de agendar.",
+          "texto": "O topo da Home serve à tarefa principal. A pessoa busca por especialidade, exame ou sintoma, escolhe a unidade e compara o preço normal com o preço SiM+ antes de agendar.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem.webp",
           "alt": "Topo da Home da Clínica SiM em um notebook, com a busca por especialidade e o preço com a assinatura SiM+",
           "etiquetas": [
@@ -143,7 +143,7 @@
         "value": {
           "rotulo": "Empresas",
           "titulo": "Uma página para quem contrata para o time",
-          "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
+          "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados do fluxo de quem agenda para si.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem.webp",
           "alt": "Página Para empresas da Clínica SiM: o título com o argumento para empresas e o formulário de contato em duas etapas",
           "etiquetas": [

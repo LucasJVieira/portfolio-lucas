@@ -17,7 +17,7 @@
       "forte": "LaudoPsi.",
       "suave": "Laudos com IA para psicólogos"
     },
-    "intro": "O LaudoPsi é um SaaS para psicólogos produzirem laudos, pareceres e prontuários com apoio de IA. Como consultor de UX, trabalhei com o stakeholder direto no Base44, onde o produto era construído, até o cliente exportar o produto e seguir no código.",
+    "intro": "Um laudo psicológico leva horas para ser escrito. O LaudoPsi é um SaaS que apoia psicólogos com IA em laudos, pareceres e prontuários. Fui consultor de UX direto com o stakeholder, dentro do Base44, até o cliente exportar o produto e seguir no código.",
     "escopo": [
       "Consultoria de UX",
       "Arquitetura de páginas",
@@ -50,7 +50,7 @@
             "forte": "Um laudo leva horas para ser escrito",
             "suave": "e tem peso clínico e legal."
           },
-          "texto": "O LaudoPsi promete reduzir esse tempo para minutos, com estrutura guiada, templates, IA especializada por seção e preview em tempo real. Por isso, o produto precisava transmitir confiança desde o cadastro, com CRP validado e adequação à LGPD, e manter páginas e fluxos coerentes enquanto crescia.",
+          "texto": "O LaudoPsi promete reduzir esse tempo para minutos, com estrutura guiada, templates, IA especializada por seção e preview em tempo real. O produto precisava transmitir confiança desde o cadastro, com CRP validado e adequação à LGPD. Também precisava manter páginas e fluxos coerentes enquanto crescia.",
           "metrica": {}
         }
       },
@@ -70,7 +70,7 @@
             "forte": "Consultoria de UX dentro do Base44,",
             "suave": "onde o produto era construído."
           },
-          "texto": "Trabalhei 100% junto ao stakeholder no próprio Base44, sem etapa de telas no Figma nem handoff. A partir da análise do produto, dei feedbacks de consistência visual e propus uma arquitetura de páginas para padronizar os fluxos, o que permitiu validar cada ajuste na interface real. Depois, o cliente exportou o produto e seguiu no código.",
+          "texto": "Trabalhei 100% junto ao stakeholder, no próprio Base44, sem telas no Figma nem handoff. Analisei o produto, dei feedbacks de consistência visual e propus uma arquitetura de páginas para padronizar os fluxos. Assim cada ajuste foi validado na interface real. Depois o cliente exportou o produto e seguiu no código.",
           "metrica": {}
         }
       },
@@ -102,17 +102,17 @@
             {
               "rotulo": "IA",
               "titulo": "A IA redige, o psicólogo assina.",
-              "texto": "A IA escreve cada seção cruzando o que o profissional já registrou e entrega um rascunho para revisão, por isso a autoria clínica continua dele."
+              "texto": "A IA escreve cada seção a partir do que o profissional já registrou e entrega um rascunho. A autoria clínica continua com o psicólogo, que revisa e assina."
             },
             {
               "rotulo": "Entrada",
               "titulo": "Entrada híbrida, com tags e atalhos.",
-              "texto": "Como registrar o caso precisa ser rápido, tags e atalhos aceleram a entrada sem obrigar o psicólogo a escrever texto livre."
+              "texto": "Registrar o caso precisa ser rápido. Tags e atalhos aceleram a entrada sem obrigar o psicólogo a escrever texto livre."
             },
             {
               "rotulo": "Interface",
               "titulo": "Interface sóbria, orientada a painel.",
-              "texto": "Quem usa passa o dia escrevendo laudos, por isso a interface fica discreta e dá destaque ao status do trabalho."
+              "texto": "Quem usa passa o dia escrevendo laudos. A interface fica discreta e dá destaque ao status do trabalho."
             }
           ]
         }
@@ -133,7 +133,7 @@
             "forte": "Confiança desde o cadastro,",
             "suave": "com o CRP validado na entrada."
           },
-          "texto": "Revisamos o cadastro, com validação do CRP e escolha da especialidade, e o fluxo de autenticação, para reduzir o atrito na entrada sem abrir mão da segurança que o produto promete.",
+          "texto": "Revisei com o cliente o cadastro, com validação do CRP e escolha da especialidade, e o fluxo de autenticação. O objetivo era reduzir o atrito na entrada sem abrir mão da segurança que o produto promete.",
           "metrica": {}
         }
       },
@@ -142,7 +142,7 @@
         "value": {
           "rotulo": "Paciente",
           "titulo": "Paciente adicionado sem sair do laudo",
-          "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos: enviar um link para o próprio paciente preencher o cadastro ou inserir os dados manualmente.",
+          "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos. O psicólogo envia um link para o próprio paciente preencher o cadastro ou insere os dados manualmente.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
           "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente",
           "etiquetas": [
@@ -165,7 +165,7 @@
         "value": {
           "rotulo": "Planos",
           "titulo": "Assinatura e planos num só lugar",
-          "texto": "Revisamos as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
+          "texto": "Revisei as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
           "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos",
           "etiquetas": [
@@ -183,7 +183,7 @@
             "forte": "Do laudo ao consultório inteiro,",
             "suave": "hoje no ar com usuários ativos."
           },
-          "texto": "Com o cliente, conduzi a ampliação do produto, antes centrado no laudo, para um back office neuropsicológico completo, com painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, pensando em retenção. Também fiz a análise competitiva e o discovery da página de vendas, e tudo isso entrou no produto, que está no ar com usuários ativos.",
+          "texto": "Com o cliente, conduzi a ampliação do produto, antes centrado no laudo, para um back office neuropsicológico. Ele reúne painel de status dos casos, testes centralizados e gestão da rede de apoio do paciente, pensando em retenção. Também fiz a análise competitiva e o discovery da página de vendas. Tudo entrou no produto, que está no ar com usuários ativos.",
           "metrica": {}
         }
       }

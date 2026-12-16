@@ -18,7 +18,7 @@
       "forte": "Sebrae.",
       "suave": "O maior apoio aos pequenos negócios"
     },
-    "intro": "A instituição fez 58 milhões de atendimentos até outubro de 2025, entre um portal nacional e um app com 743 mil usuários ativos. Pela Publicis, desenhei componentes do portal sobre o Céu, o design system do Sebrae, e reconstruí a biblioteca do app: 109 componentes catalogados, uma biblioteca nova e 6 templates de tela.",
+    "intro": "O portal do Sebrae já usava o Céu, o design system da instituição, e o app seguia tokens próprios. Pela Publicis, desenhei componentes do portal e reconstruí a biblioteca do app: 109 componentes catalogados, uma biblioteca nova e 6 templates. A instituição fez 58 milhões de atendimentos até outubro de 2025 entre os dois, com 743 mil usuários ativos no app.",
     "escopo": [
       "Design system",
       "Componentes",
@@ -54,7 +54,7 @@
             "forte": "Um design system",
             "suave": "para dois produtos em ritmos diferentes."
           },
-          "texto": "O portal já consumia o Céu, o design system do Sebrae, enquanto o app tinha seguido por conta própria, com tokens e regras só dele. Entrei pela Publicis em abril de 2026 para atuar no portal e, em setembro, assumi também o app.",
+          "texto": "Entrei pela Publicis em abril de 2026 para atuar no portal e, em setembro, assumi também o app. Os dois andavam em ritmos diferentes. O portal recebia demandas pontuais sobre o Céu, e o app estava num redesenho já em andamento.",
           "metrica": {}
         }
       },
@@ -72,7 +72,7 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Componentes que garantem o padrão em qualquer página",
-          "texto": "O Hero Takeover foi feito para escalar: número de caracteres definido, contraste garantido em cada tema e elementos opcionais. O mesmo componente atende a vários casos e estados do portal sem perder a semântica.",
+          "texto": "Desenhei o Hero Takeover para escalar, com limite de caracteres, contraste garantido em cada tema e elementos opcionais. O mesmo componente atende vários casos e estados do portal sem perder a semântica.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemCelular.webp",
           "alt": "Hero Takeover do portal em três aplicações, em desktop e em celular: Semana do MEI no tema institucional, Black Friday no escuro e Feira do Empreendedor no neutro, cada uma com título, chamadas e elementos opcionais diferentes",
@@ -113,7 +113,7 @@
             "forte": "Medir antes",
             "suave": "de redesenhar."
           },
-          "texto": "Cruzei o Figma com o código em produção, o Storybook e 195 telas gravadas. O resultado mostrou que o Figma representava o alvo, não o que estava no ar: na medição do dev, só 1,7% dos estilos do código recente usavam token.",
+          "texto": "Cruzei o Figma com o código em produção, o Storybook e 195 telas gravadas. O Figma mostrava o alvo, não o que estava no ar. Na medição do dev, só 1,7% dos estilos do código recente usavam token.",
           "metrica": {
             "numero": "109",
             "legenda": "componentes catalogados, cada um com um destino: atualizar, unificar, manter, descontinuar ou criar."
@@ -141,7 +141,7 @@
             {
               "rotulo": "Biblioteca",
               "titulo": "Uma biblioteca nova em vez de ajustes na antiga.",
-              "texto": "Assim, cada tela segue uma regra só, alinhada ao Céu desde o primeiro componente."
+              "texto": "Descartei ajustar a biblioteca antiga. Com uma nova, cada tela segue uma regra só, alinhada ao Céu desde o primeiro componente."
             },
             {
               "rotulo": "Tokens",
@@ -231,7 +231,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "Handoff que vira história de usuário",
-          "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, as jornadas vão em Markdown, no formato que o time já usa para escrever as histórias.",
+          "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, os fluxos vão em Markdown, no formato que o time já usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/12/value/imagemCelular.webp",
           "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
@@ -251,7 +251,7 @@
             "forte": "Deprecar aos poucos",
             "suave": "até a biblioteca antiga poder sair."
           },
-          "texto": "As duas bibliotecas convivem, como a IBM faz com o Carbon entre versões: a antiga só recebe manutenção, e tudo que é novo é criado na nova. A cada demanda, uma parte migra, até que a antiga possa ser retirada.",
+          "texto": "As duas bibliotecas convivem, como a IBM faz com o Carbon entre versões. A antiga só recebe manutenção e tudo que é novo é criado na nova. A cada demanda, uma parte migra, até a antiga poder sair.",
           "metrica": {}
         }
       }

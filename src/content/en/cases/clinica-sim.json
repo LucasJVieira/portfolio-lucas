@@ -10,7 +10,7 @@
       "forte": "Clínica SiM.",
       "suave": "Affordable care in Brazil's Northeast"
     },
-    "intro": "Clínica SiM is a network of affordable clinics that has served more than 2 million patients and has 250K+ members on its SiM+ plan. In 2023, I designed the entire website: 17 pages for desktop and mobile, from sitemap to handoff, with search by specialty, test or symptom.",
+    "intro": "Not every patient knows the name of the specialty they need. Clínica SiM, an affordable network with more than 2 million patients served and 250K+ members on SiM+, needed a website with search by specialty, test or symptom. In 2023, I designed all 17 pages for desktop and mobile, from sitemap to handoff.",
     "escopo": [
       "Sitemap",
       "Web design",
@@ -60,7 +60,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "Search comes first",
-          "texto": "The top of the homepage is devoted to the main task: search by specialty, test or symptom, pick a location and compare the regular price with the SiM+ price before booking.",
+          "texto": "The top of the homepage serves the main task. People search by specialty, test or symptom, pick a location and compare the regular price with the SiM+ price before booking.",
           "alt": "Top of the Clínica SiM homepage on a laptop, with search by specialty and the SiM+ member price",
           "etiquetas": [
             "Specialty",
@@ -122,7 +122,7 @@
         "value": {
           "rotulo": "For companies",
           "titulo": "A page for companies buying care for their teams",
-          "texto": "Besides patients, the network also serves companies. So the For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
+          "texto": "Besides patients, the network also serves companies. So the For companies page has its own pitch and call to action, separate from the flow of people booking for themselves.",
           "alt": "Clínica SiM For companies page: the headline with the pitch for employers and the two-step contact form",
           "etiquetas": [
             "B2B"
