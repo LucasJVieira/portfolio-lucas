@@ -3,14 +3,14 @@
   "periodo": "2024",
   "titulo": "A website for an artist management company",
   "tag": "Website",
-  "capaAlt": "Laptop and phone on a stage, both showing the K2L home page",
+  "capaAlt": "Laptop and phone on a stage, both showing the K2L homepage",
   "pagina": {
-    "descricao": "K2L case study: corporate website for an artist career management company, designed via Catency in 2024, with 9 pages, components and color tokens.",
+    "descricao": "K2L case study: a corporate website for an artist management company, designed through Catency in 2024, with 9 pages, components and color tokens.",
     "titulo": {
       "forte": "K2L.",
       "suave": "20+ years building artists' careers"
     },
-    "intro": "K2L has managed artists' careers for over 20 years, and its online presence was limited to Instagram. Through Catency, I designed the brand's first website: 9 pages, components and color tokens. The roster was planned for 8 artists and now displays about 47 with no layout changes.",
+    "intro": "K2L has been managing artists' careers for more than 20 years, yet its only online presence was Instagram. Through Catency, I designed the company's first website: 9 pages, components and color tokens. The roster was planned for 8 artists and now shows about 47 with no layout changes.",
     "escopo": [
       "Information architecture",
       "Web design",
@@ -44,24 +44,24 @@
             "forte": "Over 20 years in the business",
             "suave": "and no website of its own."
           },
-          "texto": "In 2024, K2L was launching a career management program and needed a website to present the company and attract artists. Until then, its online presence was limited to Instagram and standalone course pages.",
+          "texto": "In 2024, K2L was launching a career management program and needed a website to introduce the company and attract artists. Until then, its online presence was limited to Instagram and standalone course pages.",
           "metrica": {}
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Success stories section of the K2L home page, with two-tone artist cards",
-          "legenda": "Artist showcase on the home page. The card was designed so the list could grow without changing the layout."
+          "alt": "Success stories section of the K2L homepage, with two-tone artist cards",
+          "legenda": "The artist showcase on the homepage. The card was designed so the list could grow without changing the layout."
         }
       },
       {
         "discriminant": "feature",
         "value": {
           "rotulo": "Home",
-          "titulo": "The home page tells the story in order",
-          "texto": "Proof in numbers, a showcase of success stories, a three-step method and services lead to a single invitation to talk, so visitors quickly understand who they are dealing with.",
-          "alt": "Method section of the K2L home page, with the cards Discover the potential and Design the plan and strategy",
+          "titulo": "A homepage that tells the story in order",
+          "texto": "Numbers as proof, a showcase of success stories, a three-step method and services all lead to a single invitation to talk, so visitors quickly understand who they're dealing with.",
+          "alt": "Method section of the K2L homepage, with the cards Discover the potential and Design the plan and strategy",
           "etiquetas": [
             "Numbers",
             "Method",
@@ -73,8 +73,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "K2L Program",
-          "titulo": "Career management got its own page",
-          "texto": "The K2L Program page opens with the promise, shows five areas where the company supports the artist and ends with the program's step by step.",
+          "titulo": "Career management gets its own page",
+          "texto": "The K2L Program page opens with the promise, shows the five areas where the company supports artists and ends with how the program works, step by step.",
           "alt": "K2L Program page, with the heading What we do for your growth and two service cards",
           "etiquetas": [
             "5 areas",
@@ -87,13 +87,13 @@
         "value": {
           "imagens": [
             {
-              "alt": "Three K2L home screens on a phone: top, open menu and header while scrolling"
+              "alt": "Three K2L homepage screens on a phone: top, open menu and header on scroll"
             },
             {
               "alt": "Mission, vision and values cards on the K2L About us page"
             }
           ],
-          "legenda": "The home page on mobile, with the open menu and the header while scrolling, plus the mission, vision and values cards from About us."
+          "legenda": "The homepage on mobile, with the menu open and the header on scroll, plus the mission, vision and values cards from About us."
         }
       },
       {
@@ -107,7 +107,7 @@
               "alt": "K2L blog page, with the invitation to receive content, and an open article with title, photo and text"
             }
           ],
-          "legenda": "About us tells the company's story. The blog is ready for content."
+          "legenda": "About us tells the company's story, and the blog is ready for content."
         }
       },
       {
@@ -121,7 +121,7 @@
               "alt": "K2L Program page on a phone, in three scroll sections"
             }
           ],
-          "legenda": "The error page follows the brand identity, and the K2L Program was designed for mobile too."
+          "legenda": "Even the error page stays on brand, and the K2L Program page was designed for mobile too."
         }
       },
       {
@@ -129,18 +129,18 @@
         "value": {
           "imagens": [
             {
-              "alt": "K2L home page on a phone, in four scroll sections, from top to footer"
+              "alt": "K2L homepage on a phone, in four scroll sections, from top to footer"
             }
           ],
-          "legenda": "The full home page on mobile, in the same order as desktop."
+          "legenda": "The full homepage on mobile, in the same order as desktop."
         }
       },
       {
         "discriminant": "feature",
         "value": {
           "rotulo": "System",
-          "titulo": "Colors as tokens, repeated pieces as components",
-          "texto": "The brand palette was organized into semantic tokens for content, background and border. Whatever repeats across pages became a component with variants, so developers could build without guessing.",
+          "titulo": "Colors as tokens, repeated patterns as components",
+          "texto": "I organized the brand palette into semantic tokens for content, background and border. Anything that repeats across pages became a component with variants, so developers could build without guessing.",
           "alt": "K2L color tokens and the artist card in default and hover states",
           "etiquetas": [
             "13 components",
@@ -156,10 +156,10 @@
             "forte": "Live at k2l.com.br,",
             "suave": "with the structure shipped as designed."
           },
-          "texto": "The dev team built the site from Figma, and the artist showcase, planned for 8 names, now displays about 47 with no layout changes.",
+          "texto": "The dev team built the site from Figma, and the artist showcase, planned for 8 names, now shows about 47 with no layout changes.",
           "metrica": {
             "numero": "9 pages",
-            "legenda": "on desktop, the main ones on mobile too, from kickoff in September 2024 to the final revisions in early 2025."
+            "legenda": "on desktop, with the main ones on mobile too, from kickoff in September 2024 to final revisions in early 2025."
           }
         }
       }

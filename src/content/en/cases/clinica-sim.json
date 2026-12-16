@@ -1,16 +1,16 @@
 {
   "cliente": "Clínica SiM",
   "periodo": "2023",
-  "titulo": "A full website for a network of clinics",
+  "titulo": "A complete website for a network of clinics",
   "tag": "Website",
-  "capaAlt": "Laptop and phone on a light desk, both showing the Clínica SiM home page",
+  "capaAlt": "Laptop and phone on a light desk, both showing the Clínica SiM homepage",
   "pagina": {
-    "descricao": "Clínica SiM case study: website for a network of clinics, from sitemap to handoff, with search by specialty, exam or symptom and the SiM+ membership.",
+    "descricao": "Clínica SiM case study: a website for a network of clinics, from sitemap to handoff, with search by specialty, test or symptom and the SiM+ membership.",
     "titulo": {
       "forte": "Clínica SiM.",
       "suave": "Affordable care in Brazil's Northeast"
     },
-    "intro": "A network of affordable clinics that has served over 2 million patients, with 250K+ members on its SiM+ plan. In 2023 I designed the whole website: 17 pages on desktop and mobile, from sitemap to handoff, with search by specialty, exam or symptom.",
+    "intro": "Clínica SiM is a network of affordable clinics that has served more than 2 million patients and has 250K+ members on its SiM+ plan. In 2023, I designed the entire website: 17 pages for desktop and mobile, from sitemap to handoff, with search by specialty, test or symptom.",
     "escopo": [
       "Sitemap",
       "Web design",
@@ -33,7 +33,7 @@
       },
       {
         "rotulo": "Role",
-        "valor": "UX/UI Designer, end to end"
+        "valor": "End-to-end UX/UI Designer"
       }
     ],
     "secoes": [
@@ -43,15 +43,15 @@
           "rotulo": "Challenge",
           "titulo": {
             "forte": "Affordable care only works",
-            "suave": "if people find what they need."
+            "suave": "if people can find what they need."
           },
-          "texto": "The network offers low-cost consultations and exams, plus a membership, SiM+, that lowers the price even further. The site had to take each person from question to booking and show the membership's value without pushing the sale."
+          "texto": "The network offers low-cost appointments and tests, plus SiM+, a membership that brings prices down even further. The site had to guide each person from question to booking and show the membership's value without a hard sell."
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Clínica SiM sitemap: the Home links search, specialties, locations, exams, symptoms, doctors, blog and SiM+",
+          "alt": "Clínica SiM sitemap: the homepage links to search, specialties, locations, tests, symptoms, doctors, blog and SiM+",
           "legenda": "17 pages in the sitemap, each designed for desktop and mobile."
         }
       },
@@ -60,11 +60,11 @@
         "value": {
           "rotulo": "Home",
           "titulo": "Search comes first",
-          "texto": "The top of the Home is dedicated to the main task: searching by specialty, exam or symptom, choosing a location and comparing the regular price with the SiM+ price before booking.",
-          "alt": "Top of the Clínica SiM Home on a laptop, with search by specialty and the price with the SiM+ membership",
+          "texto": "The top of the homepage is devoted to the main task: search by specialty, test or symptom, pick a location and compare the regular price with the SiM+ price before booking.",
+          "alt": "Top of the Clínica SiM homepage on a laptop, with search by specialty and the SiM+ member price",
           "etiquetas": [
             "Specialty",
-            "Exam",
+            "Test",
             "Symptom"
           ]
         }
@@ -72,20 +72,20 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Full Home on desktop with the specialties menu open",
-          "legenda": "From top to footer, the Home repeats the same invitation: find care and book."
+          "alt": "Full homepage on desktop with the specialties menu open",
+          "legenda": "From header to footer, the homepage keeps making the same offer: find care and book it."
         }
       },
       {
         "discriminant": "feature",
         "value": {
           "rotulo": "Search",
-          "titulo": "Specialty, exam or symptom",
-          "texto": "Not everyone knows the name of the specialty they need, so search has three entry points. Each one leads to a page with the same list and filter model.",
-          "alt": "Clínica SiM specialties, exams and locations pages side by side",
+          "titulo": "Specialty, test or symptom",
+          "texto": "Not everyone knows the name of the specialty they need, so search has three entry points. Each one leads to a page with the same list-and-filter pattern.",
+          "alt": "Clínica SiM specialties, tests and locations pages side by side",
           "etiquetas": [
             "Specialties",
-            "Exams",
+            "Tests",
             "Symptoms"
           ]
         }
@@ -94,9 +94,9 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Catalog",
-          "titulo": "Packages and doctors in the same structure",
-          "texto": "Exam packages and doctors follow the same list and detail structure, which brings together what people need to decide before booking. Anyone who learns one page already knows how to use the others.",
-          "alt": "Clínica SiM packages page and the detail of the STD Check Up package",
+          "titulo": "Packages and doctors share one structure",
+          "texto": "Test packages and doctors follow the same list-and-detail structure, which brings together what people need to decide before booking. Learn one page and you know how to use the rest.",
+          "alt": "Clínica SiM packages page and the detail page for the STD Check Up package",
           "etiquetas": [
             "Packages",
             "Doctors",
@@ -108,8 +108,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "SiM+",
-          "titulo": "The membership explains its value before asking for sign-up",
-          "texto": "The SiM+ page presents the plan's benefits before the two calls to subscribe, and the membership line got its own color so it is recognized across the site.",
+          "titulo": "The membership shows its value before asking you to join",
+          "texto": "The SiM+ page lays out the plan's benefits before its two calls to sign up, and the membership got its own color so it's recognizable across the site.",
           "alt": "SiM+ page on a laptop and a phone",
           "etiquetas": [
             "Benefits",
@@ -120,10 +120,10 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Companies",
-          "titulo": "A page for those hiring for their team",
-          "texto": "Besides patients, the network serves companies. That is why the For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
-          "alt": "Clínica SiM For companies page: the headline with the pitch for companies and the two-step contact form",
+          "rotulo": "For companies",
+          "titulo": "A page for companies buying care for their teams",
+          "texto": "Besides patients, the network also serves companies. So the For companies page has its own pitch and call to action, separate from the journey of people booking for themselves.",
+          "alt": "Clínica SiM For companies page: the headline with the pitch for employers and the two-step contact form",
           "etiquetas": [
             "B2B"
           ]
@@ -148,7 +148,7 @@
               "alt": "Clínica SiM membership cancellation page, with the steps, the deadline and the button to request cancellation"
             }
           ],
-          "legenda": "Membership cancellation was designed too: leaving is as clear as joining."
+          "legenda": "I designed the cancellation page too, so leaving is as clear as joining."
         }
       },
       {
@@ -156,10 +156,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "Clínica SiM Home on a phone"
+              "alt": "Clínica SiM homepage on a phone"
             },
             {
-              "alt": "Menu open and top of the Clínica SiM Home on two phones"
+              "alt": "Menu open and top of the Clínica SiM homepage on two phones"
             },
             {
               "alt": "Clínica SiM packages list on a phone, single column, with the Learn more and Request a quote buttons"
@@ -173,7 +173,7 @@
         "value": {
           "rotulo": "System",
           "titulo": "Color tokens and documented components",
-          "texto": "I defined color tokens for the brand and the membership line, and documented components with states and properties for the development team.",
+          "texto": "I defined color tokens for the brand and the membership line, and documented components with states and properties for the dev team.",
           "alt": "Brand and SiM+ color scales and the button component with its states",
           "etiquetas": [
             "Tokens",
