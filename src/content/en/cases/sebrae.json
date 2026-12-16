@@ -10,7 +10,7 @@
       "forte": "Sebrae.",
       "suave": "Brazil's largest small-business agency"
     },
-    "intro": "Sebrae's portal already ran on Céu, the institution's design system, while the app used its own tokens. At Publicis, I designed portal components and rebuilt the app's library: 109 components cataloged, a new library and 6 templates. Sebrae logged 58 million service interactions by October 2025 across the two, with 743K active users on the app.",
+    "intro": "Sebrae had logged 58 million service interactions by October 2025, across a national portal and an app with 743K active users. At Publicis, I designed portal components on top of Céu, Sebrae's design system, and rebuilt the app's library: 109 components cataloged, a new library and 6 screen templates.",
     "escopo": [
       "Design system",
       "Components",

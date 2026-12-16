@@ -26,7 +26,7 @@
       "forte": "Design your engineers can ship.",
       "suave": "And your product can sustain after launch."
     },
-    "texto": "In a product without a system, every new page makes up its own rules. I start with the business problem and the people using the product, because that decides what each screen has to solve. Then I set up tokens and components.\n\nI started out as a developer, so I design what the team can build and document how to build it. I use AI agents to audit Figma files and prototype in real code. That leaves room for more rounds of solutions on the same timeline."
+    "texto": "I start with the business problem and the people using the product, because that decides what each screen has to solve. Then I set up tokens and components, so the product grows by one set of rules.\n\nI started out as a developer, so I design what the team can build and document how to build it. I use AI agents to audit Figma files and prototype in real code. That leaves room for more rounds of solutions on the same timeline."
   },
   "depoimentos": {
     "rotulo": "From people I've worked with",
