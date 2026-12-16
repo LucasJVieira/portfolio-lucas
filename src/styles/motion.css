@@ -1,6 +1,6 @@
 /* Sistema de motion do portfólio. Mesma regra do site da Panduca (ADR 0015 de lá): algo só se move quando entra
-   na tela, quando a pessoa rola ou quando muda de estado. Sem bounce, sem loop infinito, só transform, opacity,
-   filter e clip-path. Com movimento reduzido, nada desliza: só aparece.
+   na tela, quando a pessoa rola ou quando muda de estado. Sem bounce, sem loop infinito (única exceção, a pedido
+   do Lucas: a carta dos hábitos flutua enquanto o cursor está nela), só transform, opacity, filter e clip-path. Com movimento reduzido, nada desliza: só aparece.
    Todo tempo e toda curva do site saem destes tokens. */
 :root {
   --dur-fast: 150ms;      /* cor, opacidade de hover */
@@ -9,6 +9,7 @@
   --dur-hero: 720ms;      /* entrada do hero e do menu */
   --dur-draw: 1280ms;     /* linhas desenhando */
   --dur-capa: 700ms;      /* zoom e desfoque da capa no hover */
+  --dur-vira: 640ms;      /* carta virando */
   --ease-standard: cubic-bezier(.2, 0, 0, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-in: cubic-bezier(.4, 0, 1, 1);
@@ -36,6 +37,62 @@
     transition-delay: calc(var(--ordem, 0) * var(--stagger));
   }
   .entradas [data-entra].sem-entrada { transition: none; }
+}
+
+/* ---------- Cartas dos hábitos (src/components/Como.astro, src/scripts/cartas.ts) ----------
+   Parada, a carta fica imóvel e sem sombra. No hover, .hb-in vira, sobe, ganha sombra e passa a flutuar.
+   As duas faces ocupam a mesma célula, então a carta tem a altura da maior.
+   No toque não há hover: o toque vira a carta (.virada) e, ao entrar na tela, ela dá uma espiada para avisar. */
+.hb { position: relative; border-radius: 12px; outline-offset: 4px; -webkit-tap-highlight-color: transparent; }
+.hb-in {
+  display: grid;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) translateY(0) rotateY(0deg);
+  box-shadow: 0 24px 48px -16px rgba(14, 14, 14, 0), 0 4px 12px rgba(14, 14, 14, 0);
+  transition: transform var(--dur-vira) var(--ease-out), box-shadow var(--dur-base) var(--ease-standard);
+}
+.hb-f { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.hb-f.ia { transform: rotateY(180deg); }
+.hb.virada .hb-in, .hb:focus-visible .hb-in { transform: perspective(1200px) translateY(-10px) rotateY(180deg); }
+.hb.virada .hb-in, .hb:focus-visible .hb-in { box-shadow: 0 24px 48px -16px rgba(14, 14, 14, .22), 0 4px 12px rgba(14, 14, 14, .06); }
+@media (hover: hover) {
+  .hb:hover { z-index: 3; }
+  .hb:hover .hb-in {
+    transform: perspective(1200px) translateY(-10px) rotateY(180deg);
+    box-shadow: 0 24px 48px -16px rgba(14, 14, 14, .22), 0 4px 12px rgba(14, 14, 14, .06);
+  }
+}
+@media (hover: none) { .hb { cursor: pointer; } }
+.hb:focus-visible { z-index: 3; }
+
+/* Parada, a carta não se mexe. A flutuação só existe com o cursor em cima (ou virada, no toque): --flutua vai de 0 a 1
+   em transição e multiplica a amplitude, então a carta entra e sai do balanço sem tranco. */
+@property --flutua { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes carta-flutua {
+  from { translate: 0 calc(var(--flutua) * 5px); rotate: calc(var(--flutua) * -.6deg); }
+  to { translate: 0 calc(var(--flutua) * -5px); rotate: calc(var(--flutua) * .6deg); }
+}
+@keyframes carta-espia {
+  0%, 100% { transform: perspective(1200px) rotateY(0deg); }
+  45% { transform: perspective(1200px) translateY(-6px) rotateY(32deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hb-in {
+    --flutua: 0;
+    transition: transform var(--dur-vira) var(--ease-out), box-shadow var(--dur-base) var(--ease-standard), --flutua var(--dur-vira) var(--ease-standard);
+    animation: carta-flutua 1.9s ease-in-out -0.95s infinite alternate;
+  }
+  .hb.virada .hb-in, .hb:focus-visible .hb-in { --flutua: 1; }
+  @media (hover: hover) { .hb:hover .hb-in { --flutua: 1; } }
+  @media (hover: none) {
+    .entradas .hb.entrou:not(.sem-entrada):not(.virada):not(.ja-virou) .hb-in {
+      animation: carta-espia 900ms var(--ease-standard) calc(var(--ordem, 0) * 160ms + 500ms) 1 backwards, carta-flutua 1.9s ease-in-out -0.95s infinite alternate;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-in { transition: none; }
 }
 
 /* ---------- Projetos empilhando: baralho (escolha do Lucas, versão B) ----------
