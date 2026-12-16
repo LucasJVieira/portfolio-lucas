@@ -1,21 +1,21 @@
 {
   "titulo": {
     "forte": "I turn ideas into digital products",
-    "suave": "that work for the business and in code."
+    "suave": "that work for business and hold up in code."
   },
-  "texto": "I design from the outcome the business needs. Over 6 years in insurtech, healthtech and fintech, I have built design systems and products that scale with consistency, and my experience as a developer makes every screen decision account for how it will be built.",
+  "texto": "I start every design from the outcome the business needs. Over six years in insurtech, healthtech and fintech, I've built design systems and products that scale consistently. And because I started out as a developer, every design decision I make accounts for how it will get built.",
   "fotos": [
     {
       "alt": "Lucas smiling in an outdoor selfie by a river"
     },
     {
-      "alt": "Lucas raising his arms at a lookout; in front, a woman smiles holding a little girl, with the city below."
+      "alt": "Lucas raising his arms at a scenic overlook; in front, a woman smiles holding a little girl, with the city below."
     },
     {
-      "alt": "Lucas in a suit smiles beside a woman, holding a little girl in a white dress, in a garden with cypresses and vines."
+      "alt": "Lucas, in a suit, smiles beside a woman while holding a little girl in a white dress, in a garden with cypresses and vines."
     },
     {
-      "alt": "Lucas in a headset smiles at his desk with a baby in a red sweater on his lap, one hand on the mouse."
+      "alt": "Lucas, wearing a headset, smiles at his desk with a baby in a red sweater on his lap, one hand on the mouse."
     }
   ],
   "base": "Nova Santa Rita, Brazil (UTC−3)",

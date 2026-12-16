@@ -5,12 +5,12 @@
   "tag": "Discovery · Design system",
   "capaAlt": "Laptop and phone on a dark desk, both showing the Revidia dashboard",
   "pagina": {
-    "descricao": "Revidia case study: discovery and design system for a B2B ad campaign dashboard, from wireframes to light and dark themes.",
+    "descricao": "Revidia case study: discovery and a design system for a B2B ad campaign dashboard, from wireframes to light and dark themes.",
     "titulo": {
       "forte": "Revidia.",
       "suave": "An ROI dashboard for teams that buy ads"
     },
-    "intro": "Campaign managers set budgets in spreadsheets, working out ROI by hand. I ran discovery with the people making that call every day, then designed every screen of the dashboard and the design system behind its light and dark themes.",
+    "intro": "Campaign managers were setting budgets in spreadsheets and working out ROI by hand. I ran discovery with the people making that call every day, then designed every screen of the dashboard and the design system behind its light and dark themes.",
     "escopo": [
       "Discovery",
       "Wireframes",
@@ -42,14 +42,14 @@
             "forte": "Revidia monetizes ads for publishers.",
             "suave": "Budgets were decided in spreadsheets."
           },
-          "texto": "Before any analysis, campaign managers pulled data by hand to calculate spend, profit and ROI. The dashboard was built to remove that work and support decisions with the numbers already in place."
+          "texto": "Before they could analyze anything, campaign managers had to pull data by hand to calculate spend, profit and ROI. The dashboard was built to eliminate that work, so decisions start with the numbers already in hand."
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Revidia dashboard in dark theme on a laptop: spend, revenue and ROI at the top, budget distribution and ranking by niche",
-          "legenda": "The dashboard opens with the investor's question: how much came in, how much went out and where the return is."
+          "alt": "Revidia dashboard in the dark theme on a laptop: spend, revenue and ROI at the top, then budget distribution and a ranking by niche",
+          "legenda": "The dashboard opens with the question every media buyer asks: how much came in, how much went out and where the return is."
         }
       },
       {
@@ -57,17 +57,17 @@
         "value": {
           "rotulo": "Discovery",
           "titulo": {
-            "forte": "First, follow the spreadsheet in use.",
-            "suave": "Then, design."
+            "forte": "First, watch the spreadsheet in action.",
+            "suave": "Then design."
           },
-          "texto": "I talked to the people who made budget decisions every day and found the same question in all of them: where to invest more and where to cut. That question defined the dashboard's hierarchy."
+          "texto": "I talked to the people making budget decisions every day, and they all had the same question: where to invest more and where to cut. That question set the dashboard's hierarchy."
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Low-fidelity wireframe of the dashboard next to the final dark theme screen",
-          "legenda": "The wireframe set the hierarchy before the visuals."
+          "alt": "Low-fidelity wireframe of the dashboard next to the final screen in the dark theme",
+          "legenda": "The wireframe settled the hierarchy before any visual design."
         }
       },
       {
@@ -75,24 +75,24 @@
         "value": {
           "rotulo": "Decisions",
           "titulo": {
-            "forte": "Three choices",
-            "suave": "that came from discovery."
+            "forte": "Three decisions",
+            "suave": "that came out of discovery."
           },
           "itens": [
             {
               "rotulo": "Hierarchy",
               "titulo": "Spend, revenue and ROI at the top.",
-              "texto": "These numbers answer the first question of anyone who opens the dashboard. That is why budget distribution and niche ranking come after."
+              "texto": "These numbers answer the first question anyone has when they open the dashboard, so budget distribution and niche ranking come after."
             },
             {
               "rotulo": "Scale",
-              "titulo": "Edit the budget of many campaigns at once.",
-              "texto": "With the volume of campaigns, editing them one by one took too long."
+              "titulo": "Edit budgets for many campaigns at once.",
+              "texto": "At this volume, editing campaigns one by one took too long."
             },
             {
               "rotulo": "Themes",
               "titulo": "Light and dark from the first component.",
-              "texto": "Every component was created in both versions, so neither theme would be an adaptation of the other."
+              "texto": "Every component was designed in both themes, so neither one is an afterthought."
             }
           ]
         }
@@ -101,12 +101,12 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Filters",
-          "titulo": "Client and period always at hand",
-          "texto": "The whole dashboard responds to two filters, client and period, and on mobile each one opens on its own screen.",
-          "alt": "Dashboard with the client filter open and the period picker, on desktop and mobile",
+          "titulo": "Client and date range, always within reach",
+          "texto": "The whole dashboard responds to two filters, client and date range, and on mobile each one opens in its own screen.",
+          "alt": "Dashboard with the client filter open and the date range picker, on desktop and mobile",
           "etiquetas": [
             "Clients",
-            "Period",
+            "Date range",
             "Mobile"
           ]
         }
@@ -115,11 +115,11 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Report",
-          "titulo": "The table that shows where the losses are",
-          "texto": "The ads report expands each campaign into rows with the numbers side by side, while the general report summarizes the whole operation on one screen.",
-          "alt": "Revidia reports screen in the dark theme: investment, revenue and profit cards at the top and the ads-by-account table, with ROI indicators in green, red and orange",
+          "titulo": "A table that shows where money is being lost",
+          "texto": "The ads report expands each campaign into rows with the numbers side by side, while the overview report sums up the whole operation on one screen.",
+          "alt": "Revidia reports screen in the dark theme: spend, revenue and profit cards at the top and the ads-by-account table, with ROI indicators in green, red and orange",
           "etiquetas": [
-            "Expanded table",
+            "Expandable table",
             "Overview report"
           ]
         }
@@ -127,9 +127,9 @@
       {
         "discriminant": "feature",
         "value": {
-          "rotulo": "Bulk",
+          "rotulo": "Bulk editing",
           "titulo": "Multi-select and bulk editing",
-          "texto": "With multi-select, a floating bar groups the actions and a panel edits the budget of several campaigns at once, on mobile too.",
+          "texto": "Select several rows and a floating bar gathers the available actions, while a side panel edits the budget for all of them at once, on mobile too.",
           "alt": "Revidia reports screen with rows selected in the table, the floating bulk action bar and the Edit budget panel open beside it",
           "etiquetas": [
             "Multi-select",
@@ -141,9 +141,9 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Alerts",
-          "titulo": "Alerts set up by the people who invest",
-          "texto": "Instead of opening the dashboard to check, investors create alerts for the metrics that matter and get notified when something changes.",
-          "alt": "Create a notification window open over the dimmed Revidia dashboard: senders, title and message filled in",
+          "titulo": "Alerts set up by the people who buy the ads",
+          "texto": "Instead of opening the dashboard to check, media buyers create alerts for the metrics that matter and get notified when something changes.",
+          "alt": "Create a notification dialog open over the dimmed Revidia dashboard, with senders, title and message filled in",
           "etiquetas": [
             "Create alert",
             "Metrics"
@@ -154,8 +154,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Views",
-          "titulo": "One view for the client, another for the admin",
-          "texto": "Clients see their own performance, with an empty state for when there's no data yet. Admins follow every account and manage access in a side drawer.",
+          "titulo": "One view for clients, another for admins",
+          "texto": "Clients see their own performance, with an empty state for when there's no data yet. Admins monitor every account and manage access from a side drawer.",
           "alt": "Empty state of the client view, with the Link accounts button, next to the side drawer for managing an account's sites",
           "etiquetas": [
             "Client",
@@ -172,10 +172,10 @@
               "alt": "Revidia login and sign-up forms in the dark theme, with the fields and password rules"
             },
             {
-              "alt": "Revidia My profile screen with the Add integration window open, with the code field and the Cancel and Add buttons"
+              "alt": "Revidia My profile screen with the Add integration dialog open, showing the code field and the Cancel and Add buttons"
             }
           ],
-          "legenda": "Login, sign-up and settings use the same components as the dashboard."
+          "legenda": "Login, sign-up and settings are built from the same components as the dashboard."
         }
       },
       {
@@ -186,7 +186,7 @@
             "forte": "A system before the brand,",
             "suave": "so the product can grow without rework."
           },
-          "texto": "I documented the components with anatomy and spacing and created color scales for the light and dark themes, on desktop and mobile. The metric card became the foundation of the whole dashboard."
+          "texto": "I documented the components with anatomy and spacing, and created color scales for the light and dark themes, on desktop and mobile. The metric card became the foundation of the whole dashboard."
         }
       },
       {
@@ -208,10 +208,10 @@
         "value": {
           "rotulo": "What I learned",
           "titulo": {
-            "forte": "A data dashboard is a decision dashboard.",
-            "suave": "The right number beats many numbers."
+            "forte": "A data dashboard is a decision tool.",
+            "suave": "The right number beats a lot of numbers."
           },
-          "texto": "Discovery showed that the screen needed to answer one question, not display all the data. That is why deciding what to cut mattered as much as choosing what stays."
+          "texto": "Discovery showed that the screen had to answer one question, not display all the data. That's why deciding what to leave out mattered as much as choosing what to keep."
         }
       }
     ]

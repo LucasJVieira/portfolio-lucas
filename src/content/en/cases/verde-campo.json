@@ -3,14 +3,14 @@
   "periodo": "2023",
   "titulo": "Website redesign for a dairy brand",
   "tag": "Website",
-  "capaAlt": "Laptop and phone on a kitchen counter, both showing the Verde Campo home page",
+  "capaAlt": "Laptop and phone on a kitchen counter, both showing the Verde Campo homepage",
   "pagina": {
-    "descricao": "Verde Campo case study: redesign of the corporate website for the dairy brand, then owned by Coca-Cola, done by Wigoo in 2023.",
+    "descricao": "Verde Campo case study: a corporate website redesign for the dairy brand, then owned by Coca-Cola, delivered through Wigoo in 2023.",
     "titulo": {
       "forte": "Verde Campo.",
       "suave": "Brazil's lactose-free pioneer"
     },
-    "intro": "A dairy brand from Lavras, Minas Gerais, creator of the LacFree line and, in 2023, part of Coca-Cola. Through Wigoo, I led the corporate site redesign in 3 months and made the case for contrast, so the brand's vivid palette stayed readable for everyone.",
+    "intro": "Verde Campo is a dairy brand from Lavras, Minas Gerais, that created the LacFree line and was owned by Coca-Cola at the time. Through Wigoo, I led the redesign of its corporate site over 3 months and made the case for contrast, so the brand's vivid palette stayed readable for everyone.",
     "escopo": [
       "Web design",
       "Responsive",
@@ -41,8 +41,8 @@
         "value": {
           "rotulo": "Challenge",
           "titulo": {
-            "forte": "A palette full of energy",
-            "suave": "that could not get in the way of reading."
+            "forte": "A high-energy palette",
+            "suave": "that couldn't get in the way of readability."
           },
           "texto": "Each Verde Campo product line has its own color, on top of the brand's greens and blues. The redesign had to keep that energy without making text and buttons hard to read.",
           "metrica": {}
@@ -51,20 +51,20 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Verde Campo home page on desktop in three columns: banner, product lines, products, video, benefits and a call to the store",
-          "legenda": "The home page presents the product lines, leads to recipes and keeps Where to buy always at the top."
+          "alt": "Verde Campo homepage on desktop in three columns: banner, product lines, products, video, benefits and a link to the store",
+          "legenda": "The homepage introduces the product lines, points to recipes and keeps Where to buy at the top at all times."
         }
       },
       {
         "discriminant": "feature",
         "value": {
           "rotulo": "Products",
-          "titulo": "Each line with its color, each product with its page",
-          "texto": "The product lines page organizes the catalog by each family's color. The product detail gathers what people look for before buying and suggests recipes that use it.",
-          "alt": "Products page and the detail of a Verde Campo yogurt on desktop",
+          "titulo": "A color for every line, a page for every product",
+          "texto": "The product lines page organizes the catalog by each family's color. The product page pulls together what people look for before buying and suggests recipes that use it.",
+          "alt": "Products page and the product page for a Verde Campo yogurt on desktop",
           "etiquetas": [
             "Lines",
-            "Product detail"
+            "Product page"
           ]
         }
       },
@@ -72,8 +72,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Contrast",
-          "titulo": "Contrast, argued for with the client",
-          "texto": "I made the case to the client for the contrast choices, which keep the brand palette while text and buttons stay readable for everyone.",
+          "titulo": "Making the case for contrast",
+          "texto": "I made the case to the client for contrast choices that preserve the brand palette while keeping text and buttons readable for everyone.",
           "alt": "",
           "etiquetas": [
             "Accessibility",
@@ -99,7 +99,7 @@
         "value": {
           "rotulo": "Where to buy",
           "titulo": "The most common question gets its own button",
-          "texto": "Where to buy sits at the top of every page and opens a page just for that, on mobile too.",
+          "texto": "Where to buy sits at the top of every page and opens a dedicated page, on mobile too.",
           "alt": "Verde Campo Where to buy page on a laptop and a phone, with search by ZIP code or city",
           "etiquetas": [
             "Sticky header",
@@ -111,8 +111,8 @@
         "discriminant": "feature",
         "value": {
           "rotulo": "Support",
-          "titulo": "Questions and complaints on separate paths",
-          "texto": "The help page splits the two topics into their own forms, which open as modals on mobile.",
+          "titulo": "Questions and complaints take separate paths",
+          "texto": "The help page splits the two into separate forms, which open as modals on mobile.",
           "alt": "Verde Campo question form on a laptop and complaint form on a phone",
           "etiquetas": [
             "Forms",
@@ -139,16 +139,16 @@
         "value": {
           "imagens": [
             {
-              "alt": "Top of the Verde Campo home page on a phone"
+              "alt": "Top of the Verde Campo homepage on a phone"
             },
             {
-              "alt": "Open menu and top of the Verde Campo home page on two phones"
+              "alt": "Open menu and top of the Verde Campo homepage on two phones"
             },
             {
               "alt": "Verde Campo products and lines on three phones"
             }
           ],
-          "legenda": "The whole site was also designed for mobile."
+          "legenda": "The entire site was designed for mobile too."
         }
       },
       {
@@ -156,7 +156,7 @@
         "value": {
           "rotulo": "Timeline",
           "numero": "3 months",
-          "legenda": "of redesign, from July to September 2023, at Wigoo."
+          "legenda": "of redesign work, from July to September 2023, at Wigoo."
         }
       }
     ]

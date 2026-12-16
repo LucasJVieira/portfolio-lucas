@@ -1,11 +1,11 @@
 {
   "hero": {
-    "rotulo": "Brazil · remote",
+    "rotulo": "Brazil · Remote",
     "titulo": {
       "forte": "Senior Product Designer.",
       "suave": "From system to handoff"
     },
-    "subtitulo": "Specialist in design systems and B2B products. Today I work on the portal and app of Sebrae, Brazil's national small-business agency, at Publicis."
+    "subtitulo": "I specialize in design systems and B2B products. I'm currently at Publicis, working on the portal and app for Sebrae, Brazil's national small-business agency."
   },
   "logos": {
     "titulo": {
@@ -24,12 +24,12 @@
     "rotulo": "Why work with me",
     "titulo": {
       "forte": "Design your engineers can ship.",
-      "suave": "And that the product can sustain after launch."
+      "suave": "And your product can sustain after launch."
     },
-    "texto": "I start with the business problem and the people who use the product, because that is what defines what each screen needs to solve. From there, I structure tokens and components so the product grows consistently, without every new page inventing its own rules.\n\nSince I started in development, I design what the team can build and document how to build it. I use AI agents to audit Figma files and prototype in real code, which lets me validate more rounds of solutions within the same deadline."
+    "texto": "I start with the business problem and the people using the product, because they determine what each screen has to solve. From there, I set up tokens and components so the product grows consistently, without every new page making up its own rules.\n\nI started out as a developer, so I design what the team can actually build, and I document how to build it. I also use AI agents to audit Figma files and prototype in real code, which lets me test more rounds of solutions on the same timeline."
   },
   "depoimentos": {
-    "rotulo": "What people I've worked with say",
+    "rotulo": "From people I've worked with",
     "itens": [
       {
         "texto": "His handoff process is precise and well structured: it makes design and engineering collaboration easier and cuts rework.",
@@ -70,33 +70,33 @@
     },
     "habitos": [
       {
-        "titulo": "System before screens",
-        "texto": "I define components and tokens before pages multiply, so the product grows under a single set of rules.",
-        "ia": "AI agents audit tokens, colors and spacing in Figma and flag whatever drifted from the system."
+        "titulo": "Systems before screens",
+        "texto": "I define components and tokens before the pages start multiplying, so the product grows under one set of rules.",
+        "ia": "AI agents audit tokens, colors and spacing in Figma and flag anything that has drifted from the system."
       },
       {
         "titulo": "Close to the code",
-        "texto": "I started in development, so I design knowing what each decision costs to build.",
-        "ia": "I prototype in real code with Claude Code and the Figma MCP, from component to page."
+        "texto": "I started out as a developer, so I design knowing what each decision costs to build.",
+        "ia": "I prototype in real code with Claude Code and the Figma MCP, from a single component to a full page."
       },
       {
-        "titulo": "Handoff that answers questions",
-        "texto": "Every delivery documents states and interactions, so the team can build without guessing.",
-        "ia": "AI drafts states and flows from the file, and I review and sign off on each one."
+        "titulo": "Handoff that answers the questions",
+        "texto": "Every handoff documents states and interactions, so engineers can build without guessing.",
+        "ia": "AI drafts states and flows from the file, then I review and sign off on each one."
       }
     ]
   },
   "trajetoria": {
     "titulo": {
       "forte": "Experience",
-      "suave": "in four stops"
+      "suave": "in four chapters"
     },
     "itens": [
       {
-        "periodo": "2026 · now",
+        "periodo": "2026 to present",
         "empresa": "Publicis Groupe",
-        "resumo": "Sebrae's portal and app",
-        "detalhe": "On a team of 15 designers, I handle design system governance, components and handoff for the portal and the app."
+        "resumo": "Sebrae portal and app",
+        "detalhe": "On a team of 15 designers, I'm responsible for design system governance, components and handoff for the portal and app."
       },
       {
         "periodo": "2025",
@@ -108,25 +108,25 @@
         "periodo": "2022 to 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system for an insurtech",
-        "detalhe": "I created the company's first design system, during a period in which it raised US$1.5 million."
+        "detalhe": "I built the company's first design system as it raised US$1.5 million in funding."
       },
       {
         "periodo": "2022 to 2023",
         "empresa": "Ferreri · Angelus",
         "resumo": "Design system and handoff",
-        "detalhe": "A design system with responsive components, plus the handoff between design and development."
+        "detalhe": "A design system with responsive components, plus design-to-development handoff."
       }
     ]
   },
   "contato": {
     "titulo": {
-      "forte": "Have a role or a project?",
-      "suave": "Tell me about it in two lines."
+      "forte": "Have a role or project in mind?",
+      "suave": "Tell me about it in a couple of lines."
     },
-    "botao": "Email Lucas",
+    "botao": "Email me",
     "whatsapp": {
-      "botao": "Message on WhatsApp",
-      "mensagem": "Hi Lucas! I saw your portfolio and I'd like to talk."
+      "botao": "Message me on WhatsApp",
+      "mensagem": "Hi Lucas! I came across your portfolio and would love to chat."
     }
   }
 }
