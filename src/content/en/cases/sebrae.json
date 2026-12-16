@@ -46,7 +46,7 @@
             "forte": "One design system",
             "suave": "for two products moving at different speeds."
           },
-          "texto": "I joined through Publicis in April 2026 to work on the portal, and in September I took on the app as well. The two moved at different speeds. The portal got one-off requests on top of Céu, and the app was in the middle of a redesign.",
+          "texto": "I joined through Publicis in April 2026 to work on the portal, and in September I took on the app as well. The two moved at different speeds, because the portal got one-off requests on top of Céu while the app was in the middle of a redesign.",
           "metrica": {}
         }
       },
@@ -99,7 +99,7 @@
             "forte": "Measure before",
             "suave": "you redesign."
           },
-          "texto": "I cross-checked Figma against production code, Storybook and 195 recorded screens. Figma showed the target, not what was live. By the developer's count, only 1.7% of styles in recent code used tokens.",
+          "texto": "I cross-checked Figma against production code, Storybook and 195 recorded screens. It turned out Figma showed the target, not what was live, since by the developer's count only 1.7% of styles in recent code used tokens.",
           "metrica": {
             "numero": "109",
             "legenda": "components cataloged, each assigned a next step: update, merge, keep, retire or create."
@@ -125,7 +125,7 @@
             {
               "rotulo": "Library",
               "titulo": "A new library instead of patching the old one.",
-              "texto": "I ruled out patching the old library. With a new one, every screen follows one set of rules, aligned with Céu from the very first component."
+              "texto": "I ruled out patching the old library and built a new one, so every screen follows one set of rules, aligned with Céu from the very first component."
             },
             {
               "rotulo": "Tokens",
@@ -227,7 +227,7 @@
             "forte": "A gradual deprecation,",
             "suave": "until the old library can be retired."
           },
-          "texto": "Both libraries run side by side, the way IBM handles Carbon between versions. The old one gets maintenance only, and everything new is built in the new one. Each request migrates one more piece, until the old library can be retired.",
+          "texto": "Both libraries run side by side, the way IBM handles Carbon between versions, with the old one getting maintenance only while everything new is built in the new one. Each request migrates one more piece, until the old library can be retired.",
           "metrica": {}
         }
       }

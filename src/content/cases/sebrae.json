@@ -54,7 +54,7 @@
             "forte": "Um design system",
             "suave": "para dois produtos em ritmos diferentes."
           },
-          "texto": "Entrei pela Publicis em abril de 2026 para atuar no portal e, em setembro, assumi também o app. Os dois andavam em ritmos diferentes. O portal recebia demandas pontuais sobre o Céu, e o app estava num redesenho já em andamento.",
+          "texto": "Entrei pela Publicis em abril de 2026 para atuar no portal e, em setembro, assumi também o app. Os dois andavam em ritmos diferentes, porque o portal recebia demandas pontuais sobre o Céu enquanto o app estava num redesenho já em andamento.",
           "metrica": {}
         }
       },
@@ -113,7 +113,7 @@
             "forte": "Medir antes",
             "suave": "de redesenhar."
           },
-          "texto": "Cruzei o Figma com o código em produção, o Storybook e 195 telas gravadas. O Figma mostrava o alvo, não o que estava no ar. Na medição do dev, só 1,7% dos estilos do código recente usavam token.",
+          "texto": "Cruzei o Figma com o código em produção, o Storybook e 195 telas gravadas. O resultado mostrou que o Figma representava o alvo, não o que estava no ar, já que na medição do dev só 1,7% dos estilos do código recente usavam token.",
           "metrica": {
             "numero": "109",
             "legenda": "componentes catalogados, cada um com um destino: atualizar, unificar, manter, descontinuar ou criar."
@@ -141,7 +141,7 @@
             {
               "rotulo": "Biblioteca",
               "titulo": "Uma biblioteca nova em vez de ajustes na antiga.",
-              "texto": "Descartei ajustar a biblioteca antiga. Com uma nova, cada tela segue uma regra só, alinhada ao Céu desde o primeiro componente."
+              "texto": "Descartei ajustar a biblioteca antiga e criei uma nova, porque assim cada tela segue uma regra só, alinhada ao Céu desde o primeiro componente."
             },
             {
               "rotulo": "Tokens",
@@ -251,7 +251,7 @@
             "forte": "Deprecar aos poucos",
             "suave": "até a biblioteca antiga poder sair."
           },
-          "texto": "As duas bibliotecas convivem, como a IBM faz com o Carbon entre versões. A antiga só recebe manutenção e tudo que é novo é criado na nova. A cada demanda, uma parte migra, até a antiga poder sair.",
+          "texto": "As duas bibliotecas convivem, como a IBM faz com o Carbon entre versões, e a antiga só recebe manutenção enquanto tudo que é novo é criado na nova. A cada demanda, uma parte migra, até a antiga poder ser retirada.",
           "metrica": {}
         }
       }

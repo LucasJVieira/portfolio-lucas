@@ -69,7 +69,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "A busca vem antes de tudo",
-          "texto": "O topo da Home serve à tarefa principal. A pessoa busca por especialidade, exame ou sintoma, escolhe a unidade e compara o preço normal com o preço SiM+ antes de agendar.",
+          "texto": "O topo da Home é dedicado à tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e comparar o preço normal com o preço SiM+ antes de agendar.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem.webp",
           "alt": "Topo da Home da Clínica SiM em um notebook, com a busca por especialidade e o preço com a assinatura SiM+",
           "etiquetas": [

@@ -60,7 +60,7 @@
             "forte": "First, watch the spreadsheet in action.",
             "suave": "Then design."
           },
-          "texto": "I talked to the people making budget decisions every day. They all asked the same thing, where to invest more and where to cut, and that question set the dashboard's hierarchy."
+          "texto": "I talked to the people making budget decisions every day, and they all had the same question: where to invest more and where to cut. That question set the dashboard's hierarchy."
         }
       },
       {
@@ -116,7 +116,7 @@
         "value": {
           "rotulo": "Report",
           "titulo": "A table that shows where money is being lost",
-          "texto": "The ads report expands each campaign into rows with the numbers side by side. The overview report sums up the whole operation on one screen.",
+          "texto": "The ads report expands each campaign into rows with the numbers side by side, while the overview report sums up the whole operation on one screen.",
           "alt": "Revidia reports screen in the dark theme: spend, revenue and profit cards at the top and the ads-by-account table, with ROI indicators in green, red and orange",
           "etiquetas": [
             "Expandable table",

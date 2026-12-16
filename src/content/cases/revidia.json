@@ -69,7 +69,7 @@
             "forte": "Primeiro, acompanhar a planilha em uso.",
             "suave": "Depois, desenhar."
           },
-          "texto": "Conversei com quem decidia orçamento todos os dias. Todos faziam a mesma pergunta, onde investir mais e onde cortar, e ela definiu a hierarquia do painel.",
+          "texto": "Conversei com quem decidia orçamento todos os dias e encontrei a mesma pergunta em todos: onde investir mais e onde cortar. Essa pergunta definiu a hierarquia do painel.",
           "metrica": {}
         }
       },
@@ -131,7 +131,7 @@
         "value": {
           "rotulo": "Relatório",
           "titulo": "A tabela que mostra onde está o prejuízo",
-          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado. O relatório geral resume a operação inteira em uma tela.",
+          "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado, enquanto o relatório geral resume a operação inteira em uma tela.",
           "imagem": "../../assets/cases/revidia/04-relatorios.webp",
           "alt": "Tela de relatórios da Revidia no tema escuro: cards de investimento, receita e lucro no topo e a tabela de anúncios por conta, com indicadores de ROI em verde, vermelho e laranja",
           "etiquetas": [
