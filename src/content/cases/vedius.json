@@ -1,0 +1,278 @@
+{
+  "cliente": "Vedius",
+  "periodo": "2026",
+  "titulo": "Um sistema mais claro para quem atende o dia inteiro",
+  "tag": "Design system, Product design",
+  "formato": "narrativa",
+  "fundo": "claro",
+  "capaAlt": "",
+  "site": "",
+  "publicada": false,
+  "protegida": true,
+  "pagina": {
+    "descricao": "Case Vedius: do design system 2.5 ao Financeiro, em um SaaS de gestão para fisioterapeutas e clínicas, com IA no processo.",
+    "titulo": {
+      "forte": "Vedius.",
+      "suave": "Mais clareza para quem atende o dia todo"
+    },
+    "intro": "A Vedius é um SaaS de gestão para fisioterapeutas e clínicas, usado no celular por quem atende o dia inteiro. Desde janeiro de 2026 cuido do design system e das telas, da Agenda ao Financeiro, e conduzi o sistema 2.5 para deixar texto, toque e espaço mais claros nessa rotina.",
+    "escopo": [
+      "Design system",
+      "Redesign",
+      "Handoff",
+      "IA"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Ano",
+        "valor": "2026"
+      },
+      {
+        "rotulo": "Indústria",
+        "valor": "Saúde, SaaS B2B2C"
+      },
+      {
+        "rotulo": "Papel",
+        "valor": "Product Designer"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Contexto",
+          "titulo": {
+            "forte": "Um SaaS de gestão",
+            "suave": "para quem atende no celular."
+          },
+          "texto": "A Vedius reúne agenda, financeiro e equipe para fisioterapeutas e clínicas. Quem usa trabalha no celular, vive no WhatsApp e tem pouco letramento digital, então cada tela precisa ser entendida na primeira leitura. Entrei em janeiro de 2026 como designer do produto, em trabalho assíncrono, e fiquei com o design system e com as decisões de arquitetura das telas. O product lead também desenha e revisa, e as decisões passavam pelos dois.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Agenda e modal de agendamento como estavam quando entrei, print de produção com dados fictícios · tela 1 do doc, vem da Vedius]",
+          "legenda": "A Agenda como a encontrei, com campos que surgiam aos poucos e modais empilhados."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Agenda",
+          "titulo": {
+            "forte": "Organizei o que existia",
+            "suave": "antes de desenhar o que eu queria."
+          },
+          "texto": "O produto nasceu sem design de UX. Uma consultoria externa refez a interface depois, sem um design system que sustentasse as telas seguintes, e as demandas passaram ao product lead, uma sobre a outra. Comecei mapeando a Agenda, porque era a tela mais usada e a que mais pedia ordem.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Modal",
+          "titulo": "Um modal por vez, com o tipo escolhido antes",
+          "texto": "O tipo do agendamento vem primeiro, pagamento e recorrência ficam em Configurações adicionais, com subtelas, e nunca há modal sobre modal. Reaproveitei o padrão no Financeiro.",
+          "alt": "[IMAGEM: Modal de criar agendamento redesenhado e Configurações adicionais com pagamento e recorrência · Figma Agenda 5417:36548, 5417:36543 e 5417:36547, vem da Vedius]",
+          "etiquetas": [
+            "Modal",
+            "Subtelas",
+            "Padrão"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Tokens",
+          "titulo": {
+            "forte": "Tudo em tokens",
+            "suave": "para a mudança seguinte custar pouco."
+          },
+          "texto": "Depois da Agenda, organizei as foundations e os componentes base, com nomes e propriedades padronizados, e fechei essa base em fevereiro. Isso deixou a mudança seguinte barata, porque trocar um valor no token muda todas as telas que o usam.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Foundations com as variáveis de cor e de espaço · Figma Foundations 516:8364, vem da Vedius]",
+          "legenda": "As variáveis de cor e de espaço do design system."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Design system 2.5",
+          "titulo": {
+            "forte": "Um design system 2.5",
+            "suave": "para quem tem pouco letramento digital."
+          },
+          "texto": "O problema da interface pequena demais já era conhecido, e faltava tempo para tratá-lo. Com a liberdade para propor a reforma, segui uma regra: 20% de mudança no design system para 80% de ajuste na interface, para ganhar clareza sem refazer tudo.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisões",
+          "titulo": {
+            "forte": "Três escolhas",
+            "suave": "para a interface ficar legível."
+          },
+          "itens": [
+            {
+              "rotulo": "Toque e leitura",
+              "titulo": "Texto a partir de 14 e botão de 48.",
+              "texto": "Defini 14 como texto mínimo e 48 como altura de botão, com ações em pill e cantos mais arredondados, porque o uso é no celular e o toque precisa acertar de primeira."
+            },
+            {
+              "rotulo": "Espaço",
+              "titulo": "Espaço no lugar de bordas.",
+              "texto": "Usei tokens de espaço por gestalt, com modos por breakpoint, em vez de bordas e separadores, para a hierarquia vir da proximidade entre os itens."
+            },
+            {
+              "rotulo": "Camadas",
+              "titulo": "Uma coisa por vez.",
+              "texto": "O essencial fica na tela, e o resto vai para o detalhe, o drawer ou Configurações adicionais, para quem só executa não carregar o que só quem explora precisa."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Change Log do design system 2.5, o de-para entre a versão antiga e a nova · Figma Components 2:4, vem da Vedius]",
+          "legenda": "O de-para entre o design system antigo e o 2.5."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Financeiro",
+          "titulo": {
+            "forte": "O Financeiro",
+            "suave": "como primeiro teste do sistema novo."
+          },
+          "texto": "Escolhi o Financeiro como piloto porque ele nasceu direto no 2.5. Ouvi os usuários com um formulário curto, de poucas perguntas abertas, e o lançamento que se repete foi a dor mais citada. Desenhei a home com um resumo no topo e status legíveis de relance, e escolhi o seletor de período entre cinco versões, comparadas pelo número de cliques por tarefa.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Home de Finanças, visão da clínica · Figma Finanças 2483:10199, dados fictícios, vem da Vedius]",
+          "legenda": "A home de Finanças, com o resumo no topo."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Lançamentos",
+          "titulo": "O lançamento que se repete ganhou fluxo próprio",
+          "texto": "Foi a dor mais citada na pesquisa, por isso o fluxo de recorrência recebeu uma tela própria em vez de um campo escondido no formulário.",
+          "alt": "[IMAGEM: Fluxo de lançamento que se repete · Figma Finanças 2487:38014, dados fictícios, vem da Vedius]",
+          "etiquetas": [
+            "Recorrência",
+            "Formulário"
+          ],
+          "lado": "esquerda"
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Financeiro no tablet e no celular · Figma Finanças 3303:309 e 3303:4770, dados fictícios, vem da Vedius]",
+          "legenda": "O Financeiro no tablet e no celular."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Próximas áreas",
+          "titulo": {
+            "forte": "Uma área por vez,",
+            "suave": "com o antes guardado."
+          },
+          "texto": "O mesmo caminho seguiu em Notificações, Configurações, Equipes e Assinatura. Em cada uma, reescrevi a demanda, congelei a página antiga para guardar o antes e separei o que migra igual, o que muda por regra e o que pede redesign, antes de refazer do zero.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Notificações antes e depois, lado a lado · Figma Notificações 502:24 e 685:26, dados fictícios, vem da Vedius]",
+          "legenda": "Notificações antes e depois da migração."
+        }
+      },
+      {
+        "discriminant": "ia",
+        "value": {
+          "titulo": "IA na execução e na conferência, decisão com o designer.",
+          "itens": [
+            {
+              "rotulo": "Fluxo",
+              "texto": "Reescrevo a demanda, comparo ao menos três alternativas com trade-offs e registro a escolha. O protótipo no Claude, com o design system da Vedius, é validado com o time antes do Figma."
+            },
+            {
+              "rotulo": "Execução",
+              "texto": "Pelo Figma MCP, só com componentes e variáveis da biblioteca, a IA fez ajustes repetitivos em massa e padronizou propriedades e variantes. Também agrupou as respostas da pesquisa por tema, e eu revisei cada grupo."
+            },
+            {
+              "rotulo": "Critério",
+              "texto": "Sete lentes de revisão apontam o que foge do design system, e eu decido o que corrigir. Aprendi a criar as próprias travas: a IA só usa o que o design system publicou, e a decisão continua minha."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Handoff",
+          "titulo": "Um handoff com a mesma estrutura em todo fluxo",
+          "texto": "Cada fluxo abre com uma página Comece por aqui e segue por uma matriz com Desktop, Tablet e Mobile lado a lado, com notas para o dev.",
+          "alt": "[IMAGEM: Página de handoff com Comece por aqui, matriz por breakpoint, notas e ligantes · Figma Finanças 2431:23, dados fictícios, vem da Vedius]",
+          "etiquetas": [
+            "Matriz",
+            "Notas",
+            "Breakpoints"
+          ],
+          "lado": "direita"
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Resultado",
+          "titulo": {
+            "forte": "O que já está no ar",
+            "suave": "e o que ainda vem."
+          },
+          "texto": "Desenhei o fluxo de assinatura, que entrou no ar em novembro de 2026. As outras áreas seguem em desenvolvimento, e ainda não há dado de uso para mostrar.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "[IMAGEM: Fluxo de assinatura no ar · Figma Assinatura 2612:10 ou print de produção, vem da Vedius]",
+          "legenda": "O fluxo de assinatura, já em produção."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Aprendizado",
+          "titulo": {
+            "forte": "Organizar antes",
+            "suave": "de redesenhar."
+          },
+          "texto": "Arrumar a Agenda antes de criar o sistema novo tornou o 2.5 possível, e mexer pouco no design system rendeu mais do que refazê-lo. A IA deixou a execução mais rápida, mas o critério continuou sendo meu.",
+          "metrica": {}
+        }
+      }
+    ]
+  }
+}
