@@ -133,7 +133,7 @@
             "forte": "Confiança desde o cadastro,",
             "suave": "com o CRP validado na entrada."
           },
-          "texto": "Revisamos o cadastro, com validação do CRP e escolha da especialidade, e o fluxo de autenticação, para reduzir o atrito na entrada sem abrir mão da segurança que o produto promete.",
+          "texto": "Revisei com o cliente o cadastro, com validação do CRP e escolha da especialidade, e o fluxo de autenticação. O objetivo era reduzir o atrito na entrada sem abrir mão da segurança que o produto promete.",
           "metrica": {}
         }
       },
@@ -142,7 +142,7 @@
         "value": {
           "rotulo": "Paciente",
           "titulo": "Paciente adicionado sem sair do laudo",
-          "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos: enviar um link para o próprio paciente preencher o cadastro ou inserir os dados manualmente.",
+          "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos. O psicólogo envia um link para o próprio paciente preencher o cadastro ou insere os dados manualmente.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
           "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente",
           "etiquetas": [
@@ -165,7 +165,7 @@
         "value": {
           "rotulo": "Planos",
           "titulo": "Assinatura e planos num só lugar",
-          "texto": "Revisamos as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
+          "texto": "Revisei as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
           "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos",
           "etiquetas": [

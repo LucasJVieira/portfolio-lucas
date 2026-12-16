@@ -42,7 +42,7 @@
             "forte": "Revidia monetizes ads for publishers.",
             "suave": "Budgets were decided in spreadsheets."
           },
-          "texto": "Before they could analyze anything, campaign managers had to pull data by hand to calculate spend, profit and ROI. The dashboard was built to eliminate that work, so decisions start with the numbers already in hand."
+          "texto": "Campaign managers pulled data by hand to calculate spend, profit and ROI. The dashboard removes that work, so decisions start with the numbers already in hand."
         }
       },
       {
@@ -208,10 +208,10 @@
         "value": {
           "rotulo": "What I learned",
           "titulo": {
-            "forte": "A data dashboard is a decision tool.",
-            "suave": "The right number beats a lot of numbers."
+            "forte": "Cutting numbers",
+            "suave": "mattered as much as choosing the ones to keep."
           },
-          "texto": "Discovery showed that the screen had to answer one question, not display all the data. That's why deciding what to leave out mattered as much as choosing what to keep."
+          "texto": "Discovery showed that the screen had to answer one question, not display all the data. So I took out of the dashboard whatever didn't help decide where to invest or cut."
         }
       }
     ]

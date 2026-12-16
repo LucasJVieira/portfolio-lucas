@@ -143,7 +143,7 @@
         "value": {
           "rotulo": "Empresas",
           "titulo": "Uma página para quem contrata para o time",
-          "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados da jornada de quem agenda para si.",
+          "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados do fluxo de quem agenda para si.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem.webp",
           "alt": "Página Para empresas da Clínica SiM: o título com o argumento para empresas e o formulário de contato em duas etapas",
           "etiquetas": [

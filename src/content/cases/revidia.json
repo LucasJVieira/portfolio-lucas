@@ -48,7 +48,7 @@
             "forte": "A Revidia monetiza anúncios para publishers.",
             "suave": "O orçamento era decidido em planilha."
           },
-          "texto": "Antes de qualquer análise, quem gerenciava as campanhas puxava dados à mão para calcular investimento, lucro e ROI. O painel foi criado para eliminar esse trabalho e entregar a decisão com os números prontos.",
+          "texto": "Quem gerenciava as campanhas puxava dados à mão para calcular investimento, lucro e ROI. O painel elimina esse trabalho e entrega a decisão com os números prontos.",
           "metrica": {}
         }
       },
@@ -244,10 +244,10 @@
         "value": {
           "rotulo": "O que aprendi",
           "titulo": {
-            "forte": "Painel de dados é painel de decisão.",
-            "suave": "O número certo vale mais que muitos números."
+            "forte": "Cortar números",
+            "suave": "pesou tanto quanto escolher os que ficam."
           },
-          "texto": "O discovery mostrou que a tela precisava responder a uma pergunta, e não exibir todos os dados. Por isso, decidir o que cortar foi tão importante quanto escolher o que fica.",
+          "texto": "O discovery mostrou que a tela precisava responder a uma pergunta, não exibir todos os dados. Por isso tirei do painel o que não ajudava a decidir onde investir ou cortar.",
           "metrica": {}
         }
       }

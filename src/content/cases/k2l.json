@@ -69,7 +69,7 @@
         "value": {
           "rotulo": "Home",
           "titulo": "A Home conta a história em ordem",
-          "texto": "Prova em números, vitrine de cases, método em três passos e serviços levam a um único convite para conversar, para que quem chega entenda logo com quem está falando.",
+          "texto": "A Home vai da prova em números à vitrine de cases, ao método em três passos e aos serviços, e termina em um único convite para conversar, para que quem chega entenda logo com quem está falando.",
           "imagem": "../../assets/cases/k2l/02-metodo.webp",
           "alt": "Seção do método na home da K2L, com os cards Descubra o Potencial e Desenhar o plano e estratégia",
           "etiquetas": [
@@ -169,7 +169,7 @@
         "value": {
           "rotulo": "Sistema",
           "titulo": "Cores em tokens e peças que se repetem em componentes",
-          "texto": "A paleta da marca foi organizada em tokens semânticos de conteúdo, fundo e borda. O que se repete nas páginas virou componente com variantes, para o time de desenvolvimento aplicar sem adivinhar.",
+          "texto": "Organizei a paleta da marca em tokens semânticos de conteúdo, fundo e borda. O que se repete nas páginas virou componente com variantes, para o time de desenvolvimento aplicar sem adivinhar.",
           "imagem": "../../assets/cases/k2l/06-sistema.webp",
           "alt": "Tokens de cor da K2L e o card de artista nos estados padrão e hover",
           "etiquetas": [

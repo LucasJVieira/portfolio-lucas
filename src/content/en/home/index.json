@@ -26,7 +26,7 @@
       "forte": "Design your engineers can ship.",
       "suave": "And your product can sustain after launch."
     },
-    "texto": "I start with the business problem and the people using the product, because they determine what each screen has to solve. From there, I set up tokens and components so the product grows consistently, without every new page making up its own rules.\n\nI started out as a developer, so I design what the team can actually build, and I document how to build it. I also use AI agents to audit Figma files and prototype in real code, which lets me test more rounds of solutions on the same timeline."
+    "texto": "I start with the business problem and the people using the product, because that decides what each screen has to solve. Then I set up tokens and components, so the product grows by one set of rules.\n\nI started out as a developer, so I design what the team can build and document how to build it. I use AI agents to audit Figma files and prototype in real code, which lets me test more rounds of solutions on the same timeline."
   },
   "depoimentos": {
     "rotulo": "From people I've worked with",
@@ -108,20 +108,20 @@
         "periodo": "2022 to 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system for an insurtech",
-        "detalhe": "I built the company's first design system as it raised US$1.5 million in funding."
+        "detalhe": "I built the company's first design system. In the same period, it raised US$1.5 million."
       },
       {
         "periodo": "2022 to 2023",
         "empresa": "Ferreri · Angelus",
         "resumo": "Design system and handoff",
-        "detalhe": "A design system with responsive components, plus design-to-development handoff."
+        "detalhe": "I evolved and maintained the design system, with responsive components, and handled the handoff between design and development."
       }
     ]
   },
   "contato": {
     "titulo": {
-      "forte": "Have a role or project in mind?",
-      "suave": "Tell me about it in a couple of lines."
+      "forte": "To talk about a role or a project,",
+      "suave": "send me a couple of lines."
     },
     "botao": "Email me",
     "whatsapp": {

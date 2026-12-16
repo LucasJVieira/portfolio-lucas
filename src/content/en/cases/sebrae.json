@@ -46,7 +46,7 @@
             "forte": "One design system",
             "suave": "for two products moving at different speeds."
           },
-          "texto": "The portal already ran on Céu, Sebrae's design system, while the app had gone its own way, with its own tokens and rules. I joined through Publicis in April 2026 to work on the portal, and in September I took on the app as well.",
+          "texto": "I joined through Publicis in April 2026 to work on the portal, and in September I took on the app as well. The two moved at different speeds, because the portal got one-off requests on top of Céu while the app was in the middle of a redesign.",
           "metrica": {}
         }
       },
@@ -62,7 +62,7 @@
         "value": {
           "rotulo": "Portal",
           "titulo": "Components that hold the standard on any page",
-          "texto": "I built the Hero Takeover to scale: set character limits, guaranteed contrast in every theme and optional elements. One component covers many portal use cases and states without losing its semantics.",
+          "texto": "I designed the Hero Takeover to scale, with set character limits, guaranteed contrast in every theme and optional elements. One component covers many portal use cases and states without losing its semantics.",
           "alt": "Portal Hero Takeover in three uses, on desktop and mobile: MEI Week in the institutional theme, Black Friday in the dark theme and Entrepreneur Fair in the neutral theme, each with its own headline, calls to action and optional elements",
           "etiquetas": [
             "Components",
@@ -99,7 +99,7 @@
             "forte": "Measure before",
             "suave": "you redesign."
           },
-          "texto": "I cross-checked Figma against production code, Storybook and 195 recorded screens. It turned out Figma showed the target, not what was live: by the developer's count, only 1.7% of styles in recent code used tokens.",
+          "texto": "I cross-checked Figma against production code, Storybook and 195 recorded screens. It turned out Figma showed the target, not what was live, since by the developer's count only 1.7% of styles in recent code used tokens.",
           "metrica": {
             "numero": "109",
             "legenda": "components cataloged, each assigned a next step: update, merge, keep, retire or create."
@@ -125,7 +125,7 @@
             {
               "rotulo": "Library",
               "titulo": "A new library instead of patching the old one.",
-              "texto": "That way, every screen follows one set of rules, aligned with Céu from the very first component."
+              "texto": "I ruled out patching the old library and built a new one, so every screen follows one set of rules, aligned with Céu from the very first component."
             },
             {
               "rotulo": "Tokens",
@@ -209,7 +209,7 @@
         "value": {
           "rotulo": "Handoff",
           "titulo": "Handoff that turns into user stories",
-          "texto": "On the portal, every handoff includes accessibility criteria. On the app, user journeys go out in Markdown, the same format the team already uses to write stories.",
+          "texto": "On the portal, every handoff includes accessibility criteria. On the app, flows go out in Markdown, the same format the team already uses to write stories.",
           "alt": "Parts of the flow handoff kit: overview, CRUD and MISC headers, a dev note, a screen naming guide and labels",
           "etiquetas": [
             "Flows",
@@ -227,7 +227,7 @@
             "forte": "A gradual deprecation,",
             "suave": "until the old library can be retired."
           },
-          "texto": "Both libraries run side by side, the way IBM handles Carbon between versions: the old one gets maintenance only, and everything new is built in the new one. Each request migrates one more piece, until the old library can be retired.",
+          "texto": "Both libraries run side by side, the way IBM handles Carbon between versions, with the old one getting maintenance only while everything new is built in the new one. Each request migrates one more piece, until the old library can be retired.",
           "metrica": {}
         }
       }

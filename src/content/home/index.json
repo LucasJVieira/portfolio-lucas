@@ -34,7 +34,7 @@
       "forte": "Design que o time consegue construir.",
       "suave": "E que o produto mantém depois da entrega."
     },
-    "texto": "Começo pelo problema do negócio e por quem usa o produto, porque é isso que define o que cada tela precisa resolver. A partir daí, estruturo tokens e componentes para que o produto cresça com consistência, sem que cada página nova invente a própria regra.\n\nComo comecei no desenvolvimento, desenho o que o time consegue construir e documento como construir. Uso agentes de IA para auditar o Figma e prototipar em código real, o que me permite validar mais rodadas de solução no mesmo prazo."
+    "texto": "Começo pelo problema do negócio e por quem usa o produto, porque isso define o que cada tela precisa resolver. Depois estruturo tokens e componentes, para o produto crescer com uma regra só.\n\nComecei no desenvolvimento, então desenho o que o time consegue construir e documento como construir. Uso agentes de IA para auditar o Figma e prototipar em código real, o que permite validar mais rodadas de solução no mesmo prazo."
   },
   "depoimentos": {
     "rotulo": "O que dizem de quem trabalhou comigo",
@@ -122,22 +122,22 @@
         "periodo": "2022 a 2025",
         "empresa": "Bluecyber Seguros",
         "resumo": "Design system de uma insurtech",
-        "detalhe": "Criei o primeiro design system da empresa, que no mesmo período captou US$ 1,5 milhão.",
+        "detalhe": "Criei o primeiro design system da empresa. No mesmo período, ela captou US$ 1,5 milhão.",
         "atual": false
       },
       {
         "periodo": "2022 a 2023",
         "empresa": "Ferreri · Angelus",
         "resumo": "Design system e handoff",
-        "detalhe": "Design system com componentes responsivos e o handoff entre design e desenvolvimento.",
+        "detalhe": "Evoluí e mantive o design system, com componentes responsivos, e cuidei do handoff entre design e desenvolvimento.",
         "atual": false
       }
     ]
   },
   "contato": {
     "titulo": {
-      "forte": "Tem uma vaga ou um projeto?",
-      "suave": "Me conta em duas linhas."
+      "forte": "Para falar de uma vaga ou de um projeto,",
+      "suave": "me manda duas linhas."
     },
     "botao": "Escrever para o Lucas",
     "whatsapp": {
