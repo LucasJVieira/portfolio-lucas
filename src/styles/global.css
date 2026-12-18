@@ -20,10 +20,11 @@ a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outlin
    --py: respiro vertical em volta da linha de texto; --px: respiro horizontal.
    O ícone ocupa 1lh e fica a --py da ponta, concêntrico com a curva da pílula.
    No lado do texto o respiro cai em --edge, porque a curva tira área da ponta.
+   O gap entre ícone e texto é --py: a mesma distância que o ícone tem da borda.
    --k = raio / metade da altura (1 na pílula cheia). */
 .btn-ic{padding:0 24px}
 @supports (width:calc(1cap)){
-.btn-ic{--h:48px;--px:24px;--py:calc((var(--h) - 1lh)/2);--pill:calc(var(--h)/2);--r:min(999px,var(--pill));--k:1;--edge:calc(var(--r)*(1 - pi/4)*var(--k));gap:max(var(--py),calc(var(--px) - (1lh - 1cap)/2))}
+.btn-ic{--h:48px;--px:24px;--py:calc((var(--h) - 1lh)/2);--pill:calc(var(--h)/2);--r:min(999px,var(--pill));--k:1;--edge:calc(var(--r)*(1 - pi/4)*var(--k));gap:var(--py)}
 .btn-ic>svg{flex:none;width:1lh;height:1lh}
 .btn-ic.ic-fim{padding-inline:calc(var(--px) - var(--edge)) var(--px)}.btn-ic.ic-fim>svg{margin-inline-end:calc(var(--py) - var(--px))}
 .btn-ic.ic-ini{padding-inline:var(--px) calc(var(--px) - var(--edge))}.btn-ic.ic-ini>svg{margin-inline-start:calc(var(--py) - var(--px))}
