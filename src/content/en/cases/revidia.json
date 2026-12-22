@@ -66,7 +66,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Low-fidelity wireframe of the dashboard next to the final screen in the dark theme",
+          "alt": "Low-fidelity wireframe of the dashboard with the final dark theme screen overlapping it",
           "legenda": "The wireframe settled the hierarchy before any visual design."
         }
       },
@@ -103,7 +103,7 @@
           "rotulo": "Filters",
           "titulo": "Client and date range, always within reach",
           "texto": "The whole dashboard responds to two filters, client and date range, and on mobile each one opens in its own screen.",
-          "alt": "Dashboard with the client filter open and the date range picker, on desktop and mobile",
+          "alt": "Revidia client filter and date range picker open over the dimmed dashboard",
           "etiquetas": [
             "Clients",
             "Date range",
@@ -130,7 +130,7 @@
           "rotulo": "Bulk editing",
           "titulo": "Multi-select and bulk editing",
           "texto": "Select several rows and a floating bar gathers the available actions, while a side panel edits the budget for all of them at once, on mobile too.",
-          "alt": "Revidia reports screen with rows selected in the table, the floating bulk action bar and the Edit budget panel open beside it",
+          "alt": "Revidia Edit budget panel open over the reports, listing five campaigns and the budget for each one",
           "etiquetas": [
             "Multi-select",
             "Bulk actions"
@@ -143,7 +143,7 @@
           "rotulo": "Alerts",
           "titulo": "Alerts set up by the people who buy the ads",
           "texto": "Instead of opening the dashboard to check, media buyers create alerts for the metrics that matter and get notified when something changes.",
-          "alt": "Create a notification dialog open over the dimmed Revidia dashboard, with senders, title and message filled in",
+          "alt": "Create a notification dialog open over the dimmed Revidia dashboard, with recipients, title and message filled in",
           "etiquetas": [
             "Create alert",
             "Metrics"
@@ -156,7 +156,7 @@
           "rotulo": "Views",
           "titulo": "One view for clients, another for admins",
           "texto": "Clients see their own performance, with an empty state for when there's no data yet. Admins monitor every account and manage access from a side drawer.",
-          "alt": "Empty state of the client view, with the Link accounts button, next to the side drawer for managing an account's sites",
+          "alt": "Empty state of the client view, with the Link accounts button, next to the side drawer listing the sites of an account",
           "etiquetas": [
             "Client",
             "Admin",
@@ -194,7 +194,7 @@
         "value": {
           "imagens": [
             {
-              "alt": "Metric card documentation in the Revidia design system: spacing, anatomy and dark theme color scale"
+              "alt": "Anatomy of the Revidia metric card, with measurements and four numbered parts, plus the dark theme color scales"
             },
             {
               "alt": "Top of the Revidia dashboard on a phone, in dark and light themes, side by side"

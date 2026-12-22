@@ -78,7 +78,7 @@
         "value": {
           "imagem": "../../assets/cases/revidia/02-wireframe.webp",
           "imagemCelular": "../../assets/cases/revidia/02-wireframe-celular.webp",
-          "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
+          "alt": "Wireframe de baixa fidelidade do dashboard e, à frente dele, a tela final no tema escuro",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }
       },
@@ -116,7 +116,7 @@
           "titulo": "Cliente e período sempre à mão",
           "texto": "Todo o painel responde a dois filtros, cliente e período, e no celular cada um abre em tela própria.",
           "imagem": "../../assets/cases/revidia/03-filtros.webp",
-          "alt": "Dashboard da Revidia no desktop com o filtro de clientes aberto e, abaixo, com o seletor de período; ao lado, as duas janelas no celular, cada uma em tela própria",
+          "alt": "Filtro de clientes e seletor de período da Revidia abertos sobre o dashboard escurecido",
           "etiquetas": [
             "Clientes",
             "Período",
@@ -149,7 +149,7 @@
           "titulo": "Seleção múltipla e edição em lote",
           "texto": "Com a seleção múltipla, uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
           "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
-          "alt": "Tela de relatórios da Revidia com linhas selecionadas na tabela, a barra flutuante de ações em lote e o painel Editar orçamento aberto ao lado",
+          "alt": "Painel Editar orçamento da Revidia aberto sobre os relatórios, com cinco campanhas e o orçamento de cada uma",
           "etiquetas": [
             "Seleção múltipla",
             "Ações em lote"
@@ -165,7 +165,7 @@
           "titulo": "Alertas configurados por quem investe",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
           "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
-          "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: remetentes, título e mensagem preenchidos",
+          "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: destinatários, título e mensagem preenchidos",
           "etiquetas": [
             "Criar alerta",
             "Métricas"
@@ -182,7 +182,7 @@
           "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
           "imagem": "../../assets/cases/revidia/07-visoes.webp",
           "imagemCelular": "../../assets/cases/revidia/07-visoes-celular.webp",
-          "alt": "Estado vazio da visão do cliente, com o botão Vincular contas, ao lado da gaveta de gerenciamento de sites de uma conta",
+          "alt": "Estado vazio da visão do cliente, com o botão Vincular contas, ao lado da gaveta com os sites de uma conta",
           "etiquetas": [
             "Cliente",
             "Administrador",
@@ -227,7 +227,7 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/10-design-system.webp",
-              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro",
+              "alt": "Anatomia do card de métrica da Revidia, com medidas e quatro partes numeradas, e as escalas de cor do tema escuro",
               "imagemCelular": "../../assets/cases/revidia/10-design-system-celular.webp"
             },
             {

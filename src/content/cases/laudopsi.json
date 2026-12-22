@@ -8,7 +8,7 @@
   "capa": "../../assets/cases/laudopsi/capa.webp",
   "capaCelular": "../../assets/cases/laudopsi/capaCelular.webp",
   "logo": "../../assets/cases/laudopsi/logo.svg",
-  "capaAlt": "Computador de mesa em um consultório com a tela de criação de laudo do LaudoPsi aberta",
+  "capaAlt": "Computador em um consultório com a tela de criação de laudo do LaudoPsi aberta",
   "site": "https://laudopsi.com",
   "publicada": true,
   "pagina": {
@@ -59,7 +59,8 @@
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagem.webp",
           "alt": "Painel do LaudoPsi com a saudação, o atalho Continuar laudo, quatro cards de status e a lista Meus Laudos",
-          "legenda": "O painel abre com o status dos laudos, para o psicólogo retomar o trabalho de onde parou."
+          "legenda": "O painel abre com o status dos laudos, para o psicólogo retomar o trabalho de onde parou.",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagemCelular.webp"
         }
       },
       {
@@ -87,7 +88,8 @@
             "Preview em tempo real",
             "Templates"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagemCelular.webp"
         }
       },
       {
@@ -122,7 +124,8 @@
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagem.webp",
           "alt": "Diálogo Customize o seu laudo com quinze temas de cor à esquerda e a pré-visualização do documento à direita",
-          "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado."
+          "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado.",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagemCelular.webp"
         }
       },
       {
@@ -149,7 +152,8 @@
             "Link de formulário",
             "Cadastro manual"
           ],
-          "lado": "direita"
+          "lado": "direita",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagemCelular.webp"
         }
       },
       {
@@ -157,7 +161,8 @@
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagem.webp",
           "alt": "Ficha de um paciente fictício com dados de contato, status do laudo e abas de Laudos, Anamnese, Formulários e Instrumentos",
-          "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício."
+          "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício.",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagemCelular.webp"
         }
       },
       {
@@ -172,7 +177,8 @@
             "3 planos",
             "14 dias grátis"
           ],
-          "lado": "esquerda"
+          "lado": "esquerda",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagemCelular.webp"
         }
       },
       {

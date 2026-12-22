@@ -86,7 +86,7 @@
           "rotulo": "Contraste",
           "titulo": "Contraste defendido com o cliente",
           "texto": "Defendi com o cliente as escolhas de contraste, que mantêm a paleta da marca com texto e botões legíveis para todo mundo.",
-          "alt": "[IMAGEM: Pares de cor de texto e fundo da paleta, com a escolha defendida · Figma Iterações sem tela pronta, montar a partir da paleta]",
+          "alt": "",
           "etiquetas": [
             "Acessibilidade",
             "Paleta"
@@ -166,7 +166,7 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem.webp",
-              "alt": "Topo da Home da Verde Campo no celular",
+              "alt": "Home da Verde Campo no celular em três trechos: topo, Nossas Linhas e benefícios",
               "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem-celular.webp"
             },
             {
