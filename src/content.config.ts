@@ -44,11 +44,11 @@ const cases = defineCollection({
               }),
               z.object({
                 discriminant: z.literal('imagem'),
-                value: z.object({ imagem: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto, legenda: texto }),
+                value: z.object({ imagem: image().optional(), imagemTablet: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto, legenda: texto }),
               }),
               z.object({
                 discriminant: z.literal('galeria'),
-                value: z.object({ imagens: z.array(z.object({ imagem: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto })).default([]), legenda: texto }),
+                value: z.object({ imagens: z.array(z.object({ imagem: image().optional(), imagemTablet: image().optional(), imagemCelular: image().optional(), foco: z.number().int().min(0).max(100).default(50), alt: texto })).default([]), legenda: texto }),
               }),
               z.object({
                 discriminant: z.literal('feature'),
@@ -57,6 +57,7 @@ const cases = defineCollection({
                   titulo: texto,
                   texto: texto,
                   imagem: image().optional(),
+                  imagemTablet: image().optional(),
                   imagemCelular: image().optional(),
                   foco: z.number().int().min(0).max(100).default(50),
                   alt: texto,

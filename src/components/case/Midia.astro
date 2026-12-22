@@ -1,15 +1,19 @@
 ---
-// Imagem de conteúdo do case. No celular (até 780 px) toda imagem fica, no mínimo, em 3:4 de altura.
-// Com "Imagem no celular" (vertical, 3:4 ou mais alta), o navegador troca sozinho (<picture>, direção de arte).
-// Sem ela, a imagem grande é recortada em 3:4; "foco" (0 a 100) diz que parte da largura aparece.
+// Imagem de conteúdo do case, com direção de arte por largura de tela (<picture>):
+// até 600 px entra a "Imagem no celular" (vertical, 3:4 ou mais alta); de 601 a 1100 px, a "Imagem no tablet" (4:3);
+// acima disso, a imagem grande. Sem a do tablet, a do celular vale até 780 px, como antes.
+// Sem a do celular, a imagem grande é recortada em 3:4; "foco" (0 a 100) diz que parte da largura aparece.
 // O zoom abre sempre a imagem grande original.
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { src: ImageMetadata; celular?: ImageMetadata; foco?: number; alt: string; sizes: string; classe?: string }
-const { src, celular, foco = 50, alt, sizes, classe = '' } = Astro.props;
+interface Props { src: ImageMetadata; tablet?: ImageMetadata; celular?: ImageMetadata; foco?: number; alt: string; sizes: string; classe?: string }
+const { src, tablet, celular, foco = 50, alt, sizes, classe = '' } = Astro.props;
 const widths = [480, 720, 960, 1280, 1600, 2000, 2400, 2880, 3840];
 const mob = celular
-  ? await getImage({ src: celular, widths: [480, 720, 960, 1280, 1600].filter((w) => w <= celular.width), sizes: '89vw', quality: 95, format: 'webp' })
+  ? await getImage({ src: celular, widths: [480, 720, 960, 1280, 1600, 1800].filter((w) => w <= celular.width), sizes: '89vw', quality: 95, format: 'webp' })
+  : null;
+const tab = tablet
+  ? await getImage({ src: tablet, widths: [720, 960, 1280, 1600, 2000, 2400].filter((w) => w <= tablet.width), sizes: '89vw', quality: 95, format: 'webp' })
   : null;
 // Recorta no celular só o que é mais baixo que 3:4.
 const recorta = !celular && src.height / src.width < 4 / 3;
@@ -17,10 +21,11 @@ const cls = `cs-fig zoom ${recorta ? 'cel34' : ''} ${classe}`;
 const estilo = recorta ? `--foco: ${foco}%` : undefined;
 ---
 
-{mob ? (
+{mob || tab ? (
   <picture>
-    <source media="(max-width: 780px)" srcset={mob.srcSet.attribute} sizes="89vw" width={celular!.width} height={celular!.height} />
-    <Image class={cls} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} />
+    {mob && <source media={tab ? '(max-width: 600px)' : '(max-width: 780px)'} srcset={mob.srcSet.attribute} sizes="89vw" width={celular!.width} height={celular!.height} />}
+    {tab && <source media="(max-width: 1100px)" srcset={tab.srcSet.attribute} sizes="89vw" width={tablet!.width} height={tablet!.height} />}
+    <Image class={cls} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} style={estilo} />
   </picture>
 ) : (
   <Image class={cls} src={src} alt={alt} widths={widths} quality={95} sizes={sizes} data-full={src.src} style={estilo} />

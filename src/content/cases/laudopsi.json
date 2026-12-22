@@ -58,9 +58,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagem.webp",
-          "alt": "Painel do LaudoPsi com a saudação, o atalho Continuar laudo, quatro cards de status e a lista Meus Laudos",
-          "legenda": "O painel abre com o status dos laudos, para o psicólogo retomar o trabalho de onde parou.",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagemCelular.webp"
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/1/value/imagemCelular.webp",
+          "alt": "Painel do LaudoPsi com a saudação e o atalho Continuar laudo em destaque, quatro cards de status e a lista Meus Laudos",
+          "legenda": "O painel abre com o status dos laudos, para o psicólogo retomar o trabalho de onde parou."
         }
       },
       {
@@ -82,14 +83,15 @@
           "titulo": "Seções à esquerda, documento ao centro",
           "texto": "O laudo é montado seção por seção, da capa às Recomendações, com o documento atualizado ao lado. Cada seção mostra se está a fazer ou concluída, e Concluir laudo só é liberado quando todas estão prontas.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagem.webp",
-          "alt": "Tela Novo Laudo com capa e oito seções à esquerda, o documento ao centro e o painel Informações do Paciente à direita",
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagemCelular.webp",
+          "alt": "Tela do laudo com a lista de capa e oito seções e o painel Informações do Paciente em destaque sobre o documento",
           "etiquetas": [
             "Status por seção",
             "Preview em tempo real",
             "Templates"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/3/value/imagemCelular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -123,9 +125,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagemCelular.webp",
           "alt": "Diálogo Customize o seu laudo com quinze temas de cor à esquerda e a pré-visualização do documento à direita",
-          "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado.",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/5/value/imagemCelular.webp"
+          "legenda": "Em Personalizar, o psicólogo escolhe o tema de cor e vê o documento mudar ao lado."
         }
       },
       {
@@ -147,22 +150,24 @@
           "titulo": "Paciente adicionado sem sair do laudo",
           "texto": "Quando o laudo ainda não tem paciente, o editor oferece dois caminhos. O psicólogo envia um link para o próprio paciente preencher o cadastro ou insere os dados manualmente.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagemCelular.webp",
           "alt": "Diálogo Como você quer adicionar o paciente, com as opções Enviar link de formulário e Inserir manualmente",
           "etiquetas": [
             "Link de formulário",
             "Cadastro manual"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/7/value/imagemCelular.webp"
+          "lado": "direita"
         }
       },
       {
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagem.webp",
-          "alt": "Ficha de um paciente fictício com dados de contato, status do laudo e abas de Laudos, Anamnese, Formulários e Instrumentos",
-          "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício.",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagemCelular.webp"
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/8/value/imagemCelular.webp",
+          "alt": "Ficha de um paciente fictício em destaque, com dados de contato, status do laudo e abas de Laudos, Anamnese, Formulários e Instrumentos",
+          "legenda": "A ficha do paciente reúne laudos, anamnese, formulários e instrumentos. Os dados são de um paciente fictício."
         }
       },
       {
@@ -172,13 +177,14 @@
           "titulo": "Assinatura e planos num só lugar",
           "texto": "Revisei as páginas de planos e cobrança, com comparação lado a lado, limites de cada plano e teste grátis de 14 dias sem cartão. Na conta, a assinatura mostra o plano ativo e leva à troca de plano.",
           "imagem": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagem.webp",
-          "alt": "Tela Assinatura com o plano Especialista ativo e os botões Gerenciar Assinatura e Ver planos",
+          "imagemTablet": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagemTablet.webp",
+          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagemCelular.webp",
+          "alt": "Tela Assinatura com o plano Especialista ativo e a tabela de limites do plano em destaque",
           "etiquetas": [
             "3 planos",
             "14 dias grátis"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/laudopsi/pagina/secoes/9/value/imagemCelular.webp"
+          "lado": "esquerda"
         }
       },
       {

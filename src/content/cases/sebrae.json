@@ -64,6 +64,7 @@
           "alt": "Página inicial do portal Sebrae no ar, em desktop e em celular: menu superior, busca, destaque azul com os atalhos Emitir boleto DAS MEI, Emitir Nota Fiscal, Reforma Tributária e Planejadora Financeira",
           "legenda": "O portal nacional, montado por editores de cada estado.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/1/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/1/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/1/value/imagemCelular.webp"
         }
       },
@@ -74,6 +75,7 @@
           "titulo": "Componentes que garantem o padrão em qualquer página",
           "texto": "Desenhei o Hero Takeover para escalar, com limite de caracteres, contraste garantido em cada tema e elementos opcionais. O mesmo componente atende vários casos e estados do portal sem perder a semântica.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/2/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/2/value/imagemCelular.webp",
           "alt": "Hero Takeover do portal em três aplicações, em desktop e em celular: Semana do MEI no tema institucional, Black Friday no escuro e Feira do Empreendedor no neutro, cada uma com título, chamadas e elementos opcionais diferentes",
           "etiquetas": [
@@ -102,6 +104,7 @@
           "alt": "Início e Explorar do app Sebrae em produção: atalhos, publicação do feed, busca, vídeos curtos e anúncio",
           "legenda": "O app do Sebrae, com 743 mil usuários ativos.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/4/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/4/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/4/value/imagemCelular.webp"
         }
       },
@@ -126,6 +129,7 @@
           "alt": "Folha com componentes da biblioteca nova: busca, campo de texto, seleção, área de texto, alerta, cartão de escolha, abas, alternador, ações do rodapé, caixa de seleção, opção, interruptor, chips, etiquetas, avatar, ícones e progresso",
           "legenda": "Cada componente recebeu um destino, e os que tinham a mesma função foram unificados.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/6/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/6/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/6/value/imagemCelular.webp"
         }
       },
@@ -163,6 +167,7 @@
           "titulo": "Componentes documentados para quem constrói",
           "texto": "Documentei cerca de 50 componentes com estados, anatomia, tokens e regra de uso, cada um com a spec que mostra ao dev o que mudou e o que deve ser descontinuado.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/8/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/8/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/8/value/imagemCelular.webp",
           "alt": "Matriz de estados do botão no design system: primário e tonal, grande e médio, versão com ícone, nos estados padrão, pressionado, desabilitado e carregando",
           "etiquetas": [
@@ -187,6 +192,7 @@
           ],
           "lado": "esquerda",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/9/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/9/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/9/value/imagemCelular.webp"
         }
       },
@@ -197,6 +203,7 @@
           "titulo": "Um card para todo tipo de conteúdo",
           "texto": "Em vez de um template por tipo de conteúdo, criei um card modular. Quem usa reconhece qualquer conteúdo pelo mesmo desenho, e o time lança um tipo novo sem desenhar outro card.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/10/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/10/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/10/value/imagemCelular.webp",
           "alt": "Anatomia do Feed Card com textos de exemplo: cabeçalho, mídia, engajamento, status, texto, informações, conteúdo e rodapé numerados, e ao lado o cabeçalho e as duas ações separados",
           "etiquetas": [
@@ -233,6 +240,7 @@
           "titulo": "Handoff que vira história de usuário",
           "texto": "No portal, cada entrega inclui os critérios de acessibilidade. No app, os fluxos vão em Markdown, no formato que o time já usa para escrever as histórias.",
           "imagem": "../../assets/cases/sebrae/pagina/secoes/12/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/sebrae/pagina/secoes/12/value/imagemTablet.webp",
           "imagemCelular": "../../assets/cases/sebrae/pagina/secoes/12/value/imagemCelular.webp",
           "alt": "Peças do kit de handoff de fluxos: cabeçalhos de visão geral, CRUD e MISC, nota para o dev, guia de nomenclatura das telas e rótulos",
           "etiquetas": [

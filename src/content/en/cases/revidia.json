@@ -48,7 +48,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Revidia dashboard in the dark theme on a laptop: spend, revenue and ROI at the top, then budget distribution and a ranking by niche",
+          "alt": "Revidia dashboard in the dark theme on desktop and on a phone: spend, revenue and ROI at the top, then budget distribution and a ranking by niche",
           "legenda": "The dashboard opens with the question every media buyer asks: how much came in, how much went out and where the return is."
         }
       },
@@ -117,7 +117,7 @@
           "rotulo": "Report",
           "titulo": "A table that shows where money is being lost",
           "texto": "The ads report expands each campaign into rows with the numbers side by side, while the overview report sums up the whole operation on one screen.",
-          "alt": "Revidia reports screen in the dark theme: spend, revenue and profit cards at the top and the ads-by-account table, with ROI indicators in green, red and orange",
+          "alt": "Revidia reports screen in the dark theme, with the ads-by-account table in focus and ROI indicators in green and red",
           "etiquetas": [
             "Expandable table",
             "Overview report"
@@ -130,7 +130,7 @@
           "rotulo": "Bulk editing",
           "titulo": "Multi-select and bulk editing",
           "texto": "Select several rows and a floating bar gathers the available actions, while a side panel edits the budget for all of them at once, on mobile too.",
-          "alt": "Revidia Edit budget panel open over the reports, listing five campaigns and the budget for each one",
+          "alt": "Revidia Edit budget panel in focus over the reports, listing five campaigns and the budget for each one",
           "etiquetas": [
             "Multi-select",
             "Bulk actions"
@@ -156,7 +156,7 @@
           "rotulo": "Views",
           "titulo": "One view for clients, another for admins",
           "texto": "Clients see their own performance, with an empty state for when there's no data yet. Admins monitor every account and manage access from a side drawer.",
-          "alt": "Empty state of the client view, with the Link accounts button, next to the side drawer listing the sites of an account",
+          "alt": "Empty state of the client view, with the Link accounts button, and the side drawer listing the sites of an account, over the admin accounts screen",
           "etiquetas": [
             "Client",
             "Admin",
@@ -169,10 +169,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "Revidia login and sign-up forms in the dark theme, with the fields and password rules"
+              "alt": "Revidia login and sign-up screens in the dark theme, with the fields and password rules"
             },
             {
-              "alt": "Revidia My profile screen with the Add integration dialog open, showing the code field and the Cancel and Add buttons"
+              "alt": "Revidia Add integration dialog in focus over the My profile screen, showing the code field and the Cancel and Add buttons"
             }
           ],
           "legenda": "Login, sign-up and settings are built from the same components as the dashboard."

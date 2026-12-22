@@ -59,9 +59,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/k2l/01-vitrine.webp",
-          "alt": "Seção Cases de Sucesso da home da K2L, com cards de artistas em duas cores",
-          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem alterar o layout.",
-          "imagemCelular": "../../assets/cases/k2l/01-vitrine-celular.webp"
+          "imagemTablet": "../../assets/cases/k2l/01-vitrine-tablet.webp",
+          "imagemCelular": "../../assets/cases/k2l/01-vitrine-celular.webp",
+          "alt": "Seção Cases de Sucesso da home da K2L, com dois cards de artistas em destaque, cada um em uma cor",
+          "legenda": "Vitrine de artistas na Home. O card foi pensado para a lista crescer sem alterar o layout."
         }
       },
       {
@@ -71,14 +72,15 @@
           "titulo": "A Home conta a história em ordem",
           "texto": "A Home vai da prova em números à vitrine de cases, ao método em três passos e aos serviços, e termina em um único convite para conversar, para que quem chega entenda logo com quem está falando.",
           "imagem": "../../assets/cases/k2l/02-metodo.webp",
+          "imagemTablet": "../../assets/cases/k2l/02-metodo-tablet.webp",
+          "imagemCelular": "../../assets/cases/k2l/02-metodo-celular.webp",
           "alt": "Seção do método na home da K2L, com os cards Descubra o Potencial e Desenhar o plano e estratégia",
           "etiquetas": [
             "Números",
             "Método",
             "Serviços"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/k2l/02-metodo-celular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -88,13 +90,14 @@
           "titulo": "A gestão de carreira ganhou página própria",
           "texto": "A página do Programa K2L abre com a promessa, mostra em cinco frentes o que a empresa faz pelo artista e termina no passo a passo do programa.",
           "imagem": "../../assets/cases/k2l/03-programa-k2l.webp",
-          "alt": "Página do Programa K2L, com o título O que fazemos pelo seu crescimento e dois cards de serviço",
+          "imagemTablet": "../../assets/cases/k2l/03-programa-k2l-tablet.webp",
+          "imagemCelular": "../../assets/cases/k2l/03-programa-k2l-celular.webp",
+          "alt": "Página do Programa K2L, com um card de serviço em destaque sobre a lista de frentes de crescimento",
           "etiquetas": [
             "5 frentes",
             "3 etapas"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/k2l/03-programa-k2l-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -103,13 +106,15 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/04-mobile.webp",
+              "imagemTablet": "../../assets/cases/k2l/04-mobile-tablet.webp",
               "imagemCelular": "../../assets/cases/k2l/04-mobile-celular.webp",
               "alt": "Três telas da home da K2L no celular: topo, menu aberto e header ao rolar"
             },
             {
               "imagem": "../../assets/cases/k2l/05-sobre-nos.webp",
-              "alt": "Cards de missão, visão e valores da página Sobre nós da K2L",
-              "imagemCelular": "../../assets/cases/k2l/05-sobre-nos-celular.webp"
+              "imagemTablet": "../../assets/cases/k2l/05-sobre-nos-tablet.webp",
+              "imagemCelular": "../../assets/cases/k2l/05-sobre-nos-celular.webp",
+              "alt": "Card de missão em destaque sobre os cards de missão, visão e valores da página Sobre nós da K2L"
             }
           ],
           "legenda": "Home no celular, com menu aberto e header ao rolar, e os cards de missão, visão e valores da página Sobre nós."
@@ -121,13 +126,15 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/10-sobre-nos-pagina.webp",
-              "alt": "Página Sobre nós da K2L em duas partes de rolagem: trajetória e cultura, depois missão, visão, valores, chamada para contato e rodapé",
-              "imagemCelular": "../../assets/cases/k2l/10-sobre-nos-pagina-celular.webp"
+              "imagemTablet": "../../assets/cases/k2l/10-sobre-nos-pagina-tablet.webp",
+              "imagemCelular": "../../assets/cases/k2l/10-sobre-nos-pagina-celular.webp",
+              "alt": "Página Sobre nós da K2L, com o título da trajetória em destaque sobre a seção de cultura"
             },
             {
               "imagem": "../../assets/cases/k2l/07-blog.webp",
-              "alt": "Página do blog da K2L, com o convite para receber conteúdo, e um artigo aberto com título, foto e texto",
-              "imagemCelular": "../../assets/cases/k2l/07-blog-celular.webp"
+              "imagemTablet": "../../assets/cases/k2l/07-blog-tablet.webp",
+              "imagemCelular": "../../assets/cases/k2l/07-blog-celular.webp",
+              "alt": "Página do blog da K2L, com o convite para receber conteúdo e o card de um artigo em destaque"
             }
           ],
           "legenda": "Sobre nós conta a trajetória da empresa. O blog ficou pronto para receber conteúdo."
@@ -139,29 +146,28 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/k2l/08-404.webp",
-              "alt": "Página 404 da K2L, com o título Página não encontrada, mas sua jornada continua!",
-              "imagemCelular": "../../assets/cases/k2l/08-404-celular.webp"
+              "imagemTablet": "../../assets/cases/k2l/08-404-tablet.webp",
+              "imagemCelular": "../../assets/cases/k2l/08-404-celular.webp",
+              "alt": "Página 404 da K2L, com o título Página não encontrada, mas sua jornada continua! em destaque"
             },
             {
               "imagem": "../../assets/cases/k2l/09-programa-mobile.webp",
-              "alt": "Página do Programa K2L no celular, em três trechos de rolagem",
-              "imagemCelular": "../../assets/cases/k2l/09-programa-mobile-celular.webp"
+              "imagemTablet": "../../assets/cases/k2l/09-programa-mobile-tablet.webp",
+              "imagemCelular": "../../assets/cases/k2l/09-programa-mobile-celular.webp",
+              "alt": "Página do Programa K2L no celular, em dois trechos de rolagem"
             }
           ],
           "legenda": "A página de erro segue a identidade da marca, e o Programa K2L também foi pensado para o celular."
         }
       },
       {
-        "discriminant": "galeria",
+        "discriminant": "pagina",
         "value": {
-          "imagens": [
-            {
-              "imagem": "../../assets/cases/k2l/11-home-mobile.webp",
-              "alt": "Home da K2L no celular, em trechos de rolagem, do topo ao rodapé",
-              "imagemCelular": "../../assets/cases/k2l/11-home-mobile-celular.webp"
-            }
-          ],
-          "legenda": "A Home inteira no celular, na mesma ordem do desktop."
+          "rotulo": "Página inteira",
+          "desktop": "../../assets/cases/k2l/pagina-inteira-desktop.webp",
+          "celular": "../../assets/cases/k2l/pagina-inteira-celular.webp",
+          "alt": "Home da K2L inteira, do topo ao rodapé, no desktop e no celular",
+          "legenda": "A Home inteira, no desktop e no celular, na mesma ordem."
         }
       },
       {
@@ -171,13 +177,14 @@
           "titulo": "Cores em tokens e peças que se repetem em componentes",
           "texto": "Organizei a paleta da marca em tokens semânticos de conteúdo, fundo e borda. O que se repete nas páginas virou componente com variantes, para o time de desenvolvimento aplicar sem adivinhar.",
           "imagem": "../../assets/cases/k2l/06-sistema.webp",
+          "imagemTablet": "../../assets/cases/k2l/06-sistema-tablet.webp",
+          "imagemCelular": "../../assets/cases/k2l/06-sistema-celular.webp",
           "alt": "Tokens de cor da K2L e o card de artista nos estados padrão e hover",
           "etiquetas": [
             "13 componentes",
             "6 grupos de tokens"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/k2l/06-sistema-celular.webp"
+          "lado": "direita"
         }
       },
       {
