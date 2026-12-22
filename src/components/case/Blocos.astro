@@ -115,7 +115,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
       <section id={id} class="cs-alvo" data-entra style="display: flex; flex-direction: column; gap: 24px">
         {v.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{v.rotulo}</p>}
         {v.titulo.forte && <h2 class="t-statement">{v.titulo.forte} {v.titulo.suave && <span style={`color: ${cor.suave}`}>{v.titulo.suave}</span>}</h2>}
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+        <div class="cs-tres"><div class="cs-tres-g">
           {v.itens.map((x) => (
             <div style={`display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.8vw, 32px); border-radius: 12px; background: ${cor.card}`}>
               {x.rotulo && <p class="t-cap" style={`color: ${cor.rot}`}>{x.rotulo}</p>}
@@ -123,7 +123,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
               <p class="t-sm" style={`color: ${cor.texto}`}>{x.texto}</p>
             </div>
           ))}
-        </div>
+        </div></div>
       </section>
     );
   }
@@ -131,7 +131,7 @@ const larg = coluna ? '(max-width: 900px) 89vw, 900px' : '(max-width: 1520px) 89
   return (
     <section id={id} data-entra class="txs" style="display: flex; flex-direction: column; gap: 40px; padding: clamp(24px, 2.8vw, 40px); border-radius: 12px; background: #0066ff; color: #ffffff">
       <div style="display: flex; flex-direction: column; gap: 16px"><p class="t-cap" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; background: #ffffff; flex: none"></span>{t('case.ia')}</p><h2 class="t-statement" style="max-width: 720px">{v.titulo}</h2></div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">{v.itens.map((x) => (<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.4)"><span class="t-cap">{x.rotulo}</span><span class="t-body">{x.texto}</span></div>))}</div>
+      <div class="cs-tres"><div class="cs-tres-g">{v.itens.map((x) => (<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.4)"><span class="t-cap">{x.rotulo}</span><span class="t-body">{x.texto}</span></div>))}</div></div>
     </section>
   );
 })}

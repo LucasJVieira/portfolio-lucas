@@ -28,7 +28,7 @@ const visiveis = await getCasesHome(lingua);
                 <h3 class="t-statement">{c.titulo}</h3>
               </div>
               <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-                <span class="t-cap" style="display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: rgba(0,0,0,.05)">{c.tag}</span>
+                <span class="t-cap" style="display: inline-flex; align-items: center; min-height: 36px; padding: 6px 16px; border-radius: 18px; background: rgba(0,0,0,.05)">{c.tag}</span>
                 {c.publicada && (
                   <span class="btn btn-ic ic-fim az" style="background: #0e0e0e; color: #ffffff">
                     {t('projetos.verCase')}

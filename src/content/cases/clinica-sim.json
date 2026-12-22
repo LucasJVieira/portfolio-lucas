@@ -84,7 +84,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Home completa no desktop com o menu de especialidades aberto · Figma Iterações 435:198109]",
+          "alt": "",
           "legenda": "Do topo ao rodapé, a Home repete o mesmo convite: encontrar o atendimento e agendar."
         }
       },
@@ -184,7 +184,7 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home no celular · Figma Iterações 435:198736]"
+              "alt": ""
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem.webp",
