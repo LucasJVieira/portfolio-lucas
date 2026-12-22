@@ -61,7 +61,7 @@
           "rotulo": "Home",
           "titulo": "Search comes first",
           "texto": "The top of the homepage is devoted to the main task: search by specialty, test or symptom, pick a location and compare the regular price with the SiM+ price before booking.",
-          "alt": "Top of the Clínica SiM homepage on a laptop, with search by specialty and the SiM+ member price",
+          "alt": "Top of the Clínica SiM homepage, with search by specialty and the SiM+ member price in focus",
           "etiquetas": [
             "Specialty",
             "Test",
@@ -82,7 +82,7 @@
           "rotulo": "Search",
           "titulo": "Specialty, test or symptom",
           "texto": "Not everyone knows the name of the specialty they need, so search has three entry points. Each one leads to a page with the same list-and-filter pattern.",
-          "alt": "Clínica SiM specialties, tests and locations pages side by side",
+          "alt": "Clínica SiM specialties page, with the specialty cards and the test categories in focus",
           "etiquetas": [
             "Specialties",
             "Tests",
@@ -96,7 +96,7 @@
           "rotulo": "Catalog",
           "titulo": "Packages and doctors share one structure",
           "texto": "Test packages and doctors follow the same list-and-detail structure, which brings together what people need to decide before booking. Learn one page and you know how to use the rest.",
-          "alt": "Clínica SiM packages page and the detail page for the STD Check Up package",
+          "alt": "Clínica SiM packages page, with the STD Check Up package card and a doctor card in focus",
           "etiquetas": [
             "Packages",
             "Doctors",
@@ -110,7 +110,7 @@
           "rotulo": "SiM+",
           "titulo": "The membership shows its value before asking you to join",
           "texto": "The SiM+ page lays out the plan's benefits before its two calls to sign up, and the membership got its own color so it's recognizable across the site.",
-          "alt": "SiM+ page on a laptop and a phone",
+          "alt": "SiM+ page, with the headline, the ratings and the Unlimited appointments card in focus",
           "etiquetas": [
             "Benefits",
             "Membership"
@@ -123,7 +123,7 @@
           "rotulo": "For companies",
           "titulo": "A page for companies buying care for their teams",
           "texto": "Besides patients, the network also serves companies. So the For companies page has its own pitch and call to action, separate from the flow of people booking for themselves.",
-          "alt": "Clínica SiM For companies page: the headline with the pitch for employers and the two-step contact form",
+          "alt": "Clínica SiM For companies page, with the two-step contact form in focus",
           "etiquetas": [
             "B2B"
           ]
@@ -134,7 +134,7 @@
         "value": {
           "imagens": [
             {
-              "alt": "Clínica SiM blog post on a laptop"
+              "alt": "Clínica SiM blog post, with title, date and photo in focus"
             }
           ],
           "legenda": "The blog post follows the same grid as the rest of the site."
@@ -145,7 +145,7 @@
         "value": {
           "imagens": [
             {
-              "alt": "Clínica SiM membership cancellation page, with the steps, the deadline and the button to request cancellation"
+              "alt": "Clínica SiM membership cancellation page, with the steps, the deadline and the button to request cancellation in focus"
             }
           ],
           "legenda": "I designed the cancellation page too, so leaving is as clear as joining."
@@ -159,10 +159,10 @@
               "alt": "Clínica SiM homepage on a phone"
             },
             {
-              "alt": "Menu open and top of the Clínica SiM homepage on two phones"
+              "alt": "Top of the Clínica SiM homepage and the open menu on two phones"
             },
             {
-              "alt": "Clínica SiM packages list on a phone, single column, with the Learn more and Request a quote buttons"
+              "alt": "Clínica SiM packages list and specialties list on a phone, single column"
             }
           ],
           "legenda": "On mobile, search stays at the top and catalogs become lists."

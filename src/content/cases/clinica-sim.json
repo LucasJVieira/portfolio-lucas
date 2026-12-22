@@ -59,9 +59,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem-celular.webp",
           "alt": "Sitemap do site da Clínica SiM: a Home liga busca, especialidades, unidades, exames, sintomas, médicos, blog e SiM+",
-          "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile.",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/1/value/imagem-celular.webp"
+          "legenda": "17 páginas no sitemap, cada uma desenhada em desktop e mobile."
         }
       },
       {
@@ -71,20 +72,21 @@
           "titulo": "A busca vem antes de tudo",
           "texto": "O topo da Home é dedicado à tarefa principal: buscar por especialidade, exame ou sintoma, escolher a unidade e comparar o preço normal com o preço SiM+ antes de agendar.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem.webp",
-          "alt": "Topo da Home da Clínica SiM em um notebook, com a busca por especialidade e o preço com a assinatura SiM+",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem-celular.webp",
+          "alt": "Topo da Home da Clínica SiM, com a busca por especialidade e o preço com a assinatura SiM+ em destaque",
           "etiquetas": [
             "Especialidade",
             "Exame",
             "Sintoma"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/2/value/imagem-celular.webp"
+          "lado": "direita"
         }
       },
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "[IMAGEM: Home completa no desktop com o menu de especialidades aberto · Figma Iterações 435:198109]",
+          "alt": "",
           "legenda": "Do topo ao rodapé, a Home repete o mesmo convite: encontrar o atendimento e agendar."
         }
       },
@@ -95,14 +97,15 @@
           "titulo": "Especialidade, exame ou sintoma",
           "texto": "Nem todo mundo sabe o nome da especialidade de que precisa, por isso a busca tem três entradas. Cada uma leva a uma página com o mesmo modelo de lista e filtros.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem.webp",
-          "alt": "Páginas de especialidades, exames e unidades da Clínica SiM lado a lado",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem-celular.webp",
+          "alt": "Página de especialidades da Clínica SiM, com os cards de especialidade e as categorias de exames em destaque",
           "etiquetas": [
             "Especialidades",
             "Exames",
             "Sintomas"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/4/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -112,14 +115,15 @@
           "titulo": "Pacotes e médicos na mesma estrutura",
           "texto": "Pacotes de exames e médicos seguem a mesma estrutura de lista e detalhe, que reúne o que a pessoa precisa para decidir antes de agendar. Quem aprende a usar uma página já sabe usar as outras.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem.webp",
-          "alt": "Página de pacotes da Clínica SiM e o detalhe do Pacote Check Up DST",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem-celular.webp",
+          "alt": "Página de pacotes da Clínica SiM, com o card do Pacote Check Up DST e o card de um médico em destaque",
           "etiquetas": [
             "Pacotes",
             "Médicos",
             "Detalhe"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/5/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -129,13 +133,14 @@
           "titulo": "A assinatura explica a vantagem antes de pedir o cadastro",
           "texto": "A página do SiM+ mostra os benefícios do plano antes das duas chamadas para assinar, e a linha de assinatura ganhou cor própria para ser reconhecida em todo o site.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem.webp",
-          "alt": "Página do SiM+ em um notebook e em um celular",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem-celular.webp",
+          "alt": "Página do SiM+, com o título, as avaliações e o card Consultas Ilimitadas em destaque",
           "etiquetas": [
             "Benefícios",
             "Assinatura"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/6/value/imagem-celular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -145,12 +150,13 @@
           "titulo": "Uma página para quem contrata para o time",
           "texto": "Além de pacientes, a rede atende empresas. Por isso, a página Para empresas tem argumento e chamada próprios, separados do fluxo de quem agenda para si.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem.webp",
-          "alt": "Página Para empresas da Clínica SiM: o título com o argumento para empresas e o formulário de contato em duas etapas",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem-celular.webp",
+          "alt": "Página Para empresas da Clínica SiM, com o formulário de contato em duas etapas em destaque",
           "etiquetas": [
             "B2B"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/7/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -159,8 +165,9 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem.webp",
-              "alt": "Post do blog da Clínica SiM em um notebook",
-              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/8/value/imagens/0/imagem-celular.webp",
+              "alt": "Post do blog da Clínica SiM, com título, data e foto em destaque"
             }
           ],
           "legenda": "O post do blog segue o mesmo grid do resto do site."
@@ -172,8 +179,9 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem.webp",
-              "alt": "Página de cancelamento de assinatura da Clínica SiM, com o passo a passo, o prazo e o botão para solicitar o cancelamento",
-              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/9/value/imagens/0/imagem-celular.webp",
+              "alt": "Página de cancelamento de assinatura da Clínica SiM, com o passo a passo, o prazo e o botão para solicitar o cancelamento em destaque"
             }
           ],
           "legenda": "O cancelamento da assinatura também foi desenhado: sair é tão claro quanto entrar."
@@ -184,17 +192,19 @@
         "value": {
           "imagens": [
             {
-              "alt": "[IMAGEM: Home no celular · Figma Iterações 435:198736]"
+              "alt": ""
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem.webp",
-              "alt": "Menu aberto e topo da Home da Clínica SiM em dois celulares",
-              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/1/imagem-celular.webp",
+              "alt": "Topo da Home e menu aberto da Clínica SiM em dois celulares"
             },
             {
               "imagem": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem.webp",
-              "alt": "Lista de pacotes da Clínica SiM no celular, em coluna única, com os botões Saiba mais e Solicitar orçamento",
-              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/10/value/imagens/2/imagem-celular.webp",
+              "alt": "Lista de pacotes e lista de especialidades da Clínica SiM no celular, em coluna única"
             }
           ],
           "legenda": "No celular, a busca continua no topo e os catálogos viram lista."
@@ -207,14 +217,15 @@
           "titulo": "Tokens de cor e componentes documentados",
           "texto": "Defini tokens de cor para a marca e para a linha de assinatura, e documentei os componentes com estados e propriedades para o time de desenvolvimento.",
           "imagem": "../../assets/cases/clinica-sim/pagina/secoes/11/value/imagem.webp",
+          "imagemTablet": "../../assets/cases/clinica-sim/pagina/secoes/11/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/11/value/imagem-celular.webp",
           "alt": "Escalas de cor da marca e da linha SiM+ e o componente de botão com seus estados",
           "etiquetas": [
             "Tokens",
             "Estados",
             "Handoff"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/clinica-sim/pagina/secoes/11/value/imagem-celular.webp"
+          "lado": "direita"
         }
       },
       {

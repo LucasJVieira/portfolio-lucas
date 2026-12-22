@@ -1,0 +1,176 @@
+{
+  "cliente": "LaudoPsi",
+  "periodo": "2025 to 2026",
+  "titulo": "UX consulting for an AI report-writing SaaS",
+  "tag": "UX consulting · SaaS",
+  "capaAlt": "Computer in a therapy office showing the LaudoPsi report editor",
+  "pagina": {
+    "descricao": "LaudoPsi case study: UX consulting for a B2B SaaS that helps psychologists write reports with AI, done inside Base44 from 2025 to 2026.",
+    "titulo": {
+      "forte": "LaudoPsi.",
+      "suave": "AI-assisted reports for psychologists"
+    },
+    "intro": "LaudoPsi is a SaaS that helps psychologists write assessment reports, expert opinions and patient records with AI. As a UX consultant, I worked with the stakeholder directly in Base44, where the product was being built, until the client exported it and carried on in code.",
+    "escopo": [
+      "UX consulting",
+      "Page architecture",
+      "Visual consistency"
+    ],
+    "ficha": [
+      {
+        "rotulo": "Year",
+        "valor": "2025 to 2026"
+      },
+      {
+        "rotulo": "Industry",
+        "valor": "Healthcare, B2B SaaS"
+      },
+      {
+        "rotulo": "Role",
+        "valor": "UX Consultant"
+      },
+      {
+        "rotulo": "Tool",
+        "valor": "Base44"
+      }
+    ],
+    "secoes": [
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Context",
+          "titulo": {
+            "forte": "A psychological report takes hours to write",
+            "suave": "and carries clinical and legal weight."
+          },
+          "texto": "LaudoPsi promises to cut that time to minutes, with a guided structure, templates, AI specialized by section and a real-time preview. That meant the product had to earn trust from sign-up, with license validation and compliance with LGPD, Brazil's data protection law, while keeping pages and flows consistent as it grew.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "LaudoPsi dashboard with a greeting, the Continue report shortcut, four status cards and the My reports list",
+          "legenda": "The dashboard opens with the status of every report, so psychologists can pick up where they left off."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "My role",
+          "titulo": {
+            "forte": "UX consulting inside Base44,",
+            "suave": "where the product was being built."
+          },
+          "texto": "I worked entirely alongside the stakeholder in Base44 itself, with no Figma screens or handoff in between. Starting from a review of the product, I gave feedback on visual consistency and proposed a page architecture to standardize the flows, which let us validate each change in the real interface. The client later exported the product and carried on in code.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Editor",
+          "titulo": "Sections on the left, document in the center",
+          "texto": "The report comes together section by section, from the cover to Recommendations, as the document updates alongside. Each section shows its status, and Complete report unlocks only when all of them are ready.",
+          "alt": "New report screen with eight sections on the left, the document in the center and the patient panel on the right",
+          "etiquetas": [
+            "Status by section",
+            "Real-time preview",
+            "Templates"
+          ]
+        }
+      },
+      {
+        "discriminant": "decisoes",
+        "value": {
+          "rotulo": "Decisions",
+          "titulo": {
+            "forte": "Three decisions",
+            "suave": "that guided the product."
+          },
+          "itens": [
+            {
+              "rotulo": "AI",
+              "titulo": "AI drafts, the psychologist signs.",
+              "texto": "The AI writes each section by cross-referencing what the professional has already recorded and returns a draft for review, so clinical authorship stays with them."
+            },
+            {
+              "rotulo": "Input",
+              "titulo": "Hybrid input, with tags and shortcuts.",
+              "texto": "Because recording a case has to be quick, tags and shortcuts speed up input without forcing psychologists to write free text."
+            },
+            {
+              "rotulo": "Interface",
+              "titulo": "A restrained, dashboard-led interface.",
+              "texto": "People who use it spend the day writing reports, so the interface stays in the background and gives priority to the status of the work."
+            }
+          ]
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Customize your report dialog with fifteen color themes on the left and the document preview on the right",
+          "legenda": "In Customize, psychologists choose a color theme and watch the document change alongside."
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Onboarding",
+          "titulo": {
+            "forte": "Trust from sign-up,",
+            "suave": "with the license validated on entry."
+          },
+          "texto": "With the client, I reviewed the authentication flow and the sign-up, which includes choosing a specialty and validating the CRP, the Brazilian psychologist license. The goal was to reduce friction on the way in without giving up the security the product promises.",
+          "metrica": {}
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Patient",
+          "titulo": "Add a patient without leaving the report",
+          "texto": "When a report doesn't have a patient yet, the editor offers two paths. Psychologists can send a link for the patient to fill in their own details or enter them manually.",
+          "alt": "How do you want to add the patient dialog, with the options Send form link and Enter manually",
+          "etiquetas": [
+            "Form link",
+            "Manual entry"
+          ]
+        }
+      },
+      {
+        "discriminant": "imagem",
+        "value": {
+          "alt": "Profile of a fictional patient with contact details, report status and tabs for Reports, History, Forms and Instruments",
+          "legenda": "The patient profile brings together reports, history, forms and instruments. The data belongs to a fictional patient."
+        }
+      },
+      {
+        "discriminant": "feature",
+        "value": {
+          "rotulo": "Plans",
+          "titulo": "Subscription and plans in one place",
+          "texto": "I reviewed the plans and billing pages, with side-by-side comparison, limits for each plan and a 14-day free trial with no card required. In the account, the subscription page shows the active plan and lets users switch.",
+          "alt": "Subscription screen with the Especialista plan active and the buttons Manage subscription and Explore plans",
+          "etiquetas": [
+            "3 plans",
+            "14-day free trial"
+          ]
+        }
+      },
+      {
+        "discriminant": "texto",
+        "value": {
+          "rotulo": "Product direction",
+          "titulo": {
+            "forte": "From the report to the entire practice,",
+            "suave": "now live with active users."
+          },
+          "texto": "With the client, I led the product's expansion from a report editor to a full neuropsychology back office, with a case status dashboard, centralized tests and management of the patient's support network, all with retention in mind. I also ran the competitive analysis and the discovery for the sales page. All of it made it into the product, which is live with active users.",
+          "metrica": {}
+        }
+      }
+    ]
+  }
+}

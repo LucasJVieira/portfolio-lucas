@@ -56,9 +56,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/revidia/01-dashboard.webp",
-          "alt": "Dashboard da Revidia no tema escuro em um notebook: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho",
-          "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno.",
-          "imagemCelular": "../../assets/cases/revidia/01-dashboard-celular.webp"
+          "imagemTablet": "../../assets/cases/revidia/01-dashboard-tablet.webp",
+          "imagemCelular": "../../assets/cases/revidia/01-dashboard-celular.webp",
+          "alt": "Dashboard da Revidia no tema escuro, no desktop e no celular: investimento, receita e ROI no topo, distribuição do orçamento e ranking por nicho",
+          "legenda": "O painel abre com a pergunta de quem investe: quanto entrou, quanto saiu e onde está o retorno."
         }
       },
       {
@@ -77,8 +78,9 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/revidia/02-wireframe.webp",
+          "imagemTablet": "../../assets/cases/revidia/02-wireframe-tablet.webp",
           "imagemCelular": "../../assets/cases/revidia/02-wireframe-celular.webp",
-          "alt": "Wireframe de baixa fidelidade do dashboard ao lado da tela final no tema escuro",
+          "alt": "Wireframe de baixa fidelidade do dashboard e, à frente dele, a tela final no tema escuro",
           "legenda": "O wireframe fixou a hierarquia antes do visual."
         }
       },
@@ -116,14 +118,15 @@
           "titulo": "Cliente e período sempre à mão",
           "texto": "Todo o painel responde a dois filtros, cliente e período, e no celular cada um abre em tela própria.",
           "imagem": "../../assets/cases/revidia/03-filtros.webp",
-          "alt": "Dashboard da Revidia no desktop com o filtro de clientes aberto e, abaixo, com o seletor de período; ao lado, as duas janelas no celular, cada uma em tela própria",
+          "imagemTablet": "../../assets/cases/revidia/03-filtros-tablet.webp",
+          "imagemCelular": "../../assets/cases/revidia/03-filtros-celular.webp",
+          "alt": "Filtro de clientes e seletor de período da Revidia abertos sobre o dashboard escurecido",
           "etiquetas": [
             "Clientes",
             "Período",
             "Mobile"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/revidia/03-filtros-celular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -133,13 +136,14 @@
           "titulo": "A tabela que mostra onde está o prejuízo",
           "texto": "O relatório de anúncios abre cada campanha em linhas expandidas, com os números lado a lado, enquanto o relatório geral resume a operação inteira em uma tela.",
           "imagem": "../../assets/cases/revidia/04-relatorios.webp",
-          "alt": "Tela de relatórios da Revidia no tema escuro: cards de investimento, receita e lucro no topo e a tabela de anúncios por conta, com indicadores de ROI em verde, vermelho e laranja",
+          "imagemTablet": "../../assets/cases/revidia/04-relatorios-tablet.webp",
+          "imagemCelular": "../../assets/cases/revidia/04-relatorios-celular.webp",
+          "alt": "Tela de relatórios da Revidia no tema escuro, com a tabela de anúncios por conta em destaque e os indicadores de ROI em verde e vermelho",
           "etiquetas": [
             "Tabela expandida",
             "Relatório geral"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/revidia/04-relatorios-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -149,13 +153,14 @@
           "titulo": "Seleção múltipla e edição em lote",
           "texto": "Com a seleção múltipla, uma barra flutuante reúne as ações e um painel edita o orçamento de várias campanhas ao mesmo tempo, também no celular.",
           "imagem": "../../assets/cases/revidia/05-acao-em-lote.webp",
-          "alt": "Tela de relatórios da Revidia com linhas selecionadas na tabela, a barra flutuante de ações em lote e o painel Editar orçamento aberto ao lado",
+          "imagemTablet": "../../assets/cases/revidia/05-acao-em-lote-tablet.webp",
+          "imagemCelular": "../../assets/cases/revidia/05-acao-em-lote-celular.webp",
+          "alt": "Painel Editar orçamento da Revidia em destaque sobre os relatórios, com cinco campanhas e o orçamento de cada uma",
           "etiquetas": [
             "Seleção múltipla",
             "Ações em lote"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/revidia/05-acao-em-lote-celular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -165,13 +170,14 @@
           "titulo": "Alertas configurados por quem investe",
           "texto": "Em vez de abrir o painel para conferir, quem investe cria alertas para as métricas que importam e recebe o aviso quando algo muda.",
           "imagem": "../../assets/cases/revidia/06-notificacoes.webp",
-          "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: remetentes, título e mensagem preenchidos",
+          "imagemTablet": "../../assets/cases/revidia/06-notificacoes-tablet.webp",
+          "imagemCelular": "../../assets/cases/revidia/06-notificacoes-celular.webp",
+          "alt": "Janela Criar uma notificação aberta sobre o dashboard da Revidia escurecido: destinatários, título e mensagem preenchidos",
           "etiquetas": [
             "Criar alerta",
             "Métricas"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/revidia/06-notificacoes-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -181,8 +187,9 @@
           "titulo": "Uma visão para o cliente, outra para quem administra",
           "texto": "O cliente vê o próprio desempenho, com estado vazio para quando ainda não há dados. O administrador acompanha todas as contas e gerencia acessos numa gaveta lateral.",
           "imagem": "../../assets/cases/revidia/07-visoes.webp",
+          "imagemTablet": "../../assets/cases/revidia/07-visoes-tablet.webp",
           "imagemCelular": "../../assets/cases/revidia/07-visoes-celular.webp",
-          "alt": "Estado vazio da visão do cliente, com o botão Vincular contas, ao lado da gaveta de gerenciamento de sites de uma conta",
+          "alt": "Estado vazio da visão do cliente, com o botão Vincular contas, e a gaveta com os sites de uma conta, sobre a tela de contas do administrador",
           "etiquetas": [
             "Cliente",
             "Administrador",
@@ -197,13 +204,15 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/08-login-cadastro.webp",
-              "alt": "Formulários de login e de cadastro da Revidia no tema escuro, com os campos e as regras de senha",
-              "imagemCelular": "../../assets/cases/revidia/08-login-cadastro-celular.webp"
+              "imagemTablet": "../../assets/cases/revidia/08-login-cadastro-tablet.webp",
+              "imagemCelular": "../../assets/cases/revidia/08-login-cadastro-celular.webp",
+              "alt": "Telas de login e de cadastro da Revidia no tema escuro, com os campos e as regras de senha"
             },
             {
               "imagem": "../../assets/cases/revidia/09-integracao.webp",
-              "alt": "Tela Meu perfil da Revidia com a janela Adicionar integração aberta, com o campo do código e os botões Cancelar e Adicionar",
-              "imagemCelular": "../../assets/cases/revidia/09-integracao-celular.webp"
+              "imagemTablet": "../../assets/cases/revidia/09-integracao-tablet.webp",
+              "imagemCelular": "../../assets/cases/revidia/09-integracao-celular.webp",
+              "alt": "Janela Adicionar integração da Revidia em destaque sobre a tela Meu perfil, com o campo do código e os botões Cancelar e Adicionar"
             }
           ],
           "legenda": "Entrada, cadastro e configurações seguem os mesmos componentes do painel."
@@ -227,13 +236,15 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/revidia/10-design-system.webp",
-              "alt": "Documentação do card de métrica no design system da Revidia: espaçamento, anatomia e escala de cor do tema escuro",
-              "imagemCelular": "../../assets/cases/revidia/10-design-system-celular.webp"
+              "imagemTablet": "../../assets/cases/revidia/10-design-system-tablet.webp",
+              "imagemCelular": "../../assets/cases/revidia/10-design-system-celular.webp",
+              "alt": "Anatomia do card de métrica da Revidia, com medidas e quatro partes numeradas, e as escalas de cor do tema escuro"
             },
             {
               "imagem": "../../assets/cases/revidia/11-mobile-temas.webp",
-              "alt": "Topo do dashboard da Revidia no celular, nos temas escuro e claro, lado a lado",
-              "imagemCelular": "../../assets/cases/revidia/11-mobile-temas-celular.webp"
+              "imagemTablet": "../../assets/cases/revidia/11-mobile-temas-tablet.webp",
+              "imagemCelular": "../../assets/cases/revidia/11-mobile-temas-celular.webp",
+              "alt": "Topo do dashboard da Revidia no celular, nos temas escuro e claro, lado a lado"
             }
           ],
           "legenda": "Os mesmos componentes nos dois temas, no desktop e no mobile."

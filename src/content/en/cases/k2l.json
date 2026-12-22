@@ -51,7 +51,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Success stories section of the K2L homepage, with two-tone artist cards",
+          "alt": "Success stories section of the K2L homepage, with two artist cards in focus, each in its own color",
           "legenda": "The artist showcase on the homepage. The card was designed so the list could grow without changing the layout."
         }
       },
@@ -75,7 +75,7 @@
           "rotulo": "K2L Program",
           "titulo": "Career management gets its own page",
           "texto": "The K2L Program page opens with the promise, shows the five areas where the company supports artists and ends with how the program works, step by step.",
-          "alt": "K2L Program page, with the heading What we do for your growth and two service cards",
+          "alt": "K2L Program page, with one service card in focus over the list of growth areas",
           "etiquetas": [
             "5 areas",
             "3 stages"
@@ -90,7 +90,7 @@
               "alt": "Three K2L homepage screens on a phone: top, open menu and header on scroll"
             },
             {
-              "alt": "Mission, vision and values cards on the K2L About us page"
+              "alt": "Mission card in focus over the mission, vision and values cards on the K2L About us page"
             }
           ],
           "legenda": "The homepage on mobile, with the menu open and the header on scroll, plus the mission, vision and values cards from About us."
@@ -101,10 +101,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "K2L About us page in two scroll sections: story and culture, then mission, vision, values, contact call to action and footer"
+              "alt": "K2L About us page, with the story headline in focus over the culture section"
             },
             {
-              "alt": "K2L blog page, with the invitation to receive content, and an open article with title, photo and text"
+              "alt": "K2L blog page, with the invitation to receive content and an article card in focus"
             }
           ],
           "legenda": "About us tells the company's story, and the blog is ready for content."
@@ -115,24 +115,21 @@
         "value": {
           "imagens": [
             {
-              "alt": "K2L 404 page, with the title Page not found, but your journey continues!"
+              "alt": "K2L 404 page, with the title Page not found, but your journey continues! in focus"
             },
             {
-              "alt": "K2L Program page on a phone, in three scroll sections"
+              "alt": "K2L Program page on a phone, in two scroll sections"
             }
           ],
           "legenda": "Even the error page stays on brand, and the K2L Program page was designed for mobile too."
         }
       },
       {
-        "discriminant": "galeria",
+        "discriminant": "pagina",
         "value": {
-          "imagens": [
-            {
-              "alt": "K2L homepage on a phone, in four scroll sections, from top to footer"
-            }
-          ],
-          "legenda": "The full homepage on mobile, in the same order as desktop."
+          "rotulo": "Full page",
+          "alt": "The full K2L homepage, from top to footer, on desktop and on a phone",
+          "legenda": "The full homepage, on desktop and mobile, in the same order."
         }
       },
       {

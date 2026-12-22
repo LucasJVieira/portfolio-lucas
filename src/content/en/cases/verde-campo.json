@@ -51,7 +51,7 @@
       {
         "discriminant": "imagem",
         "value": {
-          "alt": "Verde Campo homepage on desktop in three columns: banner, product lines, products, video, benefits and a link to the store",
+          "alt": "Top of the Verde Campo homepage on desktop and on a phone, with the banner Saudável é ser natural",
           "legenda": "The homepage introduces the product lines, points to recipes and keeps Where to buy at the top at all times."
         }
       },
@@ -61,7 +61,7 @@
           "rotulo": "Products",
           "titulo": "A color for every line, a page for every product",
           "texto": "The product lines page organizes the catalog by each family's color. The product page pulls together what people look for before buying and suggests recipes that use it.",
-          "alt": "Products page and the product page for a Verde Campo yogurt on desktop",
+          "alt": "Verde Campo products page, with the five product lines and a yogurt product page in focus",
           "etiquetas": [
             "Lines",
             "Product page"
@@ -87,7 +87,7 @@
           "rotulo": "Recipes",
           "titulo": "Recipes that lead to the product",
           "texto": "The recipes page lists dishes made with the brand's products, and each recipe links back to the product it uses.",
-          "alt": "Verde Campo recipes page on a laptop and an open recipe on a phone",
+          "alt": "Verde Campo recipes page, with an open recipe in focus",
           "etiquetas": [
             "Recipes",
             "Product"
@@ -100,7 +100,7 @@
           "rotulo": "Where to buy",
           "titulo": "The most common question gets its own button",
           "texto": "Where to buy sits at the top of every page and opens a dedicated page, on mobile too.",
-          "alt": "Verde Campo Where to buy page on a laptop and a phone, with search by ZIP code or city",
+          "alt": "Verde Campo Where to buy page, with search by ZIP code or city in focus",
           "etiquetas": [
             "Sticky header",
             "Mobile"
@@ -113,7 +113,7 @@
           "rotulo": "Support",
           "titulo": "Questions and complaints take separate paths",
           "texto": "The help page splits the two into separate forms, which open as modals on mobile.",
-          "alt": "Verde Campo question form on a laptop and complaint form on a phone",
+          "alt": "Verde Campo help page, with the question form and the complaint form in focus",
           "etiquetas": [
             "Forms",
             "Modals"
@@ -125,10 +125,10 @@
         "value": {
           "imagens": [
             {
-              "alt": "Verde Campo Our story page on a laptop"
+              "alt": "Verde Campo Our story page, with the timeline in focus"
             },
             {
-              "alt": "Verde Campo blog page and an article on desktop"
+              "alt": "Verde Campo blog page, with the opening of an article in focus"
             }
           ],
           "legenda": "Our story and the blog round out the corporate site."
@@ -139,16 +139,21 @@
         "value": {
           "imagens": [
             {
-              "alt": "Top of the Verde Campo homepage on a phone"
+              "alt": "Top of the Verde Campo homepage and the open menu on two phones"
             },
             {
-              "alt": "Open menu and top of the Verde Campo homepage on two phones"
-            },
-            {
-              "alt": "Verde Campo products and lines on three phones"
+              "alt": "Products from one line and a yogurt product page from Verde Campo on two phones"
             }
           ],
           "legenda": "The entire site was designed for mobile too."
+        }
+      },
+      {
+        "discriminant": "pagina",
+        "value": {
+          "rotulo": "Full page",
+          "alt": "The full Verde Campo homepage on desktop and on a phone: banner, product lines, products, video, benefits and a link to the store",
+          "legenda": "The full homepage, from the banner to the store call to action, on desktop and mobile."
         }
       },
       {

@@ -59,9 +59,10 @@
         "discriminant": "imagem",
         "value": {
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/1/value/imagem.webp",
-          "alt": "Home da Verde Campo no desktop em três colunas: banner, Nossas Linhas, produtos, vídeo, benefícios e chamada para a loja",
-          "legenda": "A Home apresenta as linhas, leva para receitas e mantém o Onde comprar sempre no topo.",
-          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/1/value/imagem-celular.webp"
+          "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/1/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/1/value/imagem-celular.webp",
+          "alt": "Topo da Home da Verde Campo no desktop e no celular, com o banner Saudável é ser natural",
+          "legenda": "A Home apresenta as linhas, leva para receitas e mantém o Onde comprar sempre no topo."
         }
       },
       {
@@ -71,13 +72,14 @@
           "titulo": "Cada linha com sua cor, cada produto com sua página",
           "texto": "A página de linhas organiza o catálogo pela cor de cada família. O detalhe do produto reúne o que a pessoa procura antes de comprar e sugere receitas com ele.",
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/2/value/imagem.webp",
-          "alt": "Página de produtos e detalhe de um iogurte da Verde Campo no desktop",
+          "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/2/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/2/value/imagem-celular.webp",
+          "alt": "Página de produtos da Verde Campo, com as cinco linhas e o detalhe de um iogurte em destaque",
           "etiquetas": [
             "Linhas",
             "Detalhe do produto"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/2/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -86,7 +88,7 @@
           "rotulo": "Contraste",
           "titulo": "Contraste defendido com o cliente",
           "texto": "Defendi com o cliente as escolhas de contraste, que mantêm a paleta da marca com texto e botões legíveis para todo mundo.",
-          "alt": "[IMAGEM: Pares de cor de texto e fundo da paleta, com a escolha defendida · Figma Iterações sem tela pronta, montar a partir da paleta]",
+          "alt": "",
           "etiquetas": [
             "Acessibilidade",
             "Paleta"
@@ -101,13 +103,14 @@
           "titulo": "Receitas que levam ao produto",
           "texto": "A página de receitas lista preparos com os produtos da marca, e cada receita leva de volta ao produto usado.",
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem.webp",
-          "alt": "Página de receitas da Verde Campo em um notebook e uma receita aberta no celular",
+          "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem-celular.webp",
+          "alt": "Página de receitas da Verde Campo, com uma receita aberta em destaque",
           "etiquetas": [
             "Receitas",
             "Produto"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/4/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -117,13 +120,14 @@
           "titulo": "A pergunta mais comum tem botão próprio",
           "texto": "Onde comprar fica no topo de todas as páginas e abre uma página só para isso, também no celular.",
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/5/value/imagem.webp",
-          "alt": "Página Onde comprar da Verde Campo em um notebook e em um celular, com a busca por CEP ou cidade",
+          "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/5/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/5/value/imagem-celular.webp",
+          "alt": "Página Onde comprar da Verde Campo, com a busca por CEP ou cidade em destaque",
           "etiquetas": [
             "Topo fixo",
             "Mobile"
           ],
-          "lado": "direita",
-          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/5/value/imagem-celular.webp"
+          "lado": "direita"
         }
       },
       {
@@ -133,13 +137,14 @@
           "titulo": "Dúvida e reclamação em caminhos separados",
           "texto": "A página de dúvidas separa os dois assuntos em formulários próprios, que no celular abrem como modais.",
           "imagem": "../../assets/cases/verde-campo/pagina/secoes/6/value/imagem.webp",
-          "alt": "Formulário de dúvida da Verde Campo em um notebook e formulário de reclamação no celular",
+          "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/6/value/imagem-tablet.webp",
+          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/6/value/imagem-celular.webp",
+          "alt": "Página de dúvidas da Verde Campo, com os formulários de dúvida e de reclamação em destaque",
           "etiquetas": [
             "Formulários",
             "Modais"
           ],
-          "lado": "esquerda",
-          "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/6/value/imagem-celular.webp"
+          "lado": "esquerda"
         }
       },
       {
@@ -148,13 +153,15 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/0/imagem.webp",
-              "alt": "Página Nossa história da Verde Campo em um notebook",
-              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/0/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/0/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/0/imagem-celular.webp",
+              "alt": "Página Nossa história da Verde Campo, com a linha do tempo em destaque"
             },
             {
               "imagem": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/1/imagem.webp",
-              "alt": "Artigo e página do blog da Verde Campo no desktop",
-              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/1/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/1/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/7/value/imagens/1/imagem-celular.webp",
+              "alt": "Página do blog da Verde Campo, com a abertura de um artigo em destaque"
             }
           ],
           "legenda": "Nossa história e blog completam o site institucional."
@@ -166,21 +173,28 @@
           "imagens": [
             {
               "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem.webp",
-              "alt": "Topo da Home da Verde Campo no celular",
-              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/0/imagem-celular.webp",
+              "alt": "Topo da Home e menu aberto da Verde Campo em dois celulares"
             },
             {
               "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/1/imagem.webp",
-              "alt": "Menu aberto e topo da Home da Verde Campo em dois celulares",
-              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/1/imagem-celular.webp"
-            },
-            {
-              "imagem": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/2/imagem.webp",
-              "alt": "Produtos e linhas da Verde Campo em três celulares",
-              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/2/imagem-celular.webp"
+              "imagemTablet": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/1/imagem-tablet.webp",
+              "imagemCelular": "../../assets/cases/verde-campo/pagina/secoes/8/value/imagens/1/imagem-celular.webp",
+              "alt": "Produtos de uma linha e detalhe de um iogurte da Verde Campo em dois celulares"
             }
           ],
           "legenda": "O site inteiro também foi desenhado para o celular."
+        }
+      },
+      {
+        "discriminant": "pagina",
+        "value": {
+          "rotulo": "Página inteira",
+          "desktop": "../../assets/cases/verde-campo/pagina-inteira-desktop.webp",
+          "celular": "../../assets/cases/verde-campo/pagina-inteira-celular.webp",
+          "alt": "Home da Verde Campo inteira no desktop e no celular: banner, Nossas Linhas, produtos, vídeo, benefícios e chamada para a loja",
+          "legenda": "A Home inteira, do banner à chamada para a loja, no desktop e no celular."
         }
       },
       {
